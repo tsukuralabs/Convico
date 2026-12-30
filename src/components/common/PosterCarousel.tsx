@@ -51,7 +51,7 @@ export default function PosterCarousel({
     <div id={id} className="w-full">
       <div className="mb-5 flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-display text-[21px] font-semibold tracking-tight text-white sm:text-[23px]">
+          <h2 className="font-display text-[26px] font-medium tracking-[-0.015em] text-white sm:text-[30px]">
             {title}
           </h2>
           {subtitle && (

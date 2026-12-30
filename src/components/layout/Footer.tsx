@@ -1,144 +1,112 @@
 import { Link } from 'react-router-dom';
 import { APP_CONFIG } from '../../config/appLinks';
-import { GENRES } from '../../data/genres';
+import ConvicoLogo from '../common/ConvicoLogo';
 
 interface FooterProps {
-  onOpenAppModal: (contextNote?: string) => void;
+  onOpenAppModal?: (contextNote?: string) => void;
 }
 
-export default function Footer({ onOpenAppModal }: FooterProps) {
+export default function Footer(_props: FooterProps) {
   return (
-    <footer
-      className="relative overflow-hidden border-t border-white/[0.1] backdrop-blur-2xl"
-      style={{
-        background:
-          'linear-gradient(180deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%)',
-        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
-      }}
-    >
-      {/* Subtle ambient glow behind the full-bleed glass footer */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 bottom-0 h-56 w-56 rounded-full bg-[#F0B26A]/[0.08] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 top-0 h-64 w-64 rounded-full bg-white/[0.05] blur-3xl"
-      />
-
-      <div className="relative mx-auto max-w-[1400px] px-5 py-12 sm:px-7 sm:py-14 lg:px-10">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Link to="/" className="inline-block">
-              <span className="block font-display text-base font-extrabold uppercase tracking-[0.22em] text-white">
-                Convico
-              </span>
-              <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.34em] text-white/50">
-                Stories
-              </span>
-            </Link>
-            <p className="mt-3.5 max-w-xs text-[13px] leading-relaxed text-white/65">
-              An interactive storytelling platform built around fictional worlds,
-              characters, and conversations worth returning to.
-            </p>
-            <p className="mt-3 max-w-xs text-[11px] leading-relaxed text-white/40">
-              {APP_CONFIG.prototypeNotice}
-            </p>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
-              Genres
-            </h3>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-white/65">
-              {GENRES.map((genre) => (
-                <li key={genre.slug}>
-                  <Link
-                    to={`/stories/${genre.slug}`}
-                    className="transition-colors hover:text-white"
-                  >
-                    {genre.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
-              Explore
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-xs text-white/65">
-              <li>
-                <Link to="/stories" className="transition-colors hover:text-white">
-                  All Stories
-                </Link>
-              </li>
-              <li>
-                <Link to="/characters" className="transition-colors hover:text-white">
-                  Characters
-                </Link>
-              </li>
-              <li>
-                <Link to="/#enter-story" className="transition-colors hover:text-white">
-                  Try a Story
-                </Link>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => onOpenAppModal()}
-                  className="cursor-pointer transition-colors hover:text-white"
-                >
-                  Mobile App
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
-              Company
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-xs text-white/65">
-              <li>
-                <Link to="/about" className="transition-colors hover:text-white">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link to="/vision" className="transition-colors hover:text-white">
-                  Vision
-                </Link>
-              </li>
-              <li>
-                <Link to="/team" className="transition-colors hover:text-white">
-                  Team
-                </Link>
-              </li>
-              <li>
-                <Link to="/investors" className="transition-colors hover:text-white">
-                  Investors
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="transition-colors hover:text-white">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
+    <footer className="border-t border-white/[0.08] bg-[#09080C]">
+      <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-6 px-5 py-7 sm:px-8 md:flex-row md:items-center lg:px-12">
+        {/* Left: Monogram + divider + tagline */}
+        <div className="flex flex-wrap items-center gap-4">
+          <Link to="/" className="text-white transition-opacity hover:opacity-90">
+            <ConvicoLogo className="h-7 w-7 text-white" uppercase />
+          </Link>
+          <span aria-hidden="true" className="hidden h-5 w-px bg-white/15 sm:inline-block" />
+          <p className="text-xs text-white/50">
+            Crafted by dreamers. Built for storytellers.
+          </p>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-5 text-[11px] text-white/45 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Convico · Prototype</p>
-          <div className="flex items-center gap-6">
+        {/* Right: Minimal links + crisp social icons */}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/55"
+          >
+            <Link to="/contact" className="transition-colors hover:text-white">
+              Contact
+            </Link>
+            <Link to="/about" className="transition-colors hover:text-white">
+              About
+            </Link>
             <Link to="/privacy" className="transition-colors hover:text-white">
-              Privacy
+              Privacy Policy
             </Link>
             <Link to="/terms" className="transition-colors hover:text-white">
-              Terms
+              Terms of Service
             </Link>
+          </nav>
+
+          <div className="flex items-center gap-3.5 text-white/55">
+            {/* X */}
+            <a
+              href={APP_CONFIG.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Convico on X"
+              className="transition-colors hover:text-white"
+            >
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            {/* Instagram */}
+            <a
+              href={APP_CONFIG.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Convico on Instagram"
+              className="transition-colors hover:text-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+            {/* YouTube */}
+            <a
+              href={APP_CONFIG.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Convico on YouTube"
+              className="transition-colors hover:text-white"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
+                <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.81zM9.6 15.6V8.4l6.24 3.6-6.24 3.6z" />
+              </svg>
+            </a>
+            {/* Mail */}
+            <a
+              href={`mailto:${APP_CONFIG.email}`}
+              aria-label={`Email ${APP_CONFIG.email}`}
+              className="transition-colors hover:text-white"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>

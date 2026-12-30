@@ -1,64 +1,155 @@
 import { Link } from 'react-router-dom';
-import {
-  Sparkles,
-  Heart,
-  Drama,
-  Ghost,
-  ShieldAlert,
-  Search,
-  Zap,
-  Compass,
-  Orbit,
-} from 'lucide-react';
+import { ArrowRight, Castle, Heart, Orbit, ShieldAlert } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { GENRES } from '../../data/genres';
-import type { GenreSlug } from '../../types/story';
 
-const GENRE_ICONS: Record<GenreSlug, LucideIcon> = {
-  fantasy: Sparkles,
-  romance: Heart,
-  drama: Drama,
-  'psychological-horror': Ghost,
-  crime: ShieldAlert,
-  mystery: Search,
-  thriller: Zap,
-  adventure: Compass,
-  'sci-fi': Orbit,
-};
+interface ShowcaseGenre {
+  slug: string;
+  label: string;
+  image: string;
+  icon: LucideIcon;
+  objectPosition?: string;
+}
+
+const SHOWCASE_GENRES: ShowcaseGenre[] = [
+  {
+    slug: 'fantasy',
+    label: 'Fantasy',
+    image: '/images/hero-portal.jpg',
+    icon: Castle,
+    objectPosition: 'center',
+  },
+  {
+    slug: 'sci-fi',
+    label: 'Sci-Fi',
+    image: '/images/story-station-zero.jpg',
+    icon: Orbit,
+    objectPosition: '75% center',
+  },
+  {
+    slug: 'thriller',
+    label: 'Thriller',
+    image: '/images/genre-thriller.jpg',
+    icon: ShieldAlert,
+    objectPosition: 'center',
+  },
+  {
+    slug: 'romance',
+    label: 'Romance',
+    image: '/images/story-monsoon-letters.jpg',
+    icon: Heart,
+    objectPosition: '78% center',
+  },
+];
 
 /**
- * Section 02 — Explore by Genre.
- * Compact "Find by genre" horizontal pill strip directly matching the reference screenshot.
+ * Band 02 — Discover / Endless Content, Zero Agency:
+ * Borderless synced 4-panel diagonal genre strip matching the Meet Convico triptych —
+ * zero boxy frames or rounded borders, melting organically into #09080C.
  */
 export default function GenreWorldsSection() {
   return (
-    <section
-      id="genres"
-      className="bg-[#070709] py-5"
-    >
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-3.5 px-5 sm:px-7 md:flex-row md:items-center md:gap-5 lg:px-10">
-        <p className="shrink-0 text-[13px] font-semibold leading-tight text-white/90 md:w-20">
-          Find by
-          <br className="hidden md:block" /> genre
-        </p>
+    <section id="the-gap" className="relative overflow-hidden bg-[#09080C] py-16 sm:py-22 lg:py-24">
+      <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
+        {/* Left copy block */}
+        <div className="lg:col-span-4">
+          <div className="flex items-center gap-4">
+            <span className="eyebrow">Discover</span>
+            <span aria-hidden="true" className="h-px flex-1 bg-white/12" />
+          </div>
 
-        <div className="no-scrollbar flex flex-1 items-center gap-2.5 overflow-x-auto py-1">
-          {GENRES.map((genre) => {
-            const Icon = GENRE_ICONS[genre.slug];
-            return (
-              <Link
-                key={genre.slug}
-                to={`/stories/${genre.slug}`}
-                className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-white/[0.12] bg-[#0F0F14] px-4 py-2 text-[12.5px] font-medium text-[#E4E4EC] transition-all hover:border-white/35 hover:bg-[#191922] hover:text-white"
-              >
-                <Icon
-                  className="h-3.5 w-3.5 shrink-0 transition-colors"
-                  style={{ color: genre.accentHex }}
-                />
-                <span>{genre.name}</span>
-              </Link>
-            );
-          })}
+          <h2 className="font-display mt-5 text-[40px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[50px]">
+            Endless Content,
+            <br />
+            <span className="lavender-accent italic font-normal">Zero Agency</span>
+          </h2>
+
+          <p className="mt-4 max-w-[300px] text-[14px] leading-[1.65] text-white/60">
+            Dive into a universe of stories across genres — from thrillers to romance,
+            and beyond.
+          </p>
+
+          <Link
+            to="/stories"
+            className="group mt-7 inline-flex items-center gap-2 text-[13px] font-semibold text-white/90 transition-colors hover:text-[#C3A2F7]"
+          >
+            Explore All Genres
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+
+        {/* Right: Single synced borderless 4-panel diagonal genre strip */}
+        <div className="relative lg:col-span-8">
+          <div
+            className="group/strip flex aspect-[16/9] w-full items-stretch overflow-hidden sm:aspect-[16/8.2]"
+            style={{
+              transform: 'skewX(-8deg)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%)',
+            }}
+          >
+            {SHOWCASE_GENRES.map((genre, idx) => {
+              const Icon = genre.icon;
+              return (
+                <Link
+                  key={genre.slug}
+                  to={`/stories/${genre.slug}`}
+                  className={`group relative flex-1 overflow-hidden bg-[#09080C] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:flex-[1.35] focus:outline-none ${
+                    idx > 0 ? 'border-l border-[#09080C]/90' : ''
+                  }`}
+                >
+                  {/* Counter-skewed artwork so framing stays natural */}
+                  <img
+                    src={genre.image}
+                    alt={genre.label}
+                    className="h-full w-[136%] max-w-none -translate-x-[13%] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    style={{
+                      transform: 'skewX(8deg)',
+                      objectPosition: genre.objectPosition ?? 'center',
+                    }}
+                  />
+
+                  {/* Subtle sibling dim on hover */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[#09080C]/15 transition-opacity duration-500 group-hover/strip:opacity-50 group-hover:!opacity-0"
+                  />
+
+                  {/* Seamless top & bottom dissolve */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        'linear-gradient(to bottom, rgba(9,8,12,0.5) 0%, rgba(9,8,12,0) 22%, rgba(9,8,12,0.18) 60%, rgba(9,8,12,0.94) 100%)',
+                    }}
+                  />
+
+                  {/* Counter-skewed clean genre icon & label */}
+                  <div
+                    className="absolute inset-x-4 bottom-5 flex items-center gap-2 text-white sm:inset-x-6 sm:bottom-6"
+                    style={{ transform: 'skewX(8deg)' }}
+                  >
+                    <Icon className="h-4 w-4 shrink-0 stroke-[1.75] text-white/90 transition-colors group-hover:text-[#C3A2F7]" />
+                    <span className="font-display truncate text-[17px] font-medium tracking-normal transition-colors group-hover:text-[#C3A2F7] sm:text-[19px]">
+                      {genre.label}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Extra soft top/bottom ambient vignette across the entire strip */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#09080C] to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#09080C] to-transparent"
+          />
         </div>
       </div>
     </section>

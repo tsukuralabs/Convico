@@ -7,79 +7,79 @@ export interface CompanyPillar {
 export const COMPANY_PILLARS: CompanyPillar[] = [
   {
     index: '01',
-    title: 'Story worlds over passive feeds',
+    title: 'Convico Originals',
     description:
-      'Convico is designed around entering a narrative room with mood, stakes, and voice — not skimming disconnected content cards.',
+      'Curated serialized AI fiction across Romance, Drama, Mystery, Thriller, Fantasy, and more — unfolding through scenes, chapters, and episodes.',
   },
   {
     index: '02',
-    title: 'Characters you meet through dialogue',
+    title: 'Persistent Story Memory & Journal',
     description:
-      'Rather than reading from a distance, visitors encounter characters the way people meet in real life: one line, one silence, one reply at a time.',
+      'Important events, conversations, and previous choices are remembered so your story stays continuous every time you return.',
   },
   {
     index: '03',
-    title: 'Built mobile-first, discovered openly',
+    title: 'Vico AI Studio',
     description:
-      'The web experience lets anyone feel the format immediately before choosing to carry longer stories with them in the Convico mobile application.',
+      'Anyone can describe a premise, pick a genre and language, and turn their imagination into a playable story world with its own opening scene.',
   },
 ];
 
 export const VISION_THEMES = [
   {
     label: 'The Format',
-    title: 'From reading a page to sharing a scene',
-    body: 'Stories have evolved across print, cinema, and audio. Convico explores what happens when intimate, chat-based interaction becomes a primary canvas for literary fiction, suspense, romance, and regional world-building.',
+    title: 'From reading a page to living your version of it',
+    body: 'Stories have evolved across print, cinema, and audio. Convico transforms interactive fiction into a conversation-first experience where suggested actions and custom replies genuinely steer the scene.',
   },
   {
-    label: 'The Atmosphere',
-    title: 'Rooted in emotional presence',
-    body: 'Good interactive storytelling doesn’t depend on flashing effects or noisy interfaces. Pacing, silence, specificity, and believable character voice make a small text window feel as vivid as a midnight conversation.',
+    label: 'The Memory',
+    title: 'Continuity that respects your journey',
+    body: 'With persistent story memory and a built-in Story Journal, you revisit pivotal moments and return right where you left off without ever starting over.',
   },
   {
-    label: 'The Horizon',
-    title: 'Diverse worlds, Indian & global sensibilities',
-    body: 'From monsoon fantasy valleys and older family corridors to late-night highway thrillers, Convico is conceived as a home for stories across languages, tones, and cultural textures.',
+    label: 'The Creator Layer',
+    title: 'English, Roman Hinglish, and your own worlds',
+    body: 'Vico AI Studio puts world-building directly in readers’ hands. Describe a premise, choose your preferred language and genre, personalize the title and opening, and step directly inside.',
   },
 ];
 
 export const TEAM_ROLE_SLOTS = [
   {
     role: 'Product & Experience Design',
-    focus: 'Shaping the reading-to-conversation rhythm, visual atmosphere, and mobile storytelling flow.',
-    status: 'Placeholder — team profile to be confirmed prior to public launch',
+    focus: 'Crafting the dialogue-first storytelling rhythm, visual identity, and mobile experience.',
+    status: 'Convico.ai Nexus Labs Private Limited',
   },
   {
-    role: 'Narrative & Character Writing',
-    focus: 'Developing story premises, world bibles, dialogue pacing, and episodic character voices.',
-    status: 'Placeholder — writer roster to be confirmed prior to public launch',
+    role: 'Narrative & Originals Team',
+    focus: 'Developing Convico Originals across Romance, Drama, Mystery, Thriller, Fantasy, and Roman Hinglish fiction.',
+    status: 'Convico.ai Nexus Labs Private Limited',
   },
   {
-    role: 'Engineering & Mobile Platform',
-    focus: 'Building the cross-platform mobile experience, story state layer, and resilient delivery architecture.',
-    status: 'Placeholder — engineering bios to be confirmed prior to public launch',
+    role: 'AI & Platform Engineering',
+    focus: 'Building persistent story memory, Story Journal continuity, and the Vico AI Studio creator engine on Android.',
+    status: 'Convico.ai Nexus Labs Private Limited',
   },
   {
-    role: 'Partnerships & Growth',
-    focus: 'Collaborating with storytellers, creators, and distribution partners who care about narrative craft.',
-    status: 'Placeholder — contact details to be added prior to launch',
+    role: 'Community & Partnerships',
+    focus: 'Working with storytellers, creators, and partners who want to bring interactive fiction to millions of readers.',
+    status: 'Contact: info@convico.in',
   },
 ];
 
 export const INVESTOR_NOTES = [
   {
-    title: 'Prototype Stage Transparency',
+    title: 'Live Product on Google Play',
     detail:
-      'This website is an interactive experience-design prototype intended to demonstrate Convico’s product proposition, story discovery architecture, and conversion flow. No traction metrics, user counts, or revenue figures are published here.',
+      'Convico: Live your story (in.convico) is developed by Convico.ai Nexus Labs Private Limited and live on Android with Convico Originals, Vico AI Studio, persistent story memory, and English & Roman Hinglish support.',
   },
   {
     title: 'Product Thesis',
     detail:
-      'Mobile audiences already spend hours inside conversational interfaces. Convico reframes chat as a deliberate, curated narrative medium designed around curiosity, episodic tension, and strong character identity.',
+      'Mobile readers already live inside conversational interfaces. Convico combines curated interactive fiction with AI-powered custom replies and user-created worlds — monetized through flexible, non-expiring Moments packs instead of auto-renewing subscriptions.',
   },
   {
     title: 'Direct Conversations',
     detail:
-      'Prospective partners and investors interested in product walkthroughs, creative collaborations, or roadmap briefings can reach out via the enquiry form below.',
+      'Investors and partners interested in walkthroughs, creative collaborations, or roadmap briefings can reach us directly at info@convico.in or through the enquiry form below.',
   },
 ];

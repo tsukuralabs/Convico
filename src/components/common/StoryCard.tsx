@@ -9,6 +9,8 @@ interface StoryCardProps {
   compact?: boolean;
   /** Vertical streaming-style poster card used in carousels */
   poster?: boolean;
+  /** Optional handler to launch interactive preview directly from the poster play button */
+  onPlayPreview?: (storyId: string) => void;
 }
 
 export default function StoryCard({
@@ -16,6 +18,7 @@ export default function StoryCard({
   showHook = false,
   compact = false,
   poster = false,
+  onPlayPreview,
 }: StoryCardProps) {
   const primaryGenre = getGenreBySlug(story.primaryGenre);
 
@@ -41,11 +44,28 @@ export default function StoryCard({
           />
 
           {/* Subtle center hover play affordance */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-black/50 text-white backdrop-blur-sm">
-              <Play className="ml-0.5 h-4 w-4 fill-white" />
-            </span>
-          </div>
+          {story.demoAvailable && onPlayPreview ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                onPlayPreview(story.id);
+              }}
+              aria-label={`Play interactive preview for ${story.title}`}
+              className="absolute inset-0 flex cursor-pointer items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-black/55 text-white backdrop-blur-sm transition-transform hover:scale-110 hover:border-[#B892F2] hover:bg-[#B892F2] hover:text-[#09080C]">
+                <Play className="ml-0.5 h-4.5 w-4.5 fill-current" />
+              </span>
+            </button>
+          ) : (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-black/50 text-white backdrop-blur-sm">
+                <Play className="ml-0.5 h-4 w-4 fill-white" />
+              </span>
+            </div>
+          )}
 
           {/* Poster-style bottom title overlay */}
           <div className="absolute inset-x-3.5 bottom-3.5">
@@ -55,7 +75,7 @@ export default function StoryCard({
                 Preview
               </span>
             )}
-            <h3 className="font-display line-clamp-2 text-[17px] font-bold leading-[1.15] text-white drop-shadow">
+            <h3 className="font-display line-clamp-2 text-[21px] font-medium leading-[1.1] text-white drop-shadow">
               {story.title}
             </h3>
           </div>
@@ -66,7 +86,7 @@ export default function StoryCard({
           <div className="flex items-center gap-1.5 text-[11px] text-[#8E8E98]">
             <span
               className="h-1.5 w-1.5 shrink-0 rounded-full"
-              style={{ backgroundColor: primaryGenre?.accentHex ?? '#F0B26A' }}
+              style={{ backgroundColor: primaryGenre?.accentHex ?? '#B892F2' }}
             />
             <span className="truncate">{primaryGenre?.name ?? story.primaryGenre}</span>
             {story.languageHint && (
@@ -112,7 +132,7 @@ export default function StoryCard({
           <span className="inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-md">
             <span
               className="h-1.5 w-1.5 rounded-full"
-              style={{ backgroundColor: primaryGenre?.accentHex ?? '#F0B26A' }}
+              style={{ backgroundColor: primaryGenre?.accentHex ?? '#B892F2' }}
             />
             {primaryGenre?.name ?? story.primaryGenre}
           </span>
@@ -127,7 +147,7 @@ export default function StoryCard({
 
       <div className="mt-3 flex flex-1 flex-col px-0.5">
         <Link to={`/stories/${story.slug}`} className="block">
-          <h3 className="font-display text-[17px] font-semibold leading-snug text-[#F5F5F7] transition-colors group-hover:text-white">
+          <h3 className="font-display text-[21px] font-medium leading-snug text-[#F5F5F7] transition-colors group-hover:text-white">
             {story.title}
           </h3>
         </Link>

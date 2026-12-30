@@ -1,7 +1,3 @@
-/**
- * Configurable mobile application links for Convico.
- * Replace placeholder URLs and set `isPlaceholder: false` once live on stores.
- */
 export interface AppStoreLink {
   id: 'android' | 'ios';
   storeName: string;
@@ -11,35 +7,44 @@ export interface AppStoreLink {
   deepLinkPrefix: string;
 }
 
+export const GOOGLE_PLAY_URL =
+  'https://play.google.com/store/apps/details?id=in.convico&hl=en_IN';
+
 export const APP_CONFIG = {
   appName: 'Convico',
-  tagline: 'Stories continue in conversation.',
-  isPrototypeSite: true,
+  fullTitle: 'Convico: Live your story',
+  developer: 'Convico.ai Nexus Labs Private Limited',
+  email: 'info@convico.in',
+  website: 'https://www.convico.in/',
+  privacyUrl: 'https://www.convico.in/privacy-policy',
+  tagline: 'Every reply changes the story.',
+  subtitle: 'Interactive AI stories, roleplay, and story creation in English and Hinglish.',
+  isPrototypeSite: false,
   prototypeNotice:
-    'Interactive website prototype — sample stories, simulated chats, and placeholder store links.',
+    'Built by Convico.ai Nexus Labs Private Limited · Available on Google Play.',
   stores: {
     android: {
       id: 'android',
       storeName: 'Google Play',
       subtitle: 'Get it on Android',
-      url: '#google-play-placeholder',
-      isPlaceholder: true,
-      deepLinkPrefix: 'https://play.google.com/store/apps/details?id=app.convico.placeholder',
+      url: GOOGLE_PLAY_URL,
+      isPlaceholder: false,
+      deepLinkPrefix: GOOGLE_PLAY_URL,
     },
     ios: {
       id: 'ios',
       storeName: 'App Store',
-      subtitle: 'Download on iPhone',
-      url: '#app-store-placeholder',
+      subtitle: 'Coming soon on iPhone',
+      url: '#app-store-coming-soon',
       isPlaceholder: true,
-      deepLinkPrefix: 'https://apps.apple.com/app/convico-placeholder',
+      deepLinkPrefix: 'https://www.convico.in/',
     },
   } satisfies Record<'android' | 'ios', AppStoreLink>,
 };
 
 export function getStoreDeepLink(store: 'android' | 'ios', storySlug?: string): string {
   const base = APP_CONFIG.stores[store].deepLinkPrefix;
-  if (!storySlug) return base;
+  if (!storySlug || store === 'ios') return base;
   const separator = base.includes('?') ? '&' : '?';
   return `${base}${separator}story=${encodeURIComponent(storySlug)}`;
 }

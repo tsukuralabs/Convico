@@ -16,7 +16,7 @@ export default function SectionHeader({
       {eyebrow && (
         <p className="eyebrow mb-1.5 text-[#8E8E98]">{eyebrow}</p>
       )}
-      <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-[26px]">
+      <h2 className="font-display text-3xl font-medium tracking-[-0.015em] text-white sm:text-[36px]">
         {title}
       </h2>
       {description && (

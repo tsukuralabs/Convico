@@ -1,17 +1,16 @@
 import { useCallback, useState } from 'react';
-import { Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { Route, Routes, useParams } from 'react-router-dom';
 import { getGenreBySlug } from './data/genres';
 import { getHeroFeaturedStory, getStoryBySlug } from './data/stories';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/layout/ScrollToTop';
 import AppDownloadModal from './components/common/AppDownloadModal';
+import StoryPreviewModal from './components/common/StoryPreviewModal';
 import HomePage from './pages/HomePage';
 import StoriesPage from './pages/StoriesPage';
 import GenreStoriesPage from './pages/GenreStoriesPage';
 import StoryDetailPage from './pages/StoryDetailPage';
-import CharactersPage from './pages/CharactersPage';
-import CharacterDetailPage from './pages/CharacterDetailPage';
 import AboutPage from './pages/AboutPage';
 import VisionPage from './pages/VisionPage';
 import TeamPage from './pages/TeamPage';
@@ -25,10 +24,6 @@ interface StoriesParamResolverProps {
   onOpenAppModal: (contextNote?: string) => void;
 }
 
-/**
- * Resolves `/stories/:param` between genre collections (e.g. `/stories/fantasy`)
- * and individual story pages (e.g. `/stories/nh-44-dhabe-ka-raaz`).
- */
 function StoriesParamResolver({
   onJumpToDemo,
   onOpenAppModal,
@@ -56,12 +51,12 @@ function StoriesParamResolver({
 }
 
 export default function App() {
-  const navigate = useNavigate();
   const [selectedDemoStoryId, setSelectedDemoStoryId] = useState(
     () => getHeroFeaturedStory().id
   );
   const [appModalOpen, setAppModalOpen] = useState(false);
   const [appModalContext, setAppModalContext] = useState<string | undefined>(undefined);
+  const [demoModalOpen, setDemoModalOpen] = useState(false);
 
   const openAppModal = useCallback((contextNote?: string) => {
     setAppModalContext(contextNote);
@@ -73,24 +68,17 @@ export default function App() {
     setAppModalContext(undefined);
   }, []);
 
-  const jumpToDemo = useCallback(
-    (storyId?: string) => {
-      if (storyId) {
-        setSelectedDemoStoryId(storyId);
-      }
-      navigate('/#enter-story');
-      window.setTimeout(() => {
-        const el = document.getElementById('enter-story');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
-    },
-    [navigate]
-  );
+  const jumpToDemo = useCallback((storyId?: string) => {
+    if (storyId) {
+      setSelectedDemoStoryId(storyId);
+    }
+    setDemoModalOpen(true);
+  }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#070709] text-[#F5F5F7]">
+    <div className="relative min-h-screen bg-[#09080C] text-[#F4F2F8]">
       <ScrollToTop />
-      <Navbar onOpenAppModal={openAppModal} />
+      <Navbar onOpenAppModal={openAppModal} onOpenDemo={() => jumpToDemo()} />
 
       <Routes>
         <Route
@@ -104,24 +92,11 @@ export default function App() {
             />
           }
         />
-        <Route path="/stories" element={<StoriesPage />} />
+        <Route path="/stories" element={<StoriesPage onJumpToDemo={jumpToDemo} />} />
         <Route
           path="/stories/:param"
           element={
             <StoriesParamResolver
-              onJumpToDemo={jumpToDemo}
-              onOpenAppModal={openAppModal}
-            />
-          }
-        />
-        <Route
-          path="/characters"
-          element={<CharactersPage onJumpToDemo={jumpToDemo} />}
-        />
-        <Route
-          path="/characters/:slug"
-          element={
-            <CharacterDetailPage
               onJumpToDemo={jumpToDemo}
               onOpenAppModal={openAppModal}
             />
@@ -142,6 +117,13 @@ export default function App() {
         open={appModalOpen}
         onClose={closeAppModal}
         contextNote={appModalContext}
+      />
+      <StoryPreviewModal
+        open={demoModalOpen}
+        onClose={() => setDemoModalOpen(false)}
+        selectedStoryId={selectedDemoStoryId}
+        onSelectStoryId={setSelectedDemoStoryId}
+        onOpenAppModal={openAppModal}
       />
     </div>
   );

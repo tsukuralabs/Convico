@@ -276,7 +276,7 @@ export default function StoryPreviewSection({
               <span className="text-white/75">{scenario.sceneTitle}</span>
             </div>
 
-            <h2 className="font-display mt-3 max-w-xl text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[50px]">
+            <h2 className="font-display mt-3 max-w-xl text-4xl font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-5xl lg:text-[54px]">
               {activeStory.title}
             </h2>
 
@@ -356,7 +356,7 @@ export default function StoryPreviewSection({
                       return (
                         <p
                           key={msg.id}
-                          className="animate-msg-enter text-[14px] italic leading-relaxed text-white/70"
+                          className="font-display animate-msg-enter text-[19px] font-normal italic leading-[1.55] text-white/75"
                         >
                           {msg.text}
                         </p>
@@ -369,7 +369,7 @@ export default function StoryPreviewSection({
                           key={msg.id}
                           className="animate-msg-enter ml-auto max-w-[82%] rounded-2xl rounded-br-sm bg-white px-4 py-2.5 text-[#0B0E14] shadow-lg"
                         >
-                          <p className="text-[14px] font-medium leading-relaxed">
+                          <p className="text-[13.5px] font-medium leading-relaxed">
                             {msg.text}
                           </p>
                         </div>
@@ -381,7 +381,9 @@ export default function StoryPreviewSection({
                         key={msg.id}
                         className="animate-msg-enter rounded-2xl border border-white/[0.1] bg-[#161E29]/78 px-5 py-4 text-white/95 shadow-xl backdrop-blur-md"
                       >
-                        <p className="text-[14.5px] leading-relaxed">{msg.text}</p>
+                        <p className="font-display text-[19.5px] font-normal leading-[1.5]">
+                          {msg.text}
+                        </p>
                       </div>
                     );
                   })}
