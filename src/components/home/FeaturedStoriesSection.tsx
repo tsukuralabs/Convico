@@ -59,17 +59,15 @@ export default function FeaturedStoriesSection({
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent"
       />
-      {/* Soft lavender ambient aura unifying the trio */}
-      <ParallaxLayer
-        offsetPx={-46}
-        triggerRef={sectionRef}
-        className="pointer-events-none absolute left-[18%] top-1/2 -translate-y-1/2"
-      >
-        <div
-          aria-hidden="true"
-          className="h-[340px] w-[520px] rounded-full bg-[#B892F2]/[0.065] blur-[110px]"
-        />
-      </ParallaxLayer>
+      {/* Soft lavender ambient aura unifying the trio (zero-cost radial gradient) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 42% 56% at 32% 50%, rgba(184,146,242,0.1) 0%, rgba(184,146,242,0.03) 48%, transparent 74%)',
+        }}
+      />
 
       <div className="relative z-10 mx-auto grid max-w-[1360px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
         {/* Left: Single synced borderless triptych (all 3 locked together seamlessly) */}

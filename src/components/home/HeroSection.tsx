@@ -89,6 +89,16 @@ export default function HeroSection(_props: HeroSectionProps) {
       <a
         ref={scrollCueRef}
         href="#the-gap"
+        onClick={(e) => {
+          e.preventDefault();
+          const el = document.getElementById('the-gap');
+          if (el) {
+            window.scrollTo({
+              top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72),
+              behavior: 'smooth',
+            });
+          }
+        }}
         aria-label="Scroll to Discover section"
         className="absolute bottom-8 left-4 z-20 hidden flex-col items-center gap-2.5 text-[10px] font-medium tracking-[0.22em] text-white/50 transition-colors hover:text-white will-change-transform lg:flex xl:left-7"
       >

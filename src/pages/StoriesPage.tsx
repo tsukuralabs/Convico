@@ -377,18 +377,15 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
 
       {/* Main Catalog: Netflix horizontal carousels OR filtered poster grid */}
       <section className="relative overflow-x-clip mx-auto max-w-[1360px] px-5 pt-4 sm:px-8 lg:px-12">
-        {/* Subtle unified lavender parallax depth glows behind catalog shelves */}
+        {/* Subtle unified lavender ambient glows behind catalog shelves (zero-cost radial gradients) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        >
-          <ParallaxLayer offsetPx={-60} className="absolute -left-24 top-20">
-            <div className="h-80 w-80 rounded-full bg-[#B892F2]/[0.07] blur-[110px]" />
-          </ParallaxLayer>
-          <ParallaxLayer offsetPx={55} className="absolute -right-24 top-[48%]">
-            <div className="h-80 w-80 rounded-full bg-[#9B6EE0]/[0.06] blur-[110px]" />
-          </ParallaxLayer>
-        </div>
+          style={{
+            background:
+              'radial-gradient(ellipse 40% 30% at 8% 12%, rgba(184,146,242,0.09) 0%, transparent 72%), radial-gradient(ellipse 42% 32% at 94% 52%, rgba(155,110,224,0.08) 0%, transparent 72%)',
+          }}
+        />
         <div className="relative z-10">
         {isFiltering ? (
           <div>

@@ -56,13 +56,21 @@ export default function GenreWorldsSection() {
     <section
       ref={sectionRef}
       id="the-gap"
-      className="relative overflow-hidden bg-[#09080C] py-12 sm:py-16 lg:py-18"
+      className="relative scroll-mt-18 overflow-hidden bg-[#09080C] py-12 sm:py-16 lg:py-18"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent"
       />
-      <div className="mx-auto grid max-w-[1360px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 46% 58% at 72% 50%, rgba(184,146,242,0.11) 0%, rgba(184,146,242,0.03) 48%, transparent 74%)',
+        }}
+      />
+      <div className="relative z-10 mx-auto grid max-w-[1360px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
         {/* Left copy block */}
         <ParallaxLayer
           offsetPx={-18}

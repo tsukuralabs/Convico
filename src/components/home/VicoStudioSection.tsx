@@ -80,7 +80,7 @@ export default function VicoStudioSection() {
     <section
       ref={sectionRef}
       id="vico-studio"
-      className="relative overflow-hidden bg-[#09080C] py-14 sm:py-16 lg:py-20"
+      className="relative scroll-mt-18 overflow-hidden bg-[#09080C] py-14 sm:py-16 lg:py-20"
     >
       {/* Subtle top hairline transition matching adjacent sections */}
       <div
@@ -88,17 +88,15 @@ export default function VicoStudioSection() {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent"
       />
 
-      {/* Ambient layered lavender glow anchored behind the showcase center */}
-      <ParallaxLayer
-        offsetPx={-38}
-        triggerRef={sectionRef}
-        className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center"
-      >
-        <div
-          aria-hidden="true"
-          className="h-[460px] w-[780px] rounded-full bg-[#B892F2]/[0.07] blur-[140px]"
-        />
-      </ParallaxLayer>
+      {/* Ambient layered lavender glow anchored behind the showcase center (zero-cost radial gradient) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 52% 62% at 54% 50%, rgba(184,146,242,0.11) 0%, rgba(184,146,242,0.03) 46%, transparent 74%)',
+        }}
+      />
 
       {/* Main unified studio composition */}
       <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
@@ -157,26 +155,23 @@ export default function VicoStudioSection() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveIdx(idx)}
-                      className={`group relative flex w-full cursor-pointer items-center gap-3.5 overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 ${
-                        active
-                          ? 'border-[#B892F2]/60 bg-gradient-to-r from-[#B892F2]/[0.14] via-[#B892F2]/[0.07] to-[#111017]/90 text-white shadow-[0_14px_38px_-14px_rgba(184,146,242,0.42)]'
-                          : 'border-white/[0.08] bg-[#111017]/70 text-white/55 hover:border-white/20 hover:bg-[#15131E] hover:text-white/90'
-                      }`}
+                      className={`group relative flex w-full cursor-pointer items-center gap-3.5 overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 ${active
+                        ? 'border-[#B892F2]/60 bg-gradient-to-r from-[#B892F2]/[0.14] via-[#B892F2]/[0.07] to-[#111017]/90 text-white shadow-[0_14px_38px_-14px_rgba(184,146,242,0.42)]'
+                        : 'border-white/[0.08] bg-[#111017]/70 text-white/55 hover:border-white/20 hover:bg-[#15131E] hover:text-white/90'
+                        }`}
                     >
                       {/* Active left accent bar */}
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-all duration-300 ${
-                          active
-                            ? 'bg-gradient-to-b from-[#D4B8FF] via-[#B892F2] to-[#8B5FD6] opacity-100'
-                            : 'opacity-0'
-                        }`}
+                        className={`absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-all duration-300 ${active
+                          ? 'bg-gradient-to-b from-[#D4B8FF] via-[#B892F2] to-[#8B5FD6] opacity-100'
+                          : 'opacity-0'
+                          }`}
                       />
 
                       <span
-                        className={`font-mono-label text-[11px] font-semibold tabular-nums transition-colors ${
-                          active ? 'text-[#D4B8FF]' : 'text-white/30 group-hover:text-white/55'
-                        }`}
+                        className={`font-mono-label text-[11px] font-semibold tabular-nums transition-colors ${active ? 'text-[#D4B8FF]' : 'text-white/30 group-hover:text-white/55'
+                          }`}
                       >
                         {item.index}
                       </span>
@@ -186,20 +181,18 @@ export default function VicoStudioSection() {
                           “{item.prompt}”
                         </p>
                         <p
-                          className={`mt-0.5 text-[11px] transition-colors ${
-                            active ? 'text-[#C3A2F7]/85' : 'text-white/35 group-hover:text-white/55'
-                          }`}
+                          className={`mt-0.5 text-[11px] transition-colors ${active ? 'text-[#C3A2F7]/85' : 'text-white/35 group-hover:text-white/55'
+                            }`}
                         >
                           {item.genre} · {item.language}
                         </p>
                       </div>
 
                       <span
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                          active
-                            ? 'border-[#B892F2]/50 bg-[#B892F2]/20 text-[#D4B8FF] translate-x-0'
-                            : 'border-white/[0.08] bg-white/[0.02] text-white/25 group-hover:border-white/20 group-hover:text-white/70'
-                        }`}
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${active
+                          ? 'border-[#B892F2]/50 bg-[#B892F2]/20 text-[#D4B8FF] translate-x-0'
+                          : 'border-white/[0.08] bg-white/[0.02] text-white/25 group-hover:border-white/20 group-hover:text-white/70'
+                          }`}
                       >
                         {active ? (
                           <Sparkles className="h-3.5 w-3.5" />
@@ -263,33 +256,29 @@ export default function VicoStudioSection() {
                     type="button"
                     aria-label={`Preview ${item.title}`}
                     onClick={() => setActiveIdx(idx)}
-                    className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                      idx === activeIdx
-                        ? 'w-5 bg-[#C3A2F7]'
-                        : 'w-1.5 bg-white/25 hover:bg-white/55'
-                    }`}
+                    className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${idx === activeIdx
+                      ? 'w-5 bg-[#C3A2F7]'
+                      : 'w-1.5 bg-white/25 hover:bg-white/55'
+                      }`}
                   />
                 ))}
               </div>
             </div>
 
             <div className="relative">
-              {/* Soft artwork-matched color halo behind the showcase card */}
+              {/* Zero-cost artwork-tinted ambient halo behind the showcase card */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-4 overflow-hidden rounded-[36px] opacity-40 blur-3xl transition-opacity duration-700"
-              >
-                {STUDIO_EXAMPLES.map((item, idx) => (
-                  <img
-                    key={`halo-${item.id}`}
-                    src={item.image}
-                    alt=""
-                    className={`absolute inset-0 h-full w-full scale-110 object-cover transition-opacity duration-700 ${
-                      idx === activeIdx ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                ))}
-              </div>
+                className="pointer-events-none absolute -inset-8 rounded-[40px] transition-all duration-700"
+                style={{
+                  background:
+                    activeIdx === 0
+                      ? 'radial-gradient(ellipse 68% 64% at 50% 50%, rgba(140,130,242,0.22) 0%, transparent 70%)'
+                      : activeIdx === 1
+                        ? 'radial-gradient(ellipse 68% 64% at 50% 50%, rgba(195,142,218,0.22) 0%, transparent 70%)'
+                        : 'radial-gradient(ellipse 68% 64% at 50% 50%, rgba(212,162,126,0.2) 0%, rgba(184,146,242,0.08) 40%, transparent 70%)',
+                }}
+              />
 
               {/* Subtle offset deck layer for physical depth */}
               <div
@@ -310,9 +299,8 @@ export default function VicoStudioSection() {
                     key={item.id}
                     src={item.image}
                     alt={item.title}
-                    className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.04] ${
-                      idx === activeIdx ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
-                    }`}
+                    className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.04] ${idx === activeIdx ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+                      }`}
                   />
                 ))}
 

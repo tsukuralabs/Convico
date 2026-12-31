@@ -162,25 +162,26 @@ export default function WordReveal({
         }
 
         const isParagraph = Tag === 'p';
-        const duration = mode === 'line' ? 0.85 : isParagraph ? 0.68 : 0.78;
-        const yOffset = mode === 'line' ? 18 : isParagraph ? 12 : 20;
-        const blurPx = mode === 'line' ? 6 : isParagraph ? 4 : 7;
+        const useBlur = !isParagraph && targets.length <= 12;
+        const duration = mode === 'line' ? 0.65 : isParagraph ? 0.52 : 0.62;
+        const yOffset = mode === 'line' ? 14 : isParagraph ? 10 : 16;
 
         const animationVars: gsap.TweenVars = {
           opacity: 1,
           y: 0,
-          filter: 'blur(0px)',
+          ...(useBlur ? { filter: 'blur(0px)' } : {}),
           duration,
           delay: baseDelayMs / 1000,
-          stagger: mode === 'line' ? 0 : staggerMs / 1000,
-          ease: 'power3.out',
-          clearProps: 'filter,willChange',
+          stagger: mode === 'line' ? 0 : (isParagraph ? Math.min(staggerMs, 14) : Math.min(staggerMs, 38)) / 1000,
+          ease: 'power2.out',
+          force3D: true,
+          clearProps: 'filter,willChange,transform',
         };
 
         if (!immediate) {
           animationVars.scrollTrigger = {
             trigger: el,
-            start: 'top 90%',
+            start: 'top 92%',
             once: true,
           };
         }
@@ -190,7 +191,7 @@ export default function WordReveal({
           {
             opacity: 0,
             y: yOffset,
-            filter: `blur(${blurPx}px)`,
+            ...(useBlur ? { filter: 'blur(3px)' } : {}),
           },
           animationVars
         );

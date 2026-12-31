@@ -87,10 +87,14 @@ export default function Preloader() {
         fadingOut ? 'pointer-events-none scale-[1.02] opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Subtle ambient lavender halo */}
+      {/* Subtle ambient lavender halo (zero-cost radial gradient) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-64 w-64 rounded-full bg-[#B892F2]/[0.14] blur-[90px]"
+        className="pointer-events-none absolute h-80 w-80"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(184,146,242,0.18) 0%, transparent 68%)',
+        }}
       />
 
       <div className="relative z-10 flex flex-col items-center px-6">

@@ -30,7 +30,7 @@ export function useParallax(
     offsetPx = 40,
     yPercent,
     triggerRef,
-    scrub = 0.65,
+    scrub = 0.25,
     scale,
     start = 'top bottom',
     end = 'bottom top',

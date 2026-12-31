@@ -212,10 +212,14 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
         {/* Right: Floating full-bleed phone scene melting organically into background */}
         <div className="relative flex items-center justify-center lg:col-span-6 lg:justify-end lg:pr-6 xl:pr-12">
           <ParallaxLayer offsetPx={-18} triggerRef={sectionRef} className="relative">
-            {/* Soft ambient glow pooling behind the device */}
+            {/* Soft ambient glow pooling behind the device (zero-cost radial gradient) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B892F2]/[0.24] blur-[88px]"
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[360px] -translate-x-1/2 -translate-y-1/2"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(184,146,242,0.26) 0%, rgba(139,95,214,0.08) 42%, transparent 70%)',
+              }}
             />
 
             {/* Full-bleed sleek glass phone silhouette — zero outer chassis box or inner boxes */}
