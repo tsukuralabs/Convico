@@ -77,7 +77,7 @@ export default function AboutPage() {
           className="pointer-events-none absolute inset-0 will-change-transform"
         >
           <img
-            src="/images/hero-eclipse-castle.jpg"
+            src="/images/hero-eclipse-castle.webp"
             alt=""
             className="h-full w-full object-cover object-[72%_35%] opacity-38"
           />

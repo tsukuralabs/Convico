@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Globe, Play, Sparkles, Zap } from 'lucide-react';
 import { GOOGLE_PLAY_URL } from '../../config/appLinks';
 import { useParallax } from '../../hooks/useParallax';
+import PreloadImage from '../common/PreloadImage';
 import WordReveal from '../common/WordReveal';
 
 interface HeroSectionProps {
@@ -58,8 +59,9 @@ export default function HeroSection(_props: HeroSectionProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 will-change-transform"
       >
-        <img
-          src="/images/hero-eclipse-castle.jpg"
+        <PreloadImage
+          priority
+          src="/images/hero-eclipse-castle.webp"
           alt="Hooded traveler overlooking a floating fantasy castle backlit by a glowing solar eclipse"
           className="h-full w-full object-cover object-[72%_42%] sm:object-[68%_40%]"
         />

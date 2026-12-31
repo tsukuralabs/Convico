@@ -12,7 +12,7 @@ export const GENRES: Genre[] = [
     surfaceTint: 'from-[#2A1C16] via-[#141115] to-[#0D0D12]',
     borderTint: 'border-[#D9824C]/30',
     moodKeywords: ['Time powers', 'Ancient myths', 'Hidden worlds'],
-    featuredImage: '/images/hero-portal.jpg',
+    featuredImage: '/images/hero-portal.webp',
   },
   {
     slug: 'romance',
@@ -25,7 +25,7 @@ export const GENRES: Genre[] = [
     surfaceTint: 'from-[#2A171C] via-[#151014] to-[#0D0D12]',
     borderTint: 'border-[#C97B84]/30',
     moodKeywords: ['Missed timing', 'Slow tension', 'Memory'],
-    featuredImage: '/images/story-monsoon-letters.jpg',
+    featuredImage: '/images/story-monsoon-letters.webp',
   },
   {
     slug: 'drama',
@@ -38,7 +38,7 @@ export const GENRES: Genre[] = [
     surfaceTint: 'from-[#241E14] via-[#131215] to-[#0D0D12]',
     borderTint: 'border-[#C4A265]/30',
     moodKeywords: ['Family secrets', 'Dilemmas', 'Character depth'],
-    featuredImage: '/images/genre-drama.jpg',
+    featuredImage: '/images/genre-drama.webp',
   },
   {
     slug: 'psychological-horror',
@@ -51,7 +51,7 @@ export const GENRES: Genre[] = [
     surfaceTint: 'from-[#161E19] via-[#101314] to-[#0B0C0E]',
     borderTint: 'border-[#8C9B8E]/30',
     moodKeywords: ['Slow dread', 'Haunted spaces', 'Unreliable calm'],
-    featuredImage: '/images/story-darwaza.jpg',
+    featuredImage: '/images/story-darwaza.webp',
   },
   {
     slug: 'crime',
@@ -64,7 +64,7 @@ export const GENRES: Genre[] = [
     surfaceTint: 'from-[#261D13] via-[#121216] to-[#0B0C10]',
     borderTint: 'border-[#D19A5A]/30',
     moodKeywords: ['Noir', 'Highway cases', 'Alibis'],
-    featuredImage: '/images/story-dhaba.jpg',
+    featuredImage: '/images/story-dhaba.webp',
   },
   {
     slug: 'mystery',
@@ -77,7 +77,7 @@ export const GENRES: Genre[] = [
     surfaceTint: 'from-[#132127] via-[#101318] to-[#0B0C11]',
     borderTint: 'border-[#6F99A8]/30',
     moodKeywords: ['Locked rooms', 'Missing files', 'Quiet intrigue'],
-    featuredImage: '/images/story-glass-alibi.jpg',
+    featuredImage: '/images/story-glass-alibi.webp',
   },
   {
     slug: 'thriller',
@@ -90,7 +90,7 @@ export const GENRES: Genre[] = [
     surfaceTint: 'from-[#261714] via-[#131116] to-[#0C0C10]',
     borderTint: 'border-[#B86E58]/30',
     moodKeywords: ['Midnight calls', 'High tension', 'Deception'],
-    featuredImage: '/images/genre-thriller.jpg',
+    featuredImage: '/images/genre-thriller.webp',
   },
   {
     slug: 'adventure',
@@ -103,7 +103,7 @@ export const GENRES: Genre[] = [
     surfaceTint: 'from-[#261914] via-[#131419] to-[#0C0D12]',
     borderTint: 'border-[#C97A4A]/30',
     moodKeywords: ['Journeys', 'Ancient lineages', 'Discovery'],
-    featuredImage: '/images/genre-adventure.jpg',
+    featuredImage: '/images/genre-adventure.webp',
   },
   {
     slug: 'sci-fi',
@@ -116,7 +116,7 @@ export const GENRES: Genre[] = [
     surfaceTint: 'from-[#141A29] via-[#101218] to-[#0B0C11]',
     borderTint: 'border-[#6F88B8]/30',
     moodKeywords: ['Speculative', 'Late signals', 'Unknown futures'],
-    featuredImage: '/images/story-station-zero.jpg',
+    featuredImage: '/images/story-station-zero.webp',
   },
 ];
 

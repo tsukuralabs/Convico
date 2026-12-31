@@ -18,22 +18,22 @@ const INNOVATION_FEATURES = [
 const SHOWCASE_CARDS = [
   {
     id: 'story-darwaza',
-    image: '/images/innovation-portal.jpg',
-    fallbackImage: '/images/story-darwaza.jpg',
+    image: '/images/innovation-portal.webp',
+    fallbackImage: '/images/story-darwaza.webp',
     alt: 'Lone silhouette before a luminous doorway inside a misty stone hall',
     objectPosition: 'center center',
   },
   {
     id: 'story-tomorrow',
-    image: '/images/innovation-portrait.jpg',
-    fallbackImage: '/images/story-tomorrow.jpg',
+    image: '/images/innovation-portrait.webp',
+    fallbackImage: '/images/story-tomorrow.webp',
     alt: 'Contemplative young woman bathed in warm amber dusk light',
     objectPosition: 'center 25%',
   },
   {
     id: 'story-dragon',
-    image: '/images/innovation-spire.jpg',
-    fallbackImage: '/images/story-dragon.jpg',
+    image: '/images/innovation-spire.webp',
+    fallbackImage: '/images/story-dragon.webp',
     alt: 'Towering gothic sci-fi spire beneath a glowing ringed moon',
     objectPosition: 'center center',
   },

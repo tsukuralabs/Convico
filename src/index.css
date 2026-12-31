@@ -240,6 +240,28 @@ body {
   filter: blur(0);
 }
 
+@keyframes shimmerSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.img-skeleton {
+  background: linear-gradient(
+    110deg,
+    #0E0C15 20%,
+    #1A1628 45%,
+    #211B33 50%,
+    #1A1628 55%,
+    #0E0C15 80%
+  );
+  background-size: 220% 100%;
+  animation: shimmerSweep 1.6s ease-in-out infinite;
+}
+
 @layer components {
   .convico-card {
     background-color: var(--c-card-bg);
@@ -346,7 +368,8 @@ body {
   .typing-dot,
   .scene-cursor,
   .bokeh-drift,
-  .bokeh-drift-slow {
+  .bokeh-drift-slow,
+  .img-skeleton {
     animation: none;
   }
 

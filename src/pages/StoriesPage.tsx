@@ -27,6 +27,7 @@ import {
 import type { GenreSlug } from '../types/story';
 import ParallaxLayer from '../components/common/ParallaxLayer';
 import PosterCarousel from '../components/common/PosterCarousel';
+import PreloadImage from '../components/common/PreloadImage';
 import ScrollReveal from '../components/common/ScrollReveal';
 import StoryCard from '../components/common/StoryCard';
 import WordReveal from '../components/common/WordReveal';
@@ -132,6 +133,9 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                 key={story.id}
                 src={story.coverImage}
                 alt={story.title}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding={idx === 0 ? 'sync' : 'async'}
+                fetchPriority={idx === 0 ? 'high' : 'low'}
                 className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
                   idx === activeIndex ? 'opacity-100' : 'opacity-0'
                 }`}
@@ -260,7 +264,7 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                   className="group flex cursor-pointer items-center gap-3.5 rounded-2xl border border-transparent p-1.5 text-left transition-all hover:border-white/10 hover:bg-white/[0.04]"
                 >
                   <div className="relative h-[78px] w-[124px] shrink-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#15131E]">
-                    <img
+                    <PreloadImage
                       src={story.coverImage}
                       alt={story.title}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"

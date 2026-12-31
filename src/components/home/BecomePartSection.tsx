@@ -47,7 +47,7 @@ export default function BecomePartSection(_props: BecomePartSectionProps) {
         className="pointer-events-none absolute inset-0 will-change-transform"
       >
         <img
-          src="/images/experience-journal.jpg"
+          src="/images/experience-journal.webp"
           alt="Ornate black leather interactive Story Journal with embossed crescent emblem on a candlelit wooden desk"
           className="h-full w-full object-cover object-[76%_50%] sm:object-[68%_50%]"
         />

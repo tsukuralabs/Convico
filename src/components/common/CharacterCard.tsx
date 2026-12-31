@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MessageSquare } from 'lucide-react';
 import type { Character } from '../../types/story';
+import PreloadImage from './PreloadImage';
 
 interface CharacterCardProps {
   character: Character;
@@ -29,10 +30,9 @@ export default function CharacterCard({
           className="block h-full w-full"
           aria-label={`Meet ${character.name} from ${character.storyTitle}`}
         >
-          <img
+          <PreloadImage
             src={character.portraitImage}
             alt={character.name}
-            loading="lazy"
             style={{ objectPosition: character.portraitPosition ?? '50% 40%' }}
             className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06] ${
               character.portraitMode === 'scene'

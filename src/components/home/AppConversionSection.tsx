@@ -52,7 +52,7 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
         className="pointer-events-none absolute inset-0 will-change-transform"
       >
         <img
-          src="/images/cta-eclipse-horizon.jpg"
+          src="/images/cta-eclipse-horizon.webp"
           alt=""
           className="h-full w-full object-cover object-[28%_52%] opacity-60"
         />
@@ -75,7 +75,7 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
           }}
         >
           <img
-            src="/images/story-dragon.jpg"
+            src="/images/story-dragon.webp"
             alt=""
             className="h-full w-full scale-105 object-cover object-center blur-[1.5px]"
           />
@@ -99,7 +99,7 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
           }}
         >
           <img
-            src="/images/story-monsoon-letters.jpg"
+            src="/images/story-monsoon-letters.webp"
             alt=""
             className="h-full w-full scale-105 object-cover object-center blur-[2px]"
           />
@@ -228,7 +228,7 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
             >
               {/* Full-bleed vertical story world filling entire screen */}
               <img
-                src="/images/story-tomorrow.jpg"
+                src="/images/story-tomorrow.webp"
                 alt="The Boy Who Could Steal Tomorrow live scene inside the Convico app"
                 className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               />

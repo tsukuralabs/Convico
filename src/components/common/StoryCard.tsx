@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Play, MessageSquare } from 'lucide-react';
 import { getGenreBySlug } from '../../data/genres';
 import type { Story } from '../../types/story';
+import PreloadImage from './PreloadImage';
 
 interface StoryCardProps {
   story: Story;
@@ -29,10 +30,9 @@ export default function StoryCard({
           to={`/stories/${story.slug}`}
           className="relative block aspect-[2/3] overflow-hidden rounded-[18px] bg-[#111017] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-[#B892F2]/45"
         >
-          <img
+          <PreloadImage
             src={story.coverImage}
             alt={story.title}
-            loading="lazy"
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
           />
           <div
@@ -115,10 +115,9 @@ export default function StoryCard({
         className={`relative block overflow-hidden rounded-2xl bg-[#111017] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-[#B892F2]/40 ${compact ? 'aspect-[16/10]' : 'aspect-[4/3]'
           }`}
       >
-        <img
+        <PreloadImage
           src={story.coverImage}
           alt={story.title}
-          loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         <div

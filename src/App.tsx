@@ -5,6 +5,7 @@ import { getHeroFeaturedStory, getStoryBySlug } from './data/stories';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/layout/ScrollToTop';
+import Preloader from './components/common/Preloader';
 import AppDownloadModal from './components/common/AppDownloadModal';
 import StoryPreviewModal from './components/common/StoryPreviewModal';
 import HomePage from './pages/HomePage';
@@ -77,6 +78,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#09080C] text-[#F4F2F8]">
+      <Preloader />
       <ScrollToTop />
       <Navbar onOpenAppModal={openAppModal} onOpenDemo={() => jumpToDemo()} />
 

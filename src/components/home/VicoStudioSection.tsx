@@ -31,7 +31,7 @@ const STUDIO_EXAMPLES: StudioExample[] = [
     title: 'Signal From Sector Four',
     genre: 'Sci-Fi',
     language: 'English',
-    image: '/images/story-station-zero.jpg',
+    image: '/images/story-station-zero.webp',
     openingLine:
       '“Platform doors hiss open to an empty city. On the tunnel wall, a flickering beacon calls your name.”',
     sceneMeta: 'Subterranean Line · Year 2049',
@@ -44,7 +44,7 @@ const STUDIO_EXAMPLES: StudioExample[] = [
     title: 'Letters Left at Platform 3',
     genre: 'Romance',
     language: 'Hinglish',
-    image: '/images/story-monsoon-letters.jpg',
+    image: '/images/story-monsoon-letters.webp',
     openingLine:
       '“Bheegte hue bench par ek lifafa rakha hai. Andar likha tha — ‘Agar kal train na pakdo, to milna.’”',
     sceneMeta: 'Monsoon Dusk · Platform 3',
@@ -57,7 +57,7 @@ const STUDIO_EXAMPLES: StudioExample[] = [
     title: 'Aakhri Dragon Ka Waris',
     genre: 'Fantasy',
     language: 'Hinglish',
-    image: '/images/story-dragon.jpg',
+    image: '/images/story-dragon.webp',
     openingLine:
       '“Pahaadon ke neeche kuch saans le raha hai. Har dhadkan ke saath aasman mein bijli chamakti hai.”',
     sceneMeta: 'Storm Valley · Ancient Keep',
