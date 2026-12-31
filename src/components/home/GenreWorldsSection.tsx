@@ -1,6 +1,9 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Castle, Heart, Orbit, ShieldAlert } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import ParallaxLayer from '../common/ParallaxLayer';
+import WordReveal from '../common/WordReveal';
 
 interface ShowcaseGenre {
   slug: string;
@@ -47,26 +50,48 @@ const SHOWCASE_GENRES: ShowcaseGenre[] = [
  * zero boxy frames or rounded borders, melting organically into #09080C.
  */
 export default function GenreWorldsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
   return (
-    <section id="the-gap" className="relative overflow-hidden bg-[#09080C] py-16 sm:py-22 lg:py-24">
-      <div className="mx-auto grid max-w-[1360px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
+    <section
+      ref={sectionRef}
+      id="the-gap"
+      className="relative overflow-hidden bg-[#09080C] py-12 sm:py-16 lg:py-18"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent"
+      />
+      <div className="mx-auto grid max-w-[1360px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
         {/* Left copy block */}
-        <div className="lg:col-span-4">
+        <ParallaxLayer
+          offsetPx={-18}
+          triggerRef={sectionRef}
+          className="lg:col-span-4"
+        >
           <div className="flex items-center gap-4">
-            <span className="eyebrow">Discover</span>
+            <WordReveal as="span" text="Discover" className="eyebrow" />
             <span aria-hidden="true" className="h-px flex-1 bg-white/12" />
           </div>
 
-          <h2 className="font-display mt-5 text-[40px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[50px]">
+          <WordReveal
+            as="h2"
+            staggerMs={55}
+            baseDelayMs={80}
+            className="font-display mt-5 text-[40px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[50px]"
+          >
             Endless Content,
             <br />
             <span className="lavender-accent italic font-normal">Zero Agency</span>
-          </h2>
+          </WordReveal>
 
-          <p className="mt-4 max-w-[300px] text-[14px] leading-[1.65] text-white/60">
-            Dive into a universe of stories across genres — from thrillers to romance,
-            and beyond.
-          </p>
+          <WordReveal
+            as="p"
+            staggerMs={18}
+            baseDelayMs={200}
+            text="Dive into a universe of stories across genres — from thrillers to romance, and beyond."
+            className="mt-4 max-w-[300px] text-[14px] leading-[1.65] text-white/60"
+          />
 
           <Link
             to="/stories"
@@ -75,10 +100,14 @@ export default function GenreWorldsSection() {
             Explore All Genres
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
           </Link>
-        </div>
+        </ParallaxLayer>
 
         {/* Right: Single synced borderless 4-panel diagonal genre strip */}
-        <div className="relative lg:col-span-8">
+        <ParallaxLayer
+          offsetPx={24}
+          triggerRef={sectionRef}
+          className="relative lg:col-span-8"
+        >
           <div
             className="group/strip flex aspect-[16/9] w-full items-stretch overflow-hidden sm:aspect-[16/8.2]"
             style={{
@@ -91,24 +120,31 @@ export default function GenreWorldsSection() {
           >
             {SHOWCASE_GENRES.map((genre, idx) => {
               const Icon = genre.icon;
+              const panelShift = idx % 2 === 0 ? -7 : 7;
               return (
                 <Link
                   key={genre.slug}
                   to={`/stories/${genre.slug}`}
-                  className={`group relative flex-1 overflow-hidden bg-[#09080C] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:flex-[1.35] focus:outline-none ${
-                    idx > 0 ? 'border-l border-[#09080C]/90' : ''
-                  }`}
+                  className={`group relative flex-1 overflow-hidden bg-[#09080C] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:flex-[1.35] focus:outline-none ${idx > 0 ? 'border-l border-[#09080C]/90' : ''
+                    }`}
                 >
-                  {/* Counter-skewed artwork so framing stays natural */}
-                  <img
-                    src={genre.image}
-                    alt={genre.label}
-                    className="h-full w-[136%] max-w-none -translate-x-[13%] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    style={{
-                      transform: 'skewX(8deg)',
-                      objectPosition: genre.objectPosition ?? 'center',
-                    }}
-                  />
+                  {/* Parallax wrapper kept outside skewX(8deg) so image framing stays natural */}
+                  <ParallaxLayer
+                    yPercent={panelShift}
+                    scale={1.16}
+                    triggerRef={sectionRef}
+                    className="h-full w-full"
+                  >
+                    <img
+                      src={genre.image}
+                      alt={genre.label}
+                      className="h-full w-[136%] max-w-none -translate-x-[13%] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      style={{
+                        transform: 'skewX(8deg)',
+                        objectPosition: genre.objectPosition ?? 'center',
+                      }}
+                    />
+                  </ParallaxLayer>
 
                   {/* Subtle sibling dim on hover */}
                   <div
@@ -150,7 +186,7 @@ export default function GenreWorldsSection() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#09080C] to-transparent"
           />
-        </div>
+        </ParallaxLayer>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   Compass,
@@ -25,8 +25,11 @@ import {
   getStoriesByCollection,
 } from '../data/stories';
 import type { GenreSlug } from '../types/story';
+import ParallaxLayer from '../components/common/ParallaxLayer';
 import PosterCarousel from '../components/common/PosterCarousel';
+import ScrollReveal from '../components/common/ScrollReveal';
 import StoryCard from '../components/common/StoryCard';
+import WordReveal from '../components/common/WordReveal';
 
 interface StoriesPageProps {
   onJumpToDemo?: (storyId: string) => void;
@@ -70,6 +73,7 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
     return () => window.clearInterval(timer);
   }, [paused, heroPool.length]);
 
+  const heroCardRef = useRef<HTMLDivElement | null>(null);
   const activeStory = heroPool[activeIndex] ?? heroPool[0] ?? STORIES[0];
   const activeGenre = getGenreBySlug(activeStory.primaryGenre);
   const sideStories = heroPool.filter((s) => s.id !== activeStory.id).slice(0, 3);
@@ -105,24 +109,35 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-[#09080C] pb-24 pt-20 sm:pt-22">
+    <main className="min-h-screen bg-[#09080C] pb-16 pt-20 sm:pb-20 sm:pt-22">
       {/* Netflix-style Featured Story Bento */}
-      <section className="mx-auto grid max-w-[1400px] gap-6 px-5 pb-6 pt-4 sm:px-7 lg:grid-cols-12 lg:gap-7 lg:px-10">
+      <section className="mx-auto grid max-w-[1360px] gap-6 px-5 pb-4 pt-3 sm:px-8 lg:grid-cols-12 lg:gap-7 lg:px-12">
         <div
+          ref={heroCardRef}
           className="relative aspect-[16/10] overflow-hidden rounded-[26px] border border-white/[0.1] bg-[#111017] sm:aspect-[16/9] lg:col-span-8 lg:aspect-auto lg:min-h-[410px] xl:col-span-9"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          {heroPool.map((story, idx) => (
-            <img
-              key={story.id}
-              src={story.coverImage}
-              alt={story.title}
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
-                idx === activeIndex ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          ))}
+          <ParallaxLayer
+            yPercent={7}
+            scale={1.14}
+            triggerRef={heroCardRef}
+            start="top top"
+            end="bottom top"
+            scrub={0.7}
+            className="pointer-events-none absolute inset-0"
+          >
+            {heroPool.map((story, idx) => (
+              <img
+                key={story.id}
+                src={story.coverImage}
+                alt={story.title}
+                className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
+                  idx === activeIndex ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            ))}
+          </ParallaxLayer>
 
           <div
             aria-hidden="true"
@@ -174,13 +189,24 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                 )}
               </div>
 
-              <h1 className="font-display mt-2.5 text-4xl font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-5xl lg:text-[54px]">
-                {activeStory.title}
-              </h1>
+              <WordReveal
+                as="h1"
+                immediate
+                resetKey={activeStory.id}
+                text={activeStory.title}
+                staggerMs={46}
+                className="font-display mt-2.5 text-4xl font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-5xl lg:text-[54px]"
+              />
 
-              <p className="mt-2.5 line-clamp-2 max-w-lg text-sm leading-relaxed text-white/78">
-                {activeStory.shortDescription}
-              </p>
+              <WordReveal
+                as="p"
+                immediate
+                resetKey={`desc-${activeStory.id}`}
+                text={activeStory.shortDescription}
+                staggerMs={16}
+                baseDelayMs={120}
+                className="mt-2.5 line-clamp-2 max-w-lg text-sm leading-relaxed text-white/78"
+              />
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <button
@@ -267,7 +293,7 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
       </section>
 
       {/* Genre pill strip + search + preview toggle */}
-      <section className="mx-auto max-w-[1400px] px-5 py-4 sm:px-7 lg:px-10">
+      <section className="mx-auto max-w-[1360px] px-5 py-3 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-4 border-y border-white/[0.08] py-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="no-scrollbar flex flex-1 items-center gap-2 overflow-x-auto py-0.5">
             <button
@@ -346,7 +372,20 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
       </section>
 
       {/* Main Catalog: Netflix horizontal carousels OR filtered poster grid */}
-      <section className="mx-auto max-w-[1400px] px-5 pt-6 sm:px-7 lg:px-10">
+      <section className="relative overflow-x-clip mx-auto max-w-[1360px] px-5 pt-4 sm:px-8 lg:px-12">
+        {/* Subtle unified lavender parallax depth glows behind catalog shelves */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <ParallaxLayer offsetPx={-60} className="absolute -left-24 top-20">
+            <div className="h-80 w-80 rounded-full bg-[#B892F2]/[0.07] blur-[110px]" />
+          </ParallaxLayer>
+          <ParallaxLayer offsetPx={55} className="absolute -right-24 top-[48%]">
+            <div className="h-80 w-80 rounded-full bg-[#9B6EE0]/[0.06] blur-[110px]" />
+          </ParallaxLayer>
+        </div>
+        <div className="relative z-10">
         {isFiltering ? (
           <div>
             <div className="mb-6 flex items-center justify-between gap-4">
@@ -387,66 +426,76 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5">
-                {filteredStories.map((story) => (
-                  <div key={story.id} className="w-full [&>article]:w-full">
+                {filteredStories.map((story, idx) => (
+                  <ScrollReveal
+                    key={story.id}
+                    delayMs={(idx % 5) * 55}
+                    className="w-full [&>article]:w-full"
+                  >
                     <StoryCard
                       story={story}
                       poster
                       onPlayPreview={onJumpToDemo}
                     />
-                  </div>
+                  </ScrollReveal>
                 ))}
               </div>
             )}
           </div>
         ) : (
-          <div className="space-y-12">
+          <div className="space-y-10">
             {/* Stories Worth Discovering shelf */}
-            <PosterCarousel
-              id="shelf-featured"
-              title="Stories Worth Discovering"
-              subtitle="Featured interactive worlds ready to explore."
-            >
-              {[
-                ...STORIES.filter((s) => s.isFeatured),
-                ...STORIES.filter((s) => !s.isFeatured),
-              ].map((story) => (
-                <StoryCard
-                  key={`featured-${story.id}`}
-                  story={story}
-                  poster
-                  onPlayPreview={onJumpToDemo}
-                />
-              ))}
-            </PosterCarousel>
+            <ParallaxLayer offsetPx={14}>
+              <PosterCarousel
+                id="shelf-featured"
+                title="Stories Worth Discovering"
+                subtitle="Featured interactive worlds ready to explore."
+              >
+                {[
+                  ...STORIES.filter((s) => s.isFeatured),
+                  ...STORIES.filter((s) => !s.isFeatured),
+                ].map((story) => (
+                  <StoryCard
+                    key={`featured-${story.id}`}
+                    story={story}
+                    poster
+                    onPlayPreview={onJumpToDemo}
+                  />
+                ))}
+              </PosterCarousel>
+            </ParallaxLayer>
 
             {/* Stacked Collection shelves */}
-            {COLLECTION_ORDER.map((key) => {
+            {COLLECTION_ORDER.map((key, idx) => {
               const meta = COLLECTION_LABELS[key];
               const stories = getStoriesByCollection(key);
               if (stories.length === 0) return null;
 
               return (
-                <PosterCarousel
+                <ParallaxLayer
                   key={key}
-                  id={`collection-${key}`}
-                  title={meta.title}
-                  subtitle={meta.subtitle}
+                  offsetPx={idx % 2 === 0 ? -14 : 14}
                 >
-                  {stories.map((story) => (
-                    <StoryCard
-                      key={`${key}-${story.id}`}
-                      story={story}
-                      poster
-                      onPlayPreview={onJumpToDemo}
-                    />
-                  ))}
-                </PosterCarousel>
+                  <PosterCarousel
+                    id={`collection-${key}`}
+                    title={meta.title}
+                    subtitle={meta.subtitle}
+                  >
+                    {stories.map((story) => (
+                      <StoryCard
+                        key={`${key}-${story.id}`}
+                        story={story}
+                        poster
+                        onPlayPreview={onJumpToDemo}
+                      />
+                    ))}
+                  </PosterCarousel>
+                </ParallaxLayer>
               );
             })}
           </div>
         )}
-
+        </div>
       </section>
     </main>
   );

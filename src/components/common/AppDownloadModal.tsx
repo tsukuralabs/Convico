@@ -45,16 +45,16 @@ export default function AppDownloadModal({
         onClick={onClose}
       />
 
-      <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/[0.12] bg-[#0F0F14] p-7 shadow-2xl">
+      <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/[0.12] bg-[#111017] p-7 shadow-2xl">
         <div className="flex items-start justify-between border-b border-white/[0.08] pb-4">
           <div>
-            <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F0B26A]">
+            <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C3A2F7]">
               <Smartphone className="h-3.5 w-3.5" />
               {APP_CONFIG.appName} Mobile
             </p>
             <h3
               id="app-modal-title"
-              className="font-display mt-1 text-2xl font-bold text-white"
+              className="font-display mt-1 text-2xl font-medium tracking-[-0.015em] text-white"
             >
               Continue your story
             </h3>
@@ -63,7 +63,7 @@ export default function AppDownloadModal({
             type="button"
             onClick={onClose}
             aria-label="Close app download dialog"
-            className="cursor-pointer rounded-full p-1.5 text-[#8E8E98] transition-colors hover:bg-white/10 hover:text-white"
+            className="cursor-pointer rounded-full p-1.5 text-white/55 transition-colors hover:bg-white/10 hover:text-white"
           >
             <X className="h-5 w-5" />
           </button>
@@ -71,23 +71,23 @@ export default function AppDownloadModal({
 
         <div className="mt-5 space-y-4">
           {savedSession && (
-            <div className="rounded-2xl border border-white/[0.08] bg-[#16161D] p-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#16141F] p-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#F0B26A]">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C3A2F7]">
                     Saved Preview
                   </p>
-                  <p className="font-display mt-0.5 text-base font-bold text-white">
+                  <p className="font-display mt-0.5 text-base font-medium text-white">
                     {savedSession.storyTitle}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#8E8E98]">
+                  <p className="mt-0.5 text-xs text-white/55">
                     With {savedSession.characterName} · {savedSession.turnIndex} replies
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => persistSession(null)}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-[#8E8E98] hover:text-white"
+                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-white/55 hover:text-white"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Clear
@@ -96,7 +96,7 @@ export default function AppDownloadModal({
             </div>
           )}
 
-          <p className="text-sm leading-relaxed text-[#9A9AA6]">
+          <p className="text-sm leading-relaxed text-white/65">
             {contextNote ??
               'Discover full-length story worlds and keep talking with every character inside the Convico mobile application.'}
           </p>
@@ -108,13 +108,13 @@ export default function AppDownloadModal({
                 type="button"
                 onClick={() => setSelectedStore(store.id)}
                 className={`flex cursor-pointer items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all ${selectedStore === store.id
-                  ? 'border-white bg-white text-[#070709]'
-                  : 'border-white/[0.12] bg-[#15151C] text-white hover:border-white/35'
+                  ? 'border-white bg-white text-[#09080C]'
+                  : 'border-white/[0.12] bg-white/[0.03] text-white hover:border-[#B892F2]/50'
                   }`}
               >
                 <div>
                   <p
-                    className={`text-[9px] font-semibold uppercase tracking-[0.12em] ${selectedStore === store.id ? 'text-black/60' : 'text-[#8E8E98]'
+                    className={`text-[9px] font-semibold uppercase tracking-[0.12em] ${selectedStore === store.id ? 'text-black/60' : 'text-white/50'
                       }`}
                   >
                     {store.isPlaceholder ? 'Placeholder' : store.subtitle}
@@ -127,16 +127,16 @@ export default function AppDownloadModal({
           </div>
 
           {selectedStore && (
-            <div className="rounded-2xl border border-white/[0.1] bg-[#070709] p-4 text-xs text-white">
-              <div className="flex items-center gap-1.5 font-medium text-[#F0B26A]">
+            <div className="rounded-2xl border border-white/[0.1] bg-[#09080C] p-4 text-xs text-white">
+              <div className="flex items-center gap-1.5 font-medium text-[#C3A2F7]">
                 <ExternalLink className="h-3.5 w-3.5" />
                 {APP_CONFIG.stores[selectedStore].storeName} placeholder config
               </div>
-              <p className="mt-1.5 text-[#8E8E98]">
+              <p className="mt-1.5 text-white/55">
                 Update <code className="font-mono text-white">src/config/appLinks.ts</code>{' '}
                 with the live store URL before launch.
               </p>
-              <p className="mt-2 truncate font-mono text-[11px] text-[#7A7A86]">
+              <p className="mt-2 truncate font-mono text-[11px] text-white/45">
                 {getStoreDeepLink(selectedStore, savedSession?.storySlug)}
               </p>
             </div>

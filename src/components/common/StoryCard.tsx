@@ -27,7 +27,7 @@ export default function StoryCard({
       <article className="group w-[178px] shrink-0 snap-start sm:w-[196px] lg:w-[204px]">
         <Link
           to={`/stories/${story.slug}`}
-          className="relative block aspect-[2/3] overflow-hidden rounded-[18px] bg-[#121217] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-white/30"
+          className="relative block aspect-[2/3] overflow-hidden rounded-[18px] bg-[#111017] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-[#B892F2]/45"
         >
           <img
             src={story.coverImage}
@@ -39,7 +39,7 @@ export default function StoryCard({
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'linear-gradient(to top, rgba(7,7,9,0.92) 0%, rgba(7,7,9,0.22) 48%, rgba(7,7,9,0.12) 100%)',
+                'linear-gradient(to top, rgba(9,8,12,0.92) 0%, rgba(9,8,12,0.22) 48%, rgba(9,8,12,0.12) 100%)',
             }}
           />
 
@@ -70,7 +70,7 @@ export default function StoryCard({
           {/* Poster-style bottom title overlay */}
           <div className="absolute inset-x-3.5 bottom-3.5">
             {story.demoAvailable && (
-              <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[#070709]">
+              <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[#09080C]">
                 <MessageSquare className="h-2.5 w-2.5" />
                 Preview
               </span>
@@ -99,7 +99,7 @@ export default function StoryCard({
             )}
           </div>
           <Link to={`/stories/${story.slug}`} className="mt-1 block">
-            <p className="truncate text-[13.5px] font-medium text-[#F5F5F7] transition-colors group-hover:text-white">
+            <p className="truncate text-[13.5px] font-medium text-[#F4F2F8] transition-colors group-hover:text-[#D4B8FF]">
               {story.title}
             </p>
           </Link>
@@ -112,7 +112,7 @@ export default function StoryCard({
     <article className="group flex h-full flex-col">
       <Link
         to={`/stories/${story.slug}`}
-        className={`relative block overflow-hidden rounded-2xl bg-[#121217] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-white/25 ${compact ? 'aspect-[16/10]' : 'aspect-[4/3]'
+        className={`relative block overflow-hidden rounded-2xl bg-[#111017] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-[#B892F2]/40 ${compact ? 'aspect-[16/10]' : 'aspect-[4/3]'
           }`}
       >
         <img
@@ -125,7 +125,7 @@ export default function StoryCard({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(to top, rgba(7,7,9,0.78) 0%, rgba(7,7,9,0.08) 60%)',
+              'linear-gradient(to top, rgba(9,8,12,0.82) 0%, rgba(9,8,12,0.08) 60%)',
           }}
         />
         <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-2">
@@ -137,7 +137,7 @@ export default function StoryCard({
             {primaryGenre?.name ?? story.primaryGenre}
           </span>
           {story.demoAvailable && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#070709]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#09080C]">
               <MessageSquare className="h-2.5 w-2.5" />
               Preview
             </span>
@@ -147,15 +147,15 @@ export default function StoryCard({
 
       <div className="mt-3 flex flex-1 flex-col px-0.5">
         <Link to={`/stories/${story.slug}`} className="block">
-          <h3 className="font-display text-[21px] font-medium leading-snug text-[#F5F5F7] transition-colors group-hover:text-white">
+          <h3 className="font-display text-[21px] font-medium leading-snug text-[#F4F2F8] transition-colors group-hover:text-[#D4B8FF]">
             {story.title}
           </h3>
         </Link>
-        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-[#8E8E98]">
+        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-white/55">
           {story.shortDescription}
         </p>
         {showHook && (
-          <p className="mt-2.5 border-l border-white/20 pl-3 text-[12.5px] italic leading-snug text-[#C4C4CC]">
+          <p className="mt-2.5 border-l border-[#B892F2]/35 pl-3 text-[12.5px] italic leading-snug text-white/75">
             {story.openingHook}
           </p>
         )}

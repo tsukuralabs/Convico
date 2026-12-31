@@ -21,8 +21,8 @@ const FEATURED_SHELVES: StoryCollection[] = [
  */
 export default function MoreStoriesSection() {
   return (
-    <section id="collections" className="bg-[#070709] py-6 sm:py-8">
-      <div className="mx-auto max-w-[1400px] space-y-12 px-5 sm:px-7 lg:px-10">
+    <section id="collections" className="bg-[#09080C] py-6 sm:py-8">
+      <div className="mx-auto max-w-[1360px] space-y-10 px-5 sm:px-8 lg:px-12">
         {FEATURED_SHELVES.map((key) => {
           const meta = COLLECTION_LABELS[key];
           const stories = getStoriesByCollection(key);

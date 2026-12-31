@@ -23,9 +23,9 @@ export default function InvestorsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#070709] pb-24 pt-28 sm:pt-32">
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
-        <div className="border-b border-[#F5F5F7]/12 pb-10">
+    <main className="min-h-screen bg-[#09080C] pb-16 pt-24 sm:pb-20 sm:pt-28">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <div className="border-b border-white/[0.08] pb-8">
           <SectionHeader
             eyebrow="Investors"
             title="Investor enquiries"
@@ -33,17 +33,17 @@ export default function InvestorsPage() {
           />
         </div>
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-6">
+        <div className="mt-10 grid gap-10 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-6">
             {INVESTOR_NOTES.map((note) => (
               <div
                 key={note.title}
-                className="rounded-2xl border border-[#F5F5F7]/10 bg-[#0F0F14] p-6"
+                className="rounded-2xl border border-white/[0.08] bg-[#111017] p-6"
               >
-                <h2 className="font-display text-2xl font-normal text-[#F5F5F7]">
+                <h2 className="font-display text-2xl font-medium tracking-[-0.015em] text-white">
                   {note.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#8E8E98]">
+                <p className="mt-2 text-sm leading-relaxed text-white/60">
                   {note.detail}
                 </p>
               </div>
@@ -51,18 +51,18 @@ export default function InvestorsPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-2xl border border-[#F5F5F7]/12 bg-[#0F0F14] p-7 sm:p-9">
-              <p className="eyebrow text-[#F0B26A]">Walkthrough Request</p>
-              <h3 className="font-display mt-2 text-3xl font-normal text-[#F5F5F7]">
+            <div className="rounded-2xl border border-white/[0.1] bg-[#111017] p-7 sm:p-8">
+              <p className="eyebrow text-[#C3A2F7]">Walkthrough Request</p>
+              <h3 className="font-display mt-2 text-3xl font-medium tracking-[-0.015em] text-white">
                 Start a conversation
               </h3>
 
               {submitted ? (
-                <div className="mt-8 rounded-xl border border-[#F0B26A]/30 bg-[#070709] p-5">
-                  <p className="text-sm font-semibold text-[#F5F5F7]">
+                <div className="mt-7 rounded-xl border border-[#B892F2]/30 bg-[#09080C] p-5">
+                  <p className="text-sm font-semibold text-white">
                     Enquiry saved locally (prototype simulation)
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#8E8E98]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-white/60">
                     Thank you, {name}. Connect a backend form endpoint before public launch.
                   </p>
                   <button
@@ -74,13 +74,13 @@ export default function InvestorsPage() {
                       setOrg('');
                       setMessage('');
                     }}
-                    className="mt-5 cursor-pointer rounded-full bg-[#F0B26A] px-4 py-2 text-xs font-semibold text-[#070709]"
+                    className="mt-5 cursor-pointer rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#09080C]"
                   >
                     Submit another
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                   <div>
                     <label htmlFor="inv-name" className="eyebrow block text-[10px]">
                       Name *
@@ -91,7 +91,7 @@ export default function InvestorsPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Full name"
-                      className="mt-2 w-full rounded-xl border border-[#F5F5F7]/14 bg-[#070709] px-4 py-3 text-sm text-[#F5F5F7] placeholder-[#8E8E98]/65 focus:border-[#F0B26A] focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-white/[0.12] bg-[#09080C] px-4 py-3 text-sm text-white placeholder-white/40 focus:border-[#B892F2] focus:outline-none"
                     />
                   </div>
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -105,7 +105,7 @@ export default function InvestorsPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@firm.com"
-                        className="mt-2 w-full rounded-xl border border-[#F5F5F7]/14 bg-[#070709] px-4 py-3 text-sm text-[#F5F5F7] placeholder-[#8E8E98]/65 focus:border-[#F0B26A] focus:outline-none"
+                        className="mt-2 w-full rounded-xl border border-white/[0.12] bg-[#09080C] px-4 py-3 text-sm text-white placeholder-white/40 focus:border-[#B892F2] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -118,7 +118,7 @@ export default function InvestorsPage() {
                         value={org}
                         onChange={(e) => setOrg(e.target.value)}
                         placeholder="Optional"
-                        className="mt-2 w-full rounded-xl border border-[#F5F5F7]/14 bg-[#070709] px-4 py-3 text-sm text-[#F5F5F7] placeholder-[#8E8E98]/65 focus:border-[#F0B26A] focus:outline-none"
+                        className="mt-2 w-full rounded-xl border border-white/[0.12] bg-[#09080C] px-4 py-3 text-sm text-white placeholder-white/40 focus:border-[#B892F2] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -132,18 +132,18 @@ export default function InvestorsPage() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="What would you like to discuss?"
-                      className="mt-2 w-full rounded-xl border border-[#F5F5F7]/14 bg-[#070709] px-4 py-3 text-sm text-[#F5F5F7] placeholder-[#8E8E98]/65 focus:border-[#F0B26A] focus:outline-none"
+                      className="mt-2 w-full rounded-xl border border-white/[0.12] bg-[#09080C] px-4 py-3 text-sm text-white placeholder-white/40 focus:border-[#B892F2] focus:outline-none"
                     />
                   </div>
                   {error && (
-                    <p role="alert" className="flex items-center gap-1.5 text-xs text-[#F0B26A]">
+                    <p role="alert" className="flex items-center gap-1.5 text-xs text-[#D4B8FF]">
                       <AlertCircle className="h-3.5 w-3.5" />
                       {error}
                     </p>
                   )}
                   <button
                     type="submit"
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F0B26A] px-6 py-3 text-sm font-semibold text-[#070709] hover:bg-[#F5C387]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-[13.5px] font-semibold text-[#09080C] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
                   >
                     Send Enquiry
                     <ArrowRight className="h-4 w-4" />

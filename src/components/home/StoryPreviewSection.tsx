@@ -268,7 +268,7 @@ export default function StoryPreviewSection({
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/85">
               <span
                 className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: genre?.accentHex ?? '#F0B26A' }}
+                style={{ backgroundColor: genre?.accentHex ?? '#B892F2' }}
                 aria-hidden="true"
               />
               <span>{genre?.name ?? activeStory.primaryGenre}</span>
@@ -287,7 +287,7 @@ export default function StoryPreviewSection({
             <div className="mt-5">
               <Link
                 to={`/stories/${activeStory.slug}`}
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#F0B26A]"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#C3A2F7]"
               >
                 <span>Explore story</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -478,7 +478,7 @@ export default function StoryPreviewSection({
                   </form>
 
                   {inputError && (
-                    <p role="alert" className="mt-2 pl-4 text-xs text-[#F0B26A]">
+                    <p role="alert" className="mt-2 pl-4 text-xs text-[#D4B8FF]">
                       {inputError}
                     </p>
                   )}

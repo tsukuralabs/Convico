@@ -1,4 +1,7 @@
+import { useRef } from 'react';
 import { BookOpen, Coins, Globe, Layers } from 'lucide-react';
+import { useParallax } from '../../hooks/useParallax';
+import WordReveal from '../common/WordReveal';
 
 interface BecomePartSectionProps {
   onJumpToDemo: () => void;
@@ -17,17 +20,38 @@ const EXPERIENCE_PILLS = [
  * graceful subtle divider curve, and 4 compact horizontal feature pills.
  */
 export default function BecomePartSection(_props: BecomePartSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const bgRef = useRef<HTMLDivElement | null>(null);
+
+  useParallax(bgRef, {
+    yPercent: 9,
+    scale: 1.16,
+    triggerRef: sectionRef,
+    scrub: 0.7,
+  });
+
   return (
     <section
+      ref={sectionRef}
       id="core-features"
-      className="relative flex min-h-[420px] items-center overflow-hidden bg-[#09080C] py-20 sm:min-h-[470px] sm:py-24"
+      className="relative flex min-h-[380px] items-center overflow-hidden bg-[#09080C] py-14 sm:min-h-[420px] sm:py-16"
     >
-      {/* Bespoke dark journal render on right */}
-      <img
-        src="/images/experience-journal.jpg"
-        alt="Ornate black leather interactive Story Journal with embossed crescent emblem on a candlelit wooden desk"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[76%_50%] sm:object-[68%_50%]"
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent"
       />
+      {/* Bespoke dark journal render on right with parallax depth */}
+      <div
+        ref={bgRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 will-change-transform"
+      >
+        <img
+          src="/images/experience-journal.jpg"
+          alt="Ornate black leather interactive Story Journal with embossed crescent emblem on a candlelit wooden desk"
+          className="h-full w-full object-cover object-[76%_50%] sm:object-[68%_50%]"
+        />
+      </div>
 
       {/* Obsidian gradient fade so left copy stays razor-sharp */}
       <div
@@ -47,42 +71,28 @@ export default function BecomePartSection(_props: BecomePartSectionProps) {
         }}
       />
 
-      {/* Subtle sweeping curved hairline accent matching reference */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 360"
-        fill="none"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-25"
-      >
-        <path
-          d="M0 320 C 460 320, 620 40, 1440 30"
-          stroke="url(#expCurve)"
-          strokeWidth="1"
-        />
-        <defs>
-          <linearGradient id="expCurve" x1="0" y1="0" x2="1440" y2="0">
-            <stop offset="0%" stopColor="rgba(255,255,255,0)" />
-            <stop offset="45%" stopColor="rgba(184,146,242,0.6)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-          </linearGradient>
-        </defs>
-      </svg>
-
       <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
-          <p className="eyebrow">The Experience</p>
+          <WordReveal as="p" text="The Experience" className="eyebrow" />
 
-          <h2 className="font-display mt-4 text-[42px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[54px]">
+          <WordReveal
+            as="h2"
+            staggerMs={55}
+            baseDelayMs={80}
+            className="font-display mt-4 text-[42px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[54px]"
+          >
             Built for
             <br />
             Interactive <span className="lavender-accent italic font-normal">Storytelling</span>
-          </h2>
+          </WordReveal>
 
-          <p className="mt-4 max-w-[420px] text-[14.5px] leading-[1.65] text-white/65">
-            Every feature is crafted to make every scene feel cinematic, responsive,
-            and uniquely yours.
-          </p>
+          <WordReveal
+            as="p"
+            staggerMs={18}
+            baseDelayMs={200}
+            text="Every feature is crafted to make every scene feel cinematic, responsive, and uniquely yours."
+            className="mt-4 max-w-[420px] text-[14.5px] leading-[1.65] text-white/65"
+          />
 
           {/* 4 horizontal minimalist icon pills matching reference */}
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">

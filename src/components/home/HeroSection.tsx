@@ -1,6 +1,9 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Globe, Play, Sparkles, Zap } from 'lucide-react';
 import { GOOGLE_PLAY_URL } from '../../config/appLinks';
+import { useParallax } from '../../hooks/useParallax';
+import WordReveal from '../common/WordReveal';
 
 interface HeroSectionProps {
   onJumpToDemo: (storyId?: string) => void;
@@ -13,17 +16,54 @@ interface HeroSectionProps {
  * solid white Get the App pill + circular play button, and vertical left-edge Scroll indicator.
  */
 export default function HeroSection(_props: HeroSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const bgRef = useRef<HTMLDivElement | null>(null);
+  const copyRef = useRef<HTMLDivElement | null>(null);
+  const scrollCueRef = useRef<HTMLAnchorElement | null>(null);
+
+  useParallax(bgRef, {
+    yPercent: 9,
+    scale: 1.15,
+    triggerRef: sectionRef,
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 0.7,
+  });
+
+  useParallax(copyRef, {
+    offsetPx: -34,
+    triggerRef: sectionRef,
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 0.65,
+  });
+
+  useParallax(scrollCueRef, {
+    offsetPx: -24,
+    triggerRef: sectionRef,
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 0.6,
+  });
+
   return (
     <section
+      ref={sectionRef}
       id="hero"
-      className="relative flex min-h-[700px] items-center overflow-hidden bg-[#09080C] pt-18 sm:min-h-[760px] lg:min-h-[800px]"
+      className="relative flex min-h-[620px] items-center overflow-hidden bg-[#09080C] pt-18 sm:min-h-[680px] lg:min-h-[720px]"
     >
-      {/* Full-bleed bespoke eclipse castle artwork */}
-      <img
-        src="/images/hero-eclipse-castle.jpg"
-        alt="Hooded traveler overlooking a floating fantasy castle backlit by a glowing solar eclipse"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_42%] sm:object-[68%_40%]"
-      />
+      {/* Full-bleed bespoke eclipse castle artwork with scroll parallax */}
+      <div
+        ref={bgRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 will-change-transform"
+      >
+        <img
+          src="/images/hero-eclipse-castle.jpg"
+          alt="Hooded traveler overlooking a floating fantasy castle backlit by a glowing solar eclipse"
+          className="h-full w-full object-cover object-[72%_42%] sm:object-[68%_40%]"
+        />
+      </div>
 
       {/* Seamless obsidian vignette fades left, top, and bottom */}
       <div
@@ -45,9 +85,10 @@ export default function HeroSection(_props: HeroSectionProps) {
 
       {/* Vertical left-edge Scroll indicator matching reference */}
       <a
+        ref={scrollCueRef}
         href="#the-gap"
         aria-label="Scroll to Discover section"
-        className="absolute bottom-8 left-4 z-20 hidden flex-col items-center gap-2.5 text-[10px] font-medium tracking-[0.22em] text-white/50 transition-colors hover:text-white lg:flex xl:left-7"
+        className="absolute bottom-8 left-4 z-20 hidden flex-col items-center gap-2.5 text-[10px] font-medium tracking-[0.22em] text-white/50 transition-colors hover:text-white will-change-transform lg:flex xl:left-7"
       >
         <span className="-rotate-90 origin-center mb-3">Scroll</span>
         <span className="h-9 w-px bg-gradient-to-b from-white/10 to-white/55" />
@@ -55,20 +96,33 @@ export default function HeroSection(_props: HeroSectionProps) {
       </a>
 
       {/* Foreground Copy */}
-      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 pb-20 pt-14 sm:px-8 lg:px-12">
+      <div
+        ref={copyRef}
+        className="relative z-10 mx-auto w-full max-w-[1360px] px-5 pb-14 pt-10 will-change-transform sm:px-8 lg:px-12"
+      >
         <div className="max-w-[560px]">
-          <p className="eyebrow">Convico</p>
+          <WordReveal as="p" text="Convico" immediate baseDelayMs={60} className="eyebrow" />
 
-          <h1 className="font-display mt-5 text-[56px] font-medium leading-[0.98] tracking-[-0.02em] text-white sm:text-[72px] lg:text-[84px]">
+          <WordReveal
+            as="h1"
+            immediate
+            staggerMs={65}
+            baseDelayMs={140}
+            className="font-display mt-5 text-[56px] font-medium leading-[0.98] tracking-[-0.02em] text-white sm:text-[72px] lg:text-[84px]"
+          >
             Step Inside
             <br />
             Every <span className="lavender-accent italic font-normal">Story</span>
-          </h1>
+          </WordReveal>
 
-          <p className="mt-6 max-w-[440px] text-[15px] leading-[1.6] text-white/75 sm:text-[16.5px]">
-            Play serialized AI stories in Hinglish and English, shape every scene,
-            and create your own worlds in Vico AI Studio.
-          </p>
+          <WordReveal
+            as="p"
+            immediate
+            staggerMs={18}
+            baseDelayMs={360}
+            text="Play serialized AI stories in Hinglish and English, shape every scene, and create your own worlds in Vico AI Studio."
+            className="mt-6 max-w-[440px] text-[15px] leading-[1.6] text-white/75 sm:text-[16.5px]"
+          />
 
           {/* 3 inline feature tags matching reference */}
           <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[12.5px] font-medium text-white/70">

@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import WordReveal from './WordReveal';
 
 interface PosterCarouselProps {
   title: string;
@@ -51,11 +52,20 @@ export default function PosterCarousel({
     <div id={id} className="w-full">
       <div className="mb-5 flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-display text-[26px] font-medium tracking-[-0.015em] text-white sm:text-[30px]">
-            {title}
-          </h2>
+          <WordReveal
+            as="h2"
+            text={title}
+            staggerMs={48}
+            className="font-display text-[26px] font-medium tracking-[-0.015em] text-white sm:text-[30px]"
+          />
           {subtitle && (
-            <p className="mt-1 text-xs text-[#8E8E98] sm:text-[13px]">{subtitle}</p>
+            <WordReveal
+              as="p"
+              text={subtitle}
+              staggerMs={16}
+              baseDelayMs={100}
+              className="mt-1 text-xs text-[#8E8E98] sm:text-[13px]"
+            />
           )}
         </div>
 

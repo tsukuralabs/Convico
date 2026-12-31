@@ -15,11 +15,11 @@ export default function GenreBadge({
 }: GenreBadgeProps) {
   const genre = getGenreBySlug(slug);
   const label = genre?.name ?? slug;
-  const accent = genre?.accentHex ?? '#F0B26A';
+  const accent = genre?.accentHex ?? '#B892F2';
 
   const classes = subtle
-    ? 'inline-flex items-center gap-1.5 text-[11px] font-medium text-[#8E8E98] transition-colors hover:text-white'
-    : 'inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md transition-colors hover:border-white/35 hover:text-white';
+    ? 'link-hover inline-flex items-center gap-1.5 text-[11px] font-medium text-white/55'
+    : 'inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C3A2F7]/65 hover:bg-[#B892F2]/15 hover:text-white';
 
   const inner = (
     <>

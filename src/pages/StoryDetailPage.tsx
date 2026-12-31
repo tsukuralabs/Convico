@@ -1,11 +1,14 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, MessageSquare, Smartphone } from 'lucide-react';
 import { getCharactersForStory } from '../data/characters';
 import { STORIES } from '../data/stories';
 import type { Story } from '../types/story';
+import { useParallax } from '../hooks/useParallax';
 import GenreBadge from '../components/common/GenreBadge';
 import StoryCard from '../components/common/StoryCard';
 import CharacterCard from '../components/common/CharacterCard';
+import WordReveal from '../components/common/WordReveal';
 
 interface StoryDetailPageProps {
   story: Story;
@@ -18,6 +21,18 @@ export default function StoryDetailPage({
   onJumpToDemo,
   onOpenAppModal,
 }: StoryDetailPageProps) {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const heroBgRef = useRef<HTMLDivElement | null>(null);
+
+  useParallax(heroBgRef, {
+    yPercent: 9,
+    scale: 1.15,
+    triggerRef: heroRef,
+    start: 'top top',
+    end: 'bottom top',
+    scrub: 0.7,
+  });
+
   const characters = getCharactersForStory(story.id);
   const relatedStories = STORIES.filter(
     (item) =>
@@ -25,66 +40,93 @@ export default function StoryDetailPage({
   ).slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-[#070709] pb-24 pt-16">
+    <main className="min-h-screen bg-[#09080C] pb-16 pt-18 sm:pb-20">
       {/* Full-bleed story plate */}
-      <section className="relative overflow-hidden border-b border-[#F5F5F7]/12 py-20 sm:py-28">
-        <img
-          src={story.coverImage}
-          alt={story.title}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50"
-        />
+      <section
+        ref={heroRef}
+        className="relative overflow-hidden border-b border-white/[0.08] py-14 sm:py-20"
+      >
+        <div
+          ref={heroBgRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 will-change-transform"
+        >
+          <img
+            src={story.coverImage}
+            alt={story.title}
+            className="h-full w-full object-cover opacity-48"
+          />
+        </div>
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(to top, rgba(9,11,16,0.98) 0%, rgba(9,11,16,0.62) 55%, rgba(9,11,16,0.48) 100%)',
+              'linear-gradient(to top, #09080C 0%, rgba(9,8,12,0.68) 55%, rgba(9,8,12,0.52) 100%)',
           }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-10">
+        <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
           <Link
             to="/stories"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#8E8E98] transition-colors hover:text-[#F5F5F7]"
+            className="link-hover inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-white/55"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             All Stories
           </Link>
 
-          <div className="mt-10 max-w-3xl">
+          <div className="mt-8 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2.5">
               {story.genres.map((g) => (
                 <GenreBadge key={g} slug={g} interactive />
               ))}
               {story.languageHint && (
-                <span className="rounded-full border border-[#F0B26A]/40 bg-[#F0B26A]/12 px-3 py-1 text-[11px] font-medium text-[#F0B26A]">
+                <span className="rounded-full border border-[#B892F2]/35 bg-[#B892F2]/12 px-3 py-1 text-[11px] font-medium text-[#D4B8FF]">
                   {story.languageHint}
                 </span>
               )}
               {story.isSamplePrototype && (
-                <span className="text-[11px] uppercase tracking-[0.14em] text-[#8E8E98]">
+                <span className="text-[11px] uppercase tracking-[0.14em] text-white/50">
                   Sample Concept
                 </span>
               )}
             </div>
 
-            <h1 className="font-display mt-5 text-5xl font-normal leading-[1.03] text-[#F5F5F7] sm:text-6xl">
-              {story.title}
-            </h1>
+            <WordReveal
+              as="h1"
+              immediate
+              resetKey={story.id}
+              text={story.title}
+              staggerMs={52}
+              baseDelayMs={80}
+              className="font-display mt-5 text-4xl font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-5xl lg:text-6xl"
+            />
             {story.subtitle && (
-              <p className="mt-2 font-display text-2xl italic text-[#8E8E98]">
-                {story.subtitle}
-              </p>
+              <WordReveal
+                as="p"
+                immediate
+                resetKey={`sub-${story.id}`}
+                text={story.subtitle}
+                staggerMs={32}
+                baseDelayMs={180}
+                className="mt-2 font-display text-2xl italic text-white/60"
+              />
             )}
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F5F5F7]/85">
-              {story.shortDescription}
-            </p>
+            <WordReveal
+              as="p"
+              immediate
+              resetKey={`desc-${story.id}`}
+              text={story.shortDescription}
+              staggerMs={16}
+              baseDelayMs={260}
+              className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-white/80"
+            />
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-4">
               {story.demoAvailable ? (
                 <button
                   type="button"
                   onClick={() => onJumpToDemo(story.id)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F0B26A] px-6 py-3 text-sm font-semibold text-[#070709] transition-colors hover:bg-[#F5C387]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-[13.5px] font-semibold text-[#09080C] shadow-[0_12px_36px_rgba(255,255,255,0.14)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
                 >
                   <MessageSquare className="h-4 w-4" />
                   Try Interactive Preview
@@ -97,7 +139,7 @@ export default function StoryDetailPage({
                       `“${story.title}” is a sample story concept planned for the Convico mobile application.`
                     )
                   }
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F0B26A] px-6 py-3 text-sm font-semibold text-[#070709] transition-colors hover:bg-[#F5C387]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-[13.5px] font-semibold text-[#09080C] shadow-[0_12px_36px_rgba(255,255,255,0.14)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
                 >
                   <Smartphone className="h-4 w-4" />
                   Continue in Convico App
@@ -111,7 +153,7 @@ export default function StoryDetailPage({
                     `Save “${story.title}” to continue inside the Convico mobile app (placeholder link).`
                   )
                 }
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#F5F5F7]/25 bg-[#0F0F14]/70 px-5 py-3 text-sm font-medium text-[#F5F5F7] backdrop-blur-sm transition-colors hover:border-[#F0B26A] hover:text-[#F0B26A]"
+                className="glass-outline-btn inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-3 text-[13.5px] font-medium text-white"
               >
                 Get the App
                 <ArrowRight className="h-4 w-4" />
@@ -122,47 +164,47 @@ export default function StoryDetailPage({
       </section>
 
       {/* Story dossier */}
-      <section className="mx-auto max-w-[1360px] px-5 py-16 sm:px-8 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="space-y-10 lg:col-span-8">
-            <blockquote className="rounded-2xl border border-[#F0B26A]/25 bg-[#0F0F14] p-7 font-display text-2xl italic leading-snug text-[#F5F5F7] sm:text-3xl">
+      <section className="mx-auto max-w-[1360px] px-5 py-12 sm:px-8 sm:py-14 lg:px-12">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="space-y-8 lg:col-span-8">
+            <blockquote className="rounded-2xl border border-[#B892F2]/25 bg-[#111017] p-6 font-display text-2xl italic leading-snug text-white sm:p-7 sm:text-3xl">
               {story.openingHook}
             </blockquote>
 
             <div>
-              <p className="eyebrow text-[#F0B26A]">Premise</p>
-              <p className="mt-3 max-w-prose text-base leading-relaxed text-[#F5F5F7]/85">
+              <p className="eyebrow text-[#C3A2F7]">Premise</p>
+              <p className="mt-3 max-w-prose text-[15.5px] leading-relaxed text-white/80">
                 {story.premise}
               </p>
             </div>
 
-            <div className="border-t border-[#F5F5F7]/12 pt-8">
+            <div className="border-t border-white/[0.08] pt-7">
               <p className="eyebrow">Opening Scene</p>
-              <p className="mt-3 max-w-prose text-sm leading-relaxed text-[#8E8E98]">
+              <p className="mt-3 max-w-prose text-sm leading-relaxed text-white/60">
                 {story.sceneContext}
               </p>
             </div>
           </div>
 
           <aside className="lg:col-span-4">
-            <div className="rounded-2xl border border-[#F5F5F7]/12 bg-[#0F0F14] p-6">
-              <p className="eyebrow text-[#F0B26A]">Story Notes</p>
+            <div className="rounded-2xl border border-white/[0.1] bg-[#111017] p-6">
+              <p className="eyebrow text-[#C3A2F7]">Story Notes</p>
               <dl className="mt-5 space-y-5 text-sm">
                 <div>
                   <dt className="eyebrow text-[10px]">Setting</dt>
-                  <dd className="mt-1.5 text-[#F5F5F7]">{story.setting}</dd>
+                  <dd className="mt-1.5 text-white/90">{story.setting}</dd>
                 </div>
                 <div>
                   <dt className="eyebrow text-[10px]">Tone</dt>
-                  <dd className="mt-1.5 text-[#F5F5F7]">{story.tone}</dd>
+                  <dd className="mt-1.5 text-white/90">{story.tone}</dd>
                 </div>
                 <div>
                   <dt className="eyebrow text-[10px]">Atmosphere</dt>
-                  <dd className="mt-1.5 text-[#8E8E98]">{story.atmosphereNote}</dd>
+                  <dd className="mt-1.5 text-white/60">{story.atmosphereNote}</dd>
                 </div>
                 <div>
                   <dt className="eyebrow text-[10px]">Availability</dt>
-                  <dd className="mt-1.5 text-[#8E8E98]">
+                  <dd className="mt-1.5 text-white/60">
                     {story.demoAvailable
                       ? 'Interactive 3-turn simulated preview available on web'
                       : 'Sample catalogue concept for the mobile app'}
@@ -175,22 +217,22 @@ export default function StoryDetailPage({
 
         {/* Characters in this story */}
         {characters.length > 0 && (
-          <div className="mt-20 border-t border-[#F5F5F7]/12 pt-12">
+          <div className="mt-14 border-t border-white/[0.08] pt-10">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="eyebrow text-[#F0B26A]">Cast</p>
-                <h2 className="font-display mt-2 text-3xl font-normal text-[#F5F5F7]">
+                <p className="eyebrow text-[#C3A2F7]">Cast</p>
+                <h2 className="font-display mt-2 text-3xl font-medium tracking-[-0.015em] text-white">
                   Characters in this story
                 </h2>
               </div>
               <Link
-                to="/characters"
-                className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F0B26A] hover:underline"
+                to="/stories"
+                className="text-xs font-medium uppercase tracking-[0.14em] text-[#C3A2F7] hover:underline"
               >
-                All Characters →
+                All Stories →
               </Link>
             </div>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {characters.map((char) => (
                 <CharacterCard key={char.id} character={char} onTalk={onJumpToDemo} />
               ))}
@@ -200,11 +242,11 @@ export default function StoryDetailPage({
 
         {/* Related stories */}
         {relatedStories.length > 0 && (
-          <div className="mt-20 border-t border-[#F5F5F7]/12 pt-12">
-            <h2 className="font-display text-3xl font-normal text-[#F5F5F7]">
+          <div className="mt-14 border-t border-white/[0.08] pt-10">
+            <h2 className="font-display text-3xl font-medium tracking-[-0.015em] text-white">
               More worlds like this
             </h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {relatedStories.map((rel) => (
                 <StoryCard key={rel.id} story={rel} compact />
               ))}

@@ -23,7 +23,7 @@ export default function CharacterCard({
         poster ? 'w-[178px] shrink-0 snap-start sm:w-[196px] lg:w-[204px]' : 'h-full'
       }`}
     >
-      <div className="relative aspect-[2/3] overflow-hidden rounded-[18px] bg-[#121217] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-white/30">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-[18px] bg-[#111017] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-[#B892F2]/45">
         <Link
           to={`/characters/${character.slug}`}
           className="block h-full w-full"
@@ -45,8 +45,8 @@ export default function CharacterCard({
             style={{
               background:
                 character.portraitMode === 'scene'
-                  ? 'radial-gradient(circle at 50% 34%, rgba(7,7,9,0.16) 0%, rgba(7,7,9,0.72) 72%, rgba(7,7,9,0.96) 100%)'
-                  : 'linear-gradient(to top, rgba(7,7,9,0.94) 0%, rgba(7,7,9,0.2) 52%, rgba(7,7,9,0.08) 100%)',
+                  ? 'radial-gradient(circle at 50% 34%, rgba(9,8,12,0.16) 0%, rgba(9,8,12,0.72) 72%, rgba(9,8,12,0.96) 100%)'
+                  : 'linear-gradient(to top, rgba(9,8,12,0.94) 0%, rgba(9,8,12,0.2) 52%, rgba(9,8,12,0.08) 100%)',
             }}
           />
 
@@ -76,7 +76,7 @@ export default function CharacterCard({
             type="button"
             onClick={() => onTalk(character.storyId)}
             aria-label={`Chat with ${character.name}`}
-            className="absolute right-2.5 top-2.5 flex cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#070709]"
+            className="absolute right-2.5 top-2.5 flex cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#09080C]"
           >
             <MessageSquare className="h-2.5 w-2.5" />
             Chat
@@ -86,11 +86,11 @@ export default function CharacterCard({
 
       <div className="mt-2.5 px-0.5">
         <Link to={`/stories/${character.storySlug}`} className="block">
-          <p className="truncate text-[13px] font-medium text-[#F5F5F7] transition-colors group-hover:text-white">
+          <p className="truncate text-[13px] font-medium text-[#F4F2F8] transition-colors group-hover:text-[#D4B8FF]">
             {character.storyTitle}
           </p>
         </Link>
-        <p className="mt-0.5 line-clamp-1 text-[11.5px] italic text-[#8E8E98]">
+        <p className="mt-0.5 line-clamp-1 text-[11.5px] italic text-white/50">
           {character.introDialogue}
         </p>
       </div>

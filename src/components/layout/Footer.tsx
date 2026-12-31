@@ -12,8 +12,11 @@ export default function Footer(_props: FooterProps) {
       <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-6 px-5 py-7 sm:px-8 md:flex-row md:items-center lg:px-12">
         {/* Left: Monogram + divider + tagline */}
         <div className="flex flex-wrap items-center gap-4">
-          <Link to="/" className="text-white transition-opacity hover:opacity-90">
-            <ConvicoLogo className="h-7 w-7 text-white" uppercase />
+          <Link
+            to="/"
+            className="text-white transition-all duration-200 hover:scale-[1.03] hover:text-[#D4B8FF]"
+          >
+            <ConvicoLogo className="h-7 w-7 text-current" uppercase />
           </Link>
           <span aria-hidden="true" className="hidden h-5 w-px bg-white/15 sm:inline-block" />
           <p className="text-xs text-white/50">
@@ -27,16 +30,16 @@ export default function Footer(_props: FooterProps) {
             aria-label="Footer navigation"
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-white/55"
           >
-            <Link to="/contact" className="transition-colors hover:text-white">
+            <Link to="/contact" className="link-hover">
               Contact
             </Link>
-            <Link to="/about" className="transition-colors hover:text-white">
+            <Link to="/about" className="link-hover">
               About
             </Link>
-            <Link to="/privacy" className="transition-colors hover:text-white">
+            <Link to="/privacy" className="link-hover">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="transition-colors hover:text-white">
+            <Link to="/terms" className="link-hover">
               Terms of Service
             </Link>
           </nav>
@@ -48,7 +51,7 @@ export default function Footer(_props: FooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Convico on X"
-              className="transition-colors hover:text-white"
+              className="link-icon-hover"
             >
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -60,7 +63,7 @@ export default function Footer(_props: FooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Convico on Instagram"
-              className="transition-colors hover:text-white"
+              className="link-icon-hover"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -82,7 +85,7 @@ export default function Footer(_props: FooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Convico on YouTube"
-              className="transition-colors hover:text-white"
+              className="link-icon-hover"
             >
               <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current">
                 <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.81zM9.6 15.6V8.4l6.24 3.6-6.24 3.6z" />
@@ -92,7 +95,7 @@ export default function Footer(_props: FooterProps) {
             <a
               href={`mailto:${APP_CONFIG.email}`}
               aria-label={`Email ${APP_CONFIG.email}`}
-              className="transition-colors hover:text-white"
+              className="link-icon-hover"
             >
               <svg
                 viewBox="0 0 24 24"

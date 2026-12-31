@@ -1,5 +1,8 @@
+import { useRef } from 'react';
 import { ArrowRight, BookMarked, Layers, Lock, Sparkles } from 'lucide-react';
 import { getStoryById } from '../../data/stories';
+import ParallaxLayer from '../common/ParallaxLayer';
+import WordReveal from '../common/WordReveal';
 
 interface FeaturedStoriesSectionProps {
   onJumpToDemo: (storyId: string) => void;
@@ -44,24 +47,37 @@ const SHOWCASE_CARDS = [
 export default function FeaturedStoriesSection({
   onJumpToDemo,
 }: FeaturedStoriesSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
   return (
     <section
+      ref={sectionRef}
       id="the-innovation"
-      className="relative overflow-hidden bg-[#09080C] py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-[#09080C] py-12 sm:py-16 lg:py-18"
     >
-      {/* Soft ambient aura unifying the trio */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[18%] top-1/2 h-[380px] w-[580px] -translate-y-1/2 rounded-full bg-[#B892F2]/[0.06] blur-[120px]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/[0.07] to-transparent"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/2 h-[560px] w-[560px] -translate-y-1/2 rounded-full border border-white/[0.03] bg-gradient-to-br from-white/[0.02] to-transparent"
-      />
+      {/* Soft lavender ambient aura unifying the trio */}
+      <ParallaxLayer
+        offsetPx={-46}
+        triggerRef={sectionRef}
+        className="pointer-events-none absolute left-[18%] top-1/2 -translate-y-1/2"
+      >
+        <div
+          aria-hidden="true"
+          className="h-[340px] w-[520px] rounded-full bg-[#B892F2]/[0.065] blur-[110px]"
+        />
+      </ParallaxLayer>
 
-      <div className="relative z-10 mx-auto grid max-w-[1360px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
+      <div className="relative z-10 mx-auto grid max-w-[1360px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:px-12">
         {/* Left: Single synced borderless triptych (all 3 locked together seamlessly) */}
-        <div className="flex items-center justify-center lg:col-span-7 lg:justify-start">
+        <ParallaxLayer
+          offsetPx={26}
+          triggerRef={sectionRef}
+          className="flex items-center justify-center lg:col-span-7 lg:justify-start"
+        >
           <div className="relative w-full max-w-[680px]">
             {/* Shared diagonal skew container with seamless edge fade */}
             <div
@@ -76,32 +92,39 @@ export default function FeaturedStoriesSection({
             >
               {SHOWCASE_CARDS.map((card, idx) => {
                 const story = getStoryById(card.id);
+                const panelShift = idx === 1 ? 8 : -7;
                 return (
                   <button
                     key={card.id}
                     type="button"
                     onClick={() => onJumpToDemo(card.id)}
                     title={story ? `Preview ${story.title}` : 'Try story preview'}
-                    className={`group relative flex-1 cursor-pointer overflow-hidden bg-[#09080C] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:flex-[1.28] focus:outline-none ${
-                      idx > 0 ? 'border-l border-[#09080C]/90' : ''
-                    }`}
+                    className={`group relative flex-1 cursor-pointer overflow-hidden bg-[#09080C] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:flex-[1.28] focus:outline-none ${idx > 0 ? 'border-l border-[#09080C]/90' : ''
+                      }`}
                   >
-                    {/* Counter-skewed full-bleed artwork so faces & spires stay undistorted */}
-                    <img
-                      src={card.image}
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (target.dataset.fallbackApplied) return;
-                        target.dataset.fallbackApplied = '1';
-                        target.src = card.fallbackImage;
-                      }}
-                      alt={card.alt}
-                      className="h-full w-[132%] max-w-none -translate-x-[12%] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      style={{
-                        transform: 'skewX(8deg)',
-                        objectPosition: card.objectPosition,
-                      }}
-                    />
+                    {/* Parallax wrapper preserves skewX(8deg) and hover scale */}
+                    <ParallaxLayer
+                      yPercent={panelShift}
+                      scale={1.16}
+                      triggerRef={sectionRef}
+                      className="h-full w-full"
+                    >
+                      <img
+                        src={card.image}
+                        onError={(e) => {
+                          const target = e.currentTarget;
+                          if (target.dataset.fallbackApplied) return;
+                          target.dataset.fallbackApplied = '1';
+                          target.src = card.fallbackImage;
+                        }}
+                        alt={card.alt}
+                        className="h-full w-[132%] max-w-none -translate-x-[12%] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        style={{
+                          transform: 'skewX(8deg)',
+                          objectPosition: card.objectPosition,
+                        }}
+                      />
+                    </ParallaxLayer>
 
                     {/* Subtle dim on non-hovered siblings for focus */}
                     <div
@@ -147,23 +170,35 @@ export default function FeaturedStoriesSection({
               className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#09080C] to-transparent"
             />
           </div>
-        </div>
+        </ParallaxLayer>
 
         {/* Right: Meet Convico editorial copy + 4 icon rows + Explore Features pill */}
-        <div className="lg:col-span-5">
-          <p className="eyebrow">The Innovation</p>
+        <ParallaxLayer
+          offsetPx={-18}
+          triggerRef={sectionRef}
+          className="lg:col-span-5"
+        >
+          <WordReveal as="p" text="The Innovation" className="eyebrow" />
 
-          <h2 className="font-display mt-4 text-[44px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[54px]">
+          <WordReveal
+            as="h2"
+            staggerMs={65}
+            baseDelayMs={80}
+            className="font-display mt-4 text-[44px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[54px]"
+          >
             Meet <span className="lavender-accent italic font-normal">Convico</span>
-          </h2>
+          </WordReveal>
 
-          <p className="mt-4 max-w-[390px] text-[15px] leading-[1.6] text-white/65">
-            An interactive AI storytelling platform where every choice, character,
-            and scene responds to you.
-          </p>
+          <WordReveal
+            as="p"
+            staggerMs={18}
+            baseDelayMs={180}
+            text="An interactive AI storytelling platform where every choice, character, and scene responds to you."
+            className="mt-4 max-w-[390px] text-[15px] leading-[1.6] text-white/65"
+          />
 
           <ul className="mt-8 space-y-4">
-            {INNOVATION_FEATURES.map((item) => {
+            {INNOVATION_FEATURES.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <li
@@ -173,7 +208,12 @@ export default function FeaturedStoriesSection({
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/75">
                     <Icon className="h-3.5 w-3.5" />
                   </span>
-                  <span>{item.label}</span>
+                  <WordReveal
+                    as="span"
+                    mode="line"
+                    baseDelayMs={240 + idx * 65}
+                    text={item.label}
+                  />
                 </li>
               );
             })}
@@ -186,7 +226,7 @@ export default function FeaturedStoriesSection({
             Explore Features
             <ArrowRight className="h-3.5 w-3.5" />
           </a>
-        </div>
+        </ParallaxLayer>
       </div>
     </section>
   );

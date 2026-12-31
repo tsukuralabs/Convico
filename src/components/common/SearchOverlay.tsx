@@ -117,12 +117,12 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
         onClick={onClose}
       />
 
-      <div className="glass-search relative z-10 w-full max-w-xl overflow-hidden rounded-3xl !bg-[#0C0C11]/88">
+      <div className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl border border-white/[0.12] bg-[#111017]/92 backdrop-blur-xl">
         <form
           onSubmit={handleSubmit}
           className="flex items-center gap-3 border-b border-white/[0.1] px-5 py-4"
         >
-          <StorySearchIcon className="h-5 w-5 shrink-0 text-[#F0B26A]" />
+          <StorySearchIcon className="h-5 w-5 shrink-0 text-[#C3A2F7]" />
           <input
             ref={inputRef}
             type="text"
@@ -180,12 +180,12 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                               <span
                                 className="h-1.5 w-1.5 shrink-0 rounded-full"
                                 style={{
-                                  backgroundColor: genre?.accentHex ?? '#F0B26A',
+                                  backgroundColor: genre?.accentHex ?? '#B892F2',
                                 }}
                               />
                               {genre?.name ?? story.primaryGenre}
                               {story.demoAvailable && (
-                                <span className="ml-1 inline-flex items-center gap-0.5 text-[#F0B26A]">
+                                <span className="ml-1 inline-flex items-center gap-0.5 text-[#C3A2F7]">
                                   · <Sparkles className="h-2.5 w-2.5" /> Preview
                                 </span>
                               )}
