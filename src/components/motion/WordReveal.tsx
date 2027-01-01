@@ -48,7 +48,7 @@ function wrapWordsInNode(
         <span
           key={`${keyPrefix}-${idx}`}
           data-wr-word="true"
-          className={`inline-block will-change-[transform,opacity,filter] ${inheritedClassName} ${wordClassName}`.trim()}
+          className={`inline-block ${inheritedClassName} ${wordClassName}`.trim()}
         >
           {token}
         </span>
@@ -61,7 +61,7 @@ function wrapWordsInNode(
       <span
         key={keyPrefix}
         data-wr-word="true"
-        className={`inline-block will-change-[transform,opacity,filter] ${inheritedClassName} ${wordClassName}`.trim()}
+        className={`inline-block ${inheritedClassName} ${wordClassName}`.trim()}
       >
         {node}
       </span>
@@ -126,7 +126,7 @@ export default function WordReveal({
       return (
         <span
           data-wr-word="true"
-          className={`inline-block will-change-[transform,opacity,filter] ${wordClassName}`.trim()}
+          className={`inline-block ${wordClassName}`.trim()}
         >
           {source}
         </span>
@@ -162,20 +162,18 @@ export default function WordReveal({
         }
 
         const isParagraph = Tag === 'p';
-        const useBlur = !isParagraph && targets.length <= 12;
-        const duration = mode === 'line' ? 0.65 : isParagraph ? 0.52 : 0.62;
-        const yOffset = mode === 'line' ? 14 : isParagraph ? 10 : 16;
+        const duration = mode === 'line' ? 0.58 : isParagraph ? 0.46 : 0.56;
+        const yOffset = mode === 'line' ? 12 : isParagraph ? 9 : 14;
 
         const animationVars: gsap.TweenVars = {
           opacity: 1,
           y: 0,
-          ...(useBlur ? { filter: 'blur(0px)' } : {}),
           duration,
           delay: baseDelayMs / 1000,
-          stagger: mode === 'line' ? 0 : (isParagraph ? Math.min(staggerMs, 14) : Math.min(staggerMs, 38)) / 1000,
-          ease: 'power2.out',
+          stagger: mode === 'line' ? 0 : (isParagraph ? Math.min(staggerMs, 12) : Math.min(staggerMs, 34)) / 1000,
+          ease: 'power3.out',
           force3D: true,
-          clearProps: 'filter,willChange,transform',
+          clearProps: 'transform',
         };
 
         if (!immediate) {
@@ -191,7 +189,6 @@ export default function WordReveal({
           {
             opacity: 0,
             y: yOffset,
-            ...(useBlur ? { filter: 'blur(3px)' } : {}),
           },
           animationVars
         );

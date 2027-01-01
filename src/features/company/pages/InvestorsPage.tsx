@@ -30,7 +30,7 @@ export default function InvestorsPage() {
           <SectionHeader
             eyebrow="Investors"
             title="Investor enquiries"
-            description="No funding history, revenue, or traction metrics are published in this prototype."
+            description="For investor enquiries or a product walkthrough, reach out directly to our founding team."
           />
         </div>
 
@@ -61,10 +61,14 @@ export default function InvestorsPage() {
               {submitted ? (
                 <div className="mt-7 rounded-xl border border-[#B892F2]/30 bg-[#09080C] p-5">
                   <p className="text-sm font-semibold text-white">
-                    Enquiry saved locally (prototype simulation)
+                    Enquiry noted — email us directly
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-white/60">
-                    Thank you, {name}. Connect a backend form endpoint before public launch.
+                    Thank you, {name}. Send your message directly to{' '}
+                    <a href="mailto:ayushman@convico.in" className="text-[#C3A2F7] underline">
+                      ayushman@convico.in
+                    </a>{' '}
+                    for the fastest response.
                   </p>
                   <button
                     type="button"

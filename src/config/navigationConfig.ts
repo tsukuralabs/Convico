@@ -64,12 +64,12 @@ export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
     heading: 'Legal',
     items: [
       { label: 'Privacy Policy', to: '/privacy-policy' },
-      // NOTE: /terms currently contains prototype copy and must be finalized by legal before launch.
-      { label: 'Terms & Conditions', to: '/terms' },
+      { label: 'Terms & Conditions', to: '/terms-of-service' },
+      { label: 'Refund Policy', to: '/refund-policy' },
       {
         label: 'Account Deletion',
-        to: '/privacy-policy#data-retention-and-account-deletion',
-        ariaLabel: 'Account Deletion instructions in Privacy Policy',
+        to: '/delete-account',
+        ariaLabel: 'Delete your Convico account',
       },
     ],
   },

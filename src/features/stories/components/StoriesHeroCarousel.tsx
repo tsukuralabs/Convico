@@ -43,8 +43,8 @@ export default function StoriesHeroCarousel({
         onMouseLeave={() => setPaused(false)}
       >
         <ParallaxLayer
-          yPercent={7}
-          scale={1.14}
+          yPercent={5}
+          scale={1.12}
           triggerRef={heroCardRef}
           start="top top"
           end="bottom top"
@@ -55,11 +55,12 @@ export default function StoriesHeroCarousel({
             <img
               key={story.id}
               src={story.coverImage}
-              alt={story.title}
+              alt=""
+              aria-hidden="true"
               loading={idx === 0 ? 'eager' : 'lazy'}
               decoding={idx === 0 ? 'sync' : 'async'}
               fetchPriority={idx === 0 ? 'high' : 'low'}
-              className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${idx === activeIndex ? 'opacity-100' : 'opacity-0'
+              className={`pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center blur-2xl transition-opacity duration-500 ${idx === activeIndex ? 'opacity-55' : 'opacity-0'
                 }`}
             />
           ))}
@@ -70,9 +71,28 @@ export default function StoriesHeroCarousel({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(to top, rgba(9,8,12,0.94) 0%, rgba(9,8,12,0.38) 50%, rgba(9,8,12,0.22) 100%)',
+              'linear-gradient(90deg, rgba(9,8,12,0.96) 0%, rgba(9,8,12,0.82) 48%, rgba(9,8,12,0.42) 100%), linear-gradient(to top, rgba(9,8,12,0.92) 0%, rgba(9,8,12,0.22) 55%, rgba(9,8,12,0.35) 100%)',
           }}
         />
+
+        {/* Cinema split focal poster (uncropped 3:4 real cover art) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-6 right-6 top-6 hidden items-center md:flex lg:right-10"
+        >
+          <div className="relative aspect-[3/4] h-full max-h-[360px] overflow-hidden rounded-2xl border border-white/15 bg-[#0E0D14] shadow-[0_24px_60px_-16px_rgba(0,0,0,0.85)]">
+            {heroPool.map((story, idx) => (
+              <img
+                key={`poster-${story.id}`}
+                src={story.coverImage}
+                alt={story.title}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ${idx === activeIndex ? 'opacity-100' : 'opacity-0'
+                  }`}
+              />
+            ))}
+          </div>
+        </div>
 
         {/* Carousel dots */}
         <div className="absolute left-6 top-6 flex items-center gap-2 sm:left-8 sm:top-7">
@@ -93,7 +113,7 @@ export default function StoriesHeroCarousel({
           ))}
         </div>
 
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8 lg:p-10">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8 md:pr-[290px] lg:p-10 lg:pr-[340px]">
           <div className="min-w-0 max-w-xl">
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/85">
               <span className="rounded-full bg-[#B892F2]/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#D4B8FF]">
@@ -184,11 +204,11 @@ export default function StoriesHeroCarousel({
                 onClick={() => onJumpToDemo?.(story.id)}
                 className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-transparent p-1.5 text-left transition-all hover:border-white/10 hover:bg-white/[0.04]"
               >
-                <div className="relative h-[78px] w-[124px] shrink-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#15131E]">
+                <div className="relative h-[88px] w-[66px] shrink-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#15131E]">
                   <PreloadImage
                     src={story.coverImage}
                     alt={story.title}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-black/28 transition-colors group-hover:bg-black/15" />
                   <span className="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-black/45 text-white backdrop-blur-sm transition-transform group-hover:scale-110">

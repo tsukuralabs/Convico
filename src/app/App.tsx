@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { getHeroFeaturedStory } from '../features/stories/data/storiesData';
+import SmoothScrollProvider from '../components/motion/SmoothScrollProvider';
 import MainLayout from './layouts/MainLayout';
 import AppRoutes from './routes/AppRoutes';
 
@@ -36,27 +38,29 @@ export default function App() {
   }, []);
 
   return (
-    <MainLayout onOpenAppModal={openAppModal}>
-      <AppRoutes onJumpToDemo={jumpToDemo} onOpenAppModal={openAppModal} />
+    <MotionConfig reducedMotion="user">
+      <SmoothScrollProvider>
+        <MainLayout onOpenAppModal={openAppModal}>
+          <AppRoutes onJumpToDemo={jumpToDemo} onOpenAppModal={openAppModal} />
 
-      <Suspense fallback={null}>
-        {appModalOpen && (
-          <AppDownloadModal
-            open={appModalOpen}
-            onClose={closeAppModal}
-            contextNote={appModalContext}
-          />
-        )}
-        {demoModalOpen && (
-          <StoryPreviewModal
-            open={demoModalOpen}
-            onClose={() => setDemoModalOpen(false)}
-            selectedStoryId={selectedDemoStoryId}
-            onSelectStoryId={setSelectedDemoStoryId}
-            onOpenAppModal={openAppModal}
-          />
-        )}
-      </Suspense>
-    </MainLayout>
+          <Suspense fallback={null}>
+            {appModalOpen && (
+              <AppDownloadModal
+                open={appModalOpen}
+                onClose={closeAppModal}
+                contextNote={appModalContext}
+              />
+            )}
+            <StoryPreviewModal
+              open={demoModalOpen}
+              onClose={() => setDemoModalOpen(false)}
+              selectedStoryId={selectedDemoStoryId}
+              onSelectStoryId={setSelectedDemoStoryId}
+              onOpenAppModal={openAppModal}
+            />
+          </Suspense>
+        </MainLayout>
+      </SmoothScrollProvider>
+    </MotionConfig>
   );
 }

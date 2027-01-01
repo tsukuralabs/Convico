@@ -13,9 +13,11 @@ interface PreloadImageProps {
   skeletonClassName?: string;
 }
 
+const decodedUrlCache = new Set<string>();
+
 /**
  * Image component with an integrated dark obsidian shimmer skeleton
- * that fades cleanly into the decoded image (zero flash when already cached).
+ * that skips the fade/skeleton completely when the URL was already loaded.
  */
 export default function PreloadImage({
   src,
@@ -28,17 +30,27 @@ export default function PreloadImage({
 }: PreloadImageProps) {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [currentSrc, setCurrentSrc] = useState(src);
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(() => priority || decodedUrlCache.has(src));
 
   useEffect(() => {
     setCurrentSrc(src);
+    if (priority || decodedUrlCache.has(src)) {
+      setLoaded(true);
+      return;
+    }
     const el = imgRef.current;
     if (el && el.complete && el.naturalWidth > 0) {
+      decodedUrlCache.add(src);
       setLoaded(true);
     } else {
       setLoaded(false);
     }
-  }, [src]);
+  }, [src, priority]);
+
+  const handleLoad = () => {
+    decodedUrlCache.add(currentSrc);
+    setLoaded(true);
+  };
 
   return (
     <>
@@ -56,7 +68,7 @@ export default function PreloadImage({
         loading={priority ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
-        onLoad={() => setLoaded(true)}
+        onLoad={handleLoad}
         onError={() => {
           if (fallbackSrc && currentSrc !== fallbackSrc) {
             setCurrentSrc(fallbackSrc);
@@ -64,7 +76,7 @@ export default function PreloadImage({
             setLoaded(true);
           }
         }}
-        className={`${className} transition-opacity duration-500 ease-out ${
+        className={`${className} transition-opacity duration-300 ease-out ${
           loaded ? 'opacity-100' : 'opacity-0'
         }`}
       />

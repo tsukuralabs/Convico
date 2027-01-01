@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { GOOGLE_PLAY_URL } from '../../../config/appConfig';
 import { getGenreBySlug } from '../data/genresData';
 import {
   COLLECTION_LABELS,
@@ -5,6 +8,7 @@ import {
   STORIES,
   getStoriesByCollection,
 } from '../data/storiesData';
+import { CATALOG_STATS, fetchLiveStories } from '../services/storiesApi';
 import { useStoryFilters } from '../hooks/useStoryFilters';
 import ParallaxLayer from '../../../components/motion/ParallaxLayer';
 import ScrollReveal from '../../../components/motion/ScrollReveal';
@@ -18,6 +22,15 @@ interface StoriesPageProps {
 }
 
 export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
+  const [liveCatalog, setLiveCatalog] = useState(STORIES);
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchLiveStories(controller.signal).then((stories) => {
+      if (!controller.signal.aborted) setLiveCatalog(stories);
+    });
+    return () => controller.abort();
+  }, []);
+
   const {
     query,
     setQuery,
@@ -34,6 +47,36 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
   return (
     <main className="min-h-screen bg-[#09080C] pb-16 pt-20 sm:pb-20 sm:pt-22">
       <StoriesHeroCarousel onJumpToDemo={onJumpToDemo} />
+
+      {/* Real catalog trust bar + direct Google Play conversion CTA */}
+      <section className="mx-auto max-w-[1360px] px-5 pt-4 sm:px-8 lg:px-12">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-3.5">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-[13px]">
+            <span className="font-semibold text-white">
+              {CATALOG_STATS.publishedLabel} published originals
+            </span>
+            <span className="hidden h-3 w-px bg-white/15 sm:inline-block" aria-hidden="true" />
+            <span className="text-white/65">
+              {CATALOG_STATS.totalCatalogLabel} total story catalog
+            </span>
+            <span className="hidden h-3 w-px bg-white/15 sm:inline-block" aria-hidden="true" />
+            <span className="text-white/65">{CATALOG_STATS.languagesLabel}</span>
+            <span className="hidden h-3 w-px bg-white/15 sm:inline-block" aria-hidden="true" />
+            <span className="text-[#D4B8FF]">
+              Showing {liveCatalog.length} featured picks below
+            </span>
+          </div>
+          <a
+            href={GOOGLE_PLAY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#B892F2] px-4 py-1.5 text-xs font-semibold text-[#09080C] transition-colors hover:bg-[#CCAFF7]"
+          >
+            Play all on Google Play
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </section>
 
       <StoriesFilterBar
         query={query}
@@ -121,8 +164,8 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                   subtitle="Featured interactive worlds ready to explore."
                 >
                   {[
-                    ...STORIES.filter((s) => s.isFeatured),
-                    ...STORIES.filter((s) => !s.isFeatured),
+                    ...liveCatalog.filter((s) => s.isFeatured),
+                    ...liveCatalog.filter((s) => !s.isFeatured),
                   ].map((story) => (
                     <StoryCard
                       key={`featured-${story.id}`}
@@ -143,6 +186,7 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                   <ParallaxLayer
                     key={key}
                     offsetPx={idx % 2 === 0 ? -14 : 14}
+                    className="story-shelf-cv"
                   >
                     <PosterCarousel
                       id={`collection-${key}`}

@@ -54,7 +54,7 @@ export default function PreviewChatPanel({
   };
 
   return (
-    <div className="flex flex-col lg:col-span-5 lg:h-[580px] lg:justify-between">
+    <div className="flex flex-col lg:col-span-7 lg:h-[430px] lg:justify-between">
       {/* Hairline character header */}
       <div className="flex items-center justify-between gap-4 border-b border-white/[0.14] pb-4">
         <div className="flex min-w-0 items-center gap-4">

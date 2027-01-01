@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   ChevronRight,
@@ -9,6 +10,7 @@ import {
 import { GOOGLE_PLAY_URL } from '../../../config/appConfig';
 import { STUDIO_EXAMPLES } from '../constants/homeConstants';
 import ParallaxLayer from '../../../components/motion/ParallaxLayer';
+import MagneticButton from '../../../components/motion/MagneticButton';
 import WordReveal from '../../../components/motion/WordReveal';
 
 /**
@@ -106,14 +108,15 @@ export default function VicoStudioSection() {
                         : 'border-white/[0.08] bg-[#111017]/70 text-white/55 hover:border-white/20 hover:bg-[#15131E] hover:text-white/90'
                         }`}
                     >
-                      {/* Active left accent bar */}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-y-2.5 left-0 w-[3px] rounded-full transition-all duration-300 ${active
-                          ? 'bg-gradient-to-b from-[#D4B8FF] via-[#B892F2] to-[#8B5FD6] opacity-100'
-                          : 'opacity-0'
-                          }`}
-                      />
+                      {/* Active left accent bar (spring-slides smoothly between prompts) */}
+                      {active && (
+                        <motion.span
+                          layoutId="studioActiveBar"
+                          transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                          aria-hidden="true"
+                          className="absolute inset-y-2.5 left-0 w-[3px] rounded-full bg-gradient-to-b from-[#D4B8FF] via-[#B892F2] to-[#8B5FD6]"
+                        />
+                      )}
 
                       <span
                         className={`font-mono-label text-[11px] font-semibold tabular-nums transition-colors ${active ? 'text-[#D4B8FF]' : 'text-white/30 group-hover:text-white/55'
@@ -153,6 +156,7 @@ export default function VicoStudioSection() {
             </div>
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
+            <MagneticButton strength={0.22}>
               <a
                 href={GOOGLE_PLAY_URL}
                 target="_blank"
@@ -162,6 +166,7 @@ export default function VicoStudioSection() {
                 Create on App
                 <ArrowRight className="h-4 w-4" />
               </a>
+            </MagneticButton>
               <span className="text-xs text-white/45">
                 Ready in seconds on Android
               </span>

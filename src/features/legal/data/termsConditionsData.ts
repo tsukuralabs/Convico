@@ -4,6 +4,7 @@ import type { LegalMeta, PolicySection } from '../types/legal.types';
 
 export const TERMS_META: LegalMeta = {
   title: 'Terms & Conditions',
+  lastUpdated: '1 January 2027',
   company: APP_CONFIG.developer,
   cin: APP_CONFIG.cin,
   website: APP_CONFIG.website,
@@ -20,7 +21,11 @@ export const TERMS_SECTIONS: PolicySection[] = [
       { type: 'paragraph', text: 'Welcome to Convico.' },
       {
         type: 'paragraph',
-        text: 'These Terms & Conditions ("Terms") govern your access to and use of Convico, including our website, mobile application, interactive storytelling experiences, AI-powered features, and related services (collectively, the "Services").',
+        text: 'These Terms & Conditions ("Terms") are an electronic record under the Information Technology Act, 2000 and rules thereunder, published in accordance with Rule 3(1)(a) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. No physical, electronic, or digital signature is required.',
+      },
+      {
+        type: 'paragraph',
+        text: 'These Terms govern your access to and use of Convico, including our website (convico.in), mobile application (in.convico), interactive storytelling experiences, AI-powered features, and related services (collectively, the "Services").',
       },
       {
         type: 'paragraph',
@@ -78,9 +83,8 @@ export const TERMS_SECTIONS: PolicySection[] = [
             text: 'You must meet the minimum age requirement applicable to your location and the eligibility requirements communicated by Convico to use the Services.',
           },
           {
-            type: 'placeholder',
-            label: 'TEAM REVIEW',
-            text: 'Confirm the minimum permitted age and whether parental consent is accepted for younger users.',
+            type: 'paragraph',
+            text: 'You must be at least 18 years of age to create an account or use the Services. Convico is not intended for users under 18.',
           },
           {
             type: 'paragraph',
@@ -130,6 +134,17 @@ export const TERMS_SECTIONS: PolicySection[] = [
           },
         ],
       },
+      {
+        id: 'guest-mode',
+        number: '3.4',
+        title: 'Guest Mode',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Guest access lets you preview stories without Google Sign-In using an installation-scoped identifier subject to hourly rate limits. Guest sessions may expire or be lost if you clear app data or uninstall the App. Guest accounts cannot purchase Moment Packs or claim rewarded-ad or daily streak Moments until signed in with Google. All Terms apply to Guest users.',
+          },
+        ],
+      },
     ],
   },
   {
@@ -147,7 +162,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
           { text: 'Violate applicable laws or regulations.' },
           { text: 'Harass, threaten, exploit, or abuse other individuals.' },
           { text: 'Promote violence, exploitation, or illegal activities.' },
-          { text: 'Create or distribute content involving the sexual exploitation of minors.' },
+          { text: 'Create or distribute content involving child sexual abuse material (CSAM), sexual exploitation of minors, self-harm, hate speech, or extreme violence. We may filter, block, report, and immediately terminate violating accounts.' },
           { text: 'Impersonate real individuals in a deceptive or harmful manner.' },
           {
             text: "Infringe another person's intellectual property, privacy, or other legal rights.",
@@ -158,7 +173,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
           },
           { text: 'Interfere with the operation, security, or availability of Convico.' },
           {
-            text: 'Reverse engineer, copy, scrape, or exploit the Services beyond what applicable law permits.',
+            text: 'Reverse engineer, copy, scrape, or attempt to discover source code, AI prompt structures, or exploit the Services beyond what applicable law permits.',
           },
           { text: 'Use automated systems to abuse, manipulate, or disrupt the platform.' },
           {
@@ -332,9 +347,8 @@ export const TERMS_SECTIONS: PolicySection[] = [
             text: 'This licence is limited to the purposes described above and does not transfer ownership of your original User Content to Convico.',
           },
           {
-            type: 'placeholder',
-            label: 'TEAM REVIEW',
-            text: 'Confirm the exact scope of content use, including whether any User Content is used for AI model training or broader product improvement.',
+            type: 'paragraph',
+            text: 'Convico does not sell your prompts or use your private story transcripts to train public AI models.',
           },
         ],
       },
@@ -409,7 +423,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
           },
           {
             type: 'paragraph',
-            text: 'Moments are not cash, currency, or a financial instrument. They cannot be exchanged for money or transferred unless expressly supported by Convico.',
+            text: 'Moments are not cash, currency, or a financial instrument. They cannot be exchanged for money or transferred unless expressly supported by Convico. Free daily allocations, streak bonuses, and rewarded-ad caps may be updated at any time.',
           },
         ],
       },
@@ -420,7 +434,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
         blocks: [
           {
             type: 'paragraph',
-            text: 'Purchases may be processed through Google Play Billing or other payment providers made available by Convico.',
+            text: 'All paid in-app purchases are processed exclusively through Google Play Billing. We do not collect or store card numbers, bank account details, or UPI VPAs.',
           },
           {
             type: 'paragraph',
@@ -465,9 +479,14 @@ export const TERMS_SECTIONS: PolicySection[] = [
             text: 'Nothing in these Terms limits any mandatory consumer rights or refund entitlements available under applicable law.',
           },
           {
-            type: 'placeholder',
-            label: 'TEAM REVIEW',
-            text: 'Confirm the official refund and cancellation policy, including accidental purchases, failed transactions, unused Moments, duplicate charges, and purchase restoration.',
+            type: 'paragraph',
+            text: `All paid purchases are one-time Moment Packs processed exclusively through Google Play Billing (no recurring subscriptions or auto-renewal). Delivered digital credits are generally final for change of mind, except where required by the Consumer Protection Act, 2019 and E-Commerce Rules, 2020 (such as non-delivery after tapping Restore Purchases, duplicate charges, or technical failures). Refund requests within 48 hours may be submitted via Google Play; after 48 hours, contact ${APP_CONFIG.grievanceEmail} with your GPA. Order ID.`,
+          },
+          {
+            type: 'keyValue',
+            items: [
+              { label: 'Refund Policy', value: 'convico.in/refund-policy', href: '/refund-policy' },
+            ],
           },
         ],
       },
@@ -540,11 +559,9 @@ export const TERMS_SECTIONS: PolicySection[] = [
       {
         type: 'bullets',
         items: [
-          { text: 'App distribution platforms.' },
-          { text: 'Payment processing providers.' },
-          { text: 'AI technology providers.' },
-          { text: 'Hosting and infrastructure providers.' },
-          { text: 'Analytics and notification services.' },
+          { text: 'Google services (Google Sign-In, Google Play Billing, Firebase Analytics (opt-in), Firebase Cloud Messaging, and Google AdMob).' },
+          { text: 'Third-party AI model and inference providers.' },
+          { text: 'Cloud hosting, database, and infrastructure providers.' },
         ],
       },
       {
@@ -597,7 +614,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
           { type: 'paragraph', text: 'You may stop using Convico at any time.' },
           {
             type: 'paragraph',
-            text: 'You may request account deletion through the available in-app account deletion process or by contacting our support team.',
+            text: `You may delete your account immediately in-app or without app login on the web at convico.in/delete-account, or by contacting ${APP_CONFIG.grievanceEmail}.`,
           },
           {
             type: 'paragraph',
@@ -719,9 +736,8 @@ export const TERMS_SECTIONS: PolicySection[] = [
         text: 'Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by applicable law.',
       },
       {
-        type: 'placeholder',
-        label: 'TEAM / LEGAL REVIEW',
-        text: 'Confirm an appropriate liability framework and any legally permitted monetary cap before publication.',
+        type: 'paragraph',
+        text: 'To the fullest extent permitted by applicable law, Convico’s total aggregate liability for any claim arising out of or relating to the Services is limited to the fees paid (if any) by you to Convico in the 3 (three) months preceding the event giving rise to the claim.',
       },
     ],
   },
@@ -770,12 +786,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
       },
       {
         type: 'paragraph',
-        text: 'Any disputes arising from these Terms or your use of the Services will be handled by the courts having appropriate jurisdiction in India.',
-      },
-      {
-        type: 'placeholder',
-        label: 'LEGAL REVIEW',
-        text: 'Confirm the appropriate exclusive territorial jurisdiction and whether an internal complaint or dispute-resolution procedure should be included.',
+        text: 'Parties will first attempt to resolve any dispute in good faith within 30 days of written notice. If unresolved, subject to mandatory consumer protection laws, the dispute shall be finally settled by arbitration under the Arbitration and Conciliation Act, 1996 before a sole arbitrator mutually appointed by the parties, seated in G. Udayagiri, Kandhamal, Odisha, India (language: English). Subject to arbitration, the courts of G. Udayagiri, Kandhamal, Odisha, India shall have exclusive jurisdiction for interim relief or enforcement.',
       },
     ],
   },
@@ -797,7 +808,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
     blocks: [
       {
         type: 'paragraph',
-        text: 'These Terms, together with our Privacy Policy and any additional terms presented for specific features or purchases, form the agreement between you and Convico concerning your use of the Services.',
+        text: 'These Terms, together with our Privacy Policy, Refund Policy, and any additional terms presented for specific features or purchases, form the agreement between you and Convico concerning your use of the Services.',
       },
       {
         type: 'paragraph',
@@ -820,13 +831,24 @@ export const TERMS_SECTIONS: PolicySection[] = [
           { label: 'Company', value: APP_CONFIG.developer },
           { label: 'CIN', value: APP_CONFIG.cin },
           { label: 'Website', value: APP_CONFIG.website, href: APP_CONFIG.website },
+          { label: 'Grievance Officer', value: APP_CONFIG.grievanceOfficer },
+          {
+            label: 'Grievance & Refund email',
+            value: APP_CONFIG.grievanceEmail,
+            href: `mailto:${APP_CONFIG.grievanceEmail}`,
+          },
           {
             label: 'Customer support',
             value: APP_CONFIG.supportEmail,
             href: buildGmailComposeUrl(APP_CONFIG.supportEmail),
           },
+          { label: 'Phone', value: APP_CONFIG.phone, href: `tel:${APP_CONFIG.phone.replace(/\s+/g, '')}` },
           { label: 'Registered office', value: APP_CONFIG.registeredOffice },
         ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Complaints are acknowledged within 24 hours and resolved within 15 days (urgent explicit, morphed, or impersonation content within 24 hours; other Rule 3(1)(b) unlawful content within 72 hours). To report unsafe or policy-violating AI output, use the in-app report/feedback option inside the story interface or email our Grievance Officer.',
       },
       {
         type: 'paragraph',

@@ -4,10 +4,11 @@ import {
   PRIVACY_POLICY_META,
   PRIVACY_POLICY_SECTIONS,
 } from '../data/privacyPolicyData';
+import { REFUND_POLICY_META, REFUND_POLICY_SECTIONS } from '../data/refundPolicyData';
 import { TERMS_META, TERMS_SECTIONS } from '../data/termsConditionsData';
 
 interface LegalPageProps {
-  mode: 'privacy' | 'terms';
+  mode: 'privacy' | 'terms' | 'refund';
 }
 
 const PRIVACY_QUICK_LINKS: LegalQuickLink[] = [
@@ -38,7 +39,27 @@ export default function LegalPage({ mode }: LegalPageProps) {
         quickLinks={PRIVACY_QUICK_LINKS}
         sections={PRIVACY_POLICY_SECTIONS}
         tocLabel="Privacy policy table of contents"
-        crossLink={{ to: '/terms', label: 'Terms & Conditions' }}
+        crossLink={{ to: '/terms-of-service', label: 'Terms & Conditions' }}
+      />
+    );
+  }
+
+  if (mode === 'refund') {
+    return (
+      <LegalDocumentView
+        titleMain="Refund"
+        titleAccent="Policy"
+        description="How one-time Moment Pack purchases, technical failures, and Google Play refund requests are handled."
+        website={REFUND_POLICY_META.website}
+        supportEmail={REFUND_POLICY_META.supportEmail}
+        quickLinks={[
+          { href: '#refund-exceptions', icon: Coins, label: 'Exceptions' },
+          { href: '#how-to-request-refund', icon: Sparkles, label: '48-Hr Window' },
+          { href: '#refund-contact', icon: ShieldCheck, label: 'Contact' },
+        ]}
+        sections={REFUND_POLICY_SECTIONS}
+        tocLabel="Refund policy table of contents"
+        crossLink={{ to: '/terms-of-service', label: 'Terms & Conditions' }}
       />
     );
   }

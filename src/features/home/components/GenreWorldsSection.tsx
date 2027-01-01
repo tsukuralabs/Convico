@@ -49,9 +49,9 @@ export default function GenreWorldsSection() {
             baseDelayMs={80}
             className="type-h2 mt-5"
           >
-            Endless Content,
+            Every Genre,
             <br />
-            <span className="lavender-accent italic font-normal">Zero Agency</span>
+            <span className="lavender-accent italic font-normal">Your Choice</span>
           </WordReveal>
 
           <WordReveal

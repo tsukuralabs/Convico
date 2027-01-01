@@ -42,83 +42,88 @@ export default function StoryPreviewStage({
 
   if (!scenario) return null;
 
+  const accent = genre?.accentHex ?? '#B892F2';
+
   return (
     <section
       id="enter-story"
-      className="relative my-8 min-h-[680px] w-full overflow-hidden border-y border-white/[0.08] bg-[#070A10] sm:min-h-[720px] lg:min-h-[760px]"
+      className="relative w-full overflow-hidden bg-transparent"
     >
-      {/* Full-bleed atmospheric story illustration */}
+      {/* Translucent color-matched ambient glow from active cover */}
       {playableStories.map((story) => (
         <img
           key={story.id}
           src={story.coverImage}
-          alt={story.id === activeStory.id ? story.title : ''}
-          aria-hidden={story.id !== activeStory.id}
-          className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[28%_28%] transition-opacity duration-500 ${story.id === activeStory.id ? 'opacity-100' : 'opacity-0'
+          alt=""
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover object-center saturate-[1.7] blur-[52px] transition-opacity duration-700 ${story.id === activeStory.id ? 'opacity-65' : 'opacity-0'
             }`}
         />
       ))}
 
-      {/* Soft cinematic scrims */}
+      {/* Lighter multi-tone glass veil so cover colors glow vividly through the card */}
       <div
-        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-colors duration-700"
         style={{
-          background:
-            'linear-gradient(90deg, rgba(7,10,16,0.06) 0%, rgba(7,10,16,0.18) 38%, rgba(8,12,20,0.78) 60%, rgba(8,12,20,0.92) 100%)',
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(to top, rgba(7,9,14,0.92) 0%, rgba(7,9,14,0.34) 36%, rgba(7,9,14,0.12) 65%, rgba(7,9,14,0.45) 100%)',
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 lg:hidden"
-        style={{
-          background:
-            'linear-gradient(to bottom, rgba(7,10,16,0.35) 0%, rgba(7,10,16,0.82) 48%, rgba(7,10,16,0.96) 100%)',
+          background: `radial-gradient(ellipse 62% 72% at 24% 48%, ${accent}48 0%, transparent 66%), radial-gradient(ellipse 58% 68% at 82% 28%, rgba(184,146,242,0.32) 0%, transparent 68%), linear-gradient(135deg, rgba(12,10,22,0.22) 0%, rgba(9,8,16,0.34) 55%, rgba(7,6,14,0.46) 100%)`,
         }}
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[680px] max-w-[1440px] flex-col justify-between px-5 py-7 sm:min-h-[720px] sm:px-8 sm:py-9 lg:min-h-[760px] lg:px-12 lg:py-10">
-        <PreviewCharacterSwitcher
-          stories={playableStories}
-          activeStoryId={activeStory.id}
-          onSelectStoryId={onSelectStoryId}
-        />
+      <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col px-5 py-5 sm:px-7 sm:py-5 lg:px-9 lg:py-6">
+        <div className="pr-12">
+          <PreviewCharacterSwitcher
+            stories={playableStories}
+            activeStoryId={activeStory.id}
+            onSelectStoryId={onSelectStoryId}
+          />
+        </div>
 
-        <div className="mt-10 grid flex-1 items-end gap-10 lg:mt-6 lg:grid-cols-12 lg:items-center lg:gap-12">
-          {/* Left: Story metadata & headline */}
-          <div className="flex flex-col justify-end lg:col-span-7 lg:self-end lg:pb-4">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/85">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: genre?.accentHex ?? '#B892F2' }}
-                aria-hidden="true"
-              />
-              <span>{genre?.name ?? activeStory.primaryGenre}</span>
-              <span className="text-white/40">·</span>
-              <span className="text-white/75">{scenario.sceneTitle}</span>
+        <div className="mt-5 grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+          {/* Left: Centered uncropped 3:4 real poster + compact story metadata */}
+          <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-end sm:text-left lg:col-span-5 lg:flex-col lg:items-center lg:text-center">
+            <div className="relative aspect-[3/4] w-[155px] shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-[#0E0D14] shadow-[0_24px_60px_-14px_rgba(0,0,0,0.9)] sm:w-[175px] lg:w-[200px]">
+              {playableStories.map((story) => (
+                <img
+                  key={`poster-${story.id}`}
+                  src={story.coverImage}
+                  alt={story.id === activeStory.id ? story.title : ''}
+                  aria-hidden={story.id !== activeStory.id}
+                  className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ${story.id === activeStory.id ? 'opacity-100' : 'opacity-0'
+                    }`}
+                />
+              ))}
             </div>
 
-            <h2 className="font-display mt-3 max-w-xl text-4xl font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-5xl lg:text-[54px]">
-              {activeStory.title}
-            </h2>
+            <div className="flex flex-col items-center sm:items-start lg:items-center">
+              <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-white/85 sm:justify-start lg:justify-center">
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: genre?.accentHex ?? '#B892F2' }}
+                  aria-hidden="true"
+                />
+                <span>{genre?.name ?? activeStory.primaryGenre}</span>
+                <span className="text-white/40">·</span>
+                <span className="text-white/75">{scenario.sceneTitle}</span>
+              </div>
 
-            <p className="mt-3.5 max-w-md text-[14.5px] leading-relaxed text-white/78">
-              {activeStory.shortDescription}
-            </p>
+              <h2 className="font-display mt-2 max-w-sm text-3xl font-medium leading-[1.06] tracking-[-0.015em] text-white sm:text-[34px]">
+                {activeStory.title}
+              </h2>
 
-            <div className="mt-5">
-              <Link
-                to={`/stories/${activeStory.slug}`}
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#C3A2F7]"
-              >
-                <span>Explore story</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              <p className="mt-2 line-clamp-2 max-w-sm text-[13.5px] leading-relaxed text-white/75">
+                {activeStory.shortDescription}
+              </p>
+
+              <div className="mt-3">
+                <Link
+                  to={`/stories/${activeStory.slug}`}
+                  className="group inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#C3A2F7]"
+                >
+                  <span>Explore story</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
             </div>
           </div>
 

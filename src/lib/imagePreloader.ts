@@ -1,90 +1,88 @@
 export const CRITICAL_HOME_IMAGES = [
   '/images/hero-eclipse-castle.webp',
-  '/images/hero-portal.webp',
-  '/images/story-station-zero.webp',
-  '/images/genre-thriller.webp',
-  '/images/story-monsoon-letters.webp',
+  '/images/showcase/fantasy.webp',
+  '/images/showcase/scifi.webp',
+  '/images/showcase/thriller.webp',
+  '/images/showcase/romance.webp',
 ];
 
-export const BACKGROUND_WARM_IMAGES = [
+const SECONDARY_SITE_IMAGES = [
   '/images/innovation-portal.webp',
   '/images/innovation-portrait.webp',
   '/images/innovation-spire.webp',
-  '/images/story-dragon.webp',
-  '/images/story-tomorrow.webp',
-  '/images/story-darwaza.webp',
-  '/images/story-dhaba.webp',
-  '/images/story-glass-alibi.webp',
-  '/images/genre-adventure.webp',
-  '/images/genre-drama.webp',
+  '/images/stories/fake-sun.webp',
+  '/images/stories/maa-darwaza-mat-kholna.webp',
+  '/images/stories/room-service-receipt.webp',
+  '/images/stories/aakhri-signal.webp',
+  '/images/stories/saat-tasveerein.webp',
+  '/images/stories/glass-planet-explorers.webp',
+  '/images/stories/aaine-ki-riyasat.webp',
+  '/images/stories/memory-ka-backup.webp',
   '/images/experience-journal.webp',
   '/images/cta-eclipse-horizon.webp',
 ];
 
 const preloadedSet = new Set<string>();
 
-/**
- * Preloads a list of image URLs and reports normalized progress (0..1).
- * Never rejects so a single failed asset cannot stall the UI.
- */
-export function preloadImages(
-  urls: string[],
-  onProgress?: (progress: number) => void
-): Promise<void> {
-  if (urls.length === 0) {
-    onProgress?.(1);
-    return Promise.resolve();
-  }
-
-  let completed = 0;
-  const total = urls.length;
+export function preloadImage(src: string, priority: 'high' | 'low' = 'low'): Promise<void> {
+  if (!src || preloadedSet.has(src)) return Promise.resolve();
+  preloadedSet.add(src);
 
   return new Promise((resolve) => {
-    const markDone = () => {
-      completed += 1;
-      onProgress?.(completed / total);
-      if (completed >= total) {
+    const img = new Image();
+    img.decoding = 'async';
+    if ('fetchPriority' in img) {
+      (img as HTMLImageElement & { fetchPriority: string }).fetchPriority = priority;
+    }
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => undefined).finally(resolve);
+      } else {
         resolve();
       }
     };
-
-    for (const url of urls) {
-      if (preloadedSet.has(url)) {
-        markDone();
-        continue;
-      }
-
-      const img = new Image();
-      img.decoding = 'async';
-      img.onload = () => {
-        preloadedSet.add(url);
-        markDone();
-      };
-      img.onerror = () => {
-        markDone();
-      };
-      img.src = url;
-    }
+    img.onerror = () => resolve();
+    img.src = src;
   });
 }
 
-/**
- * Silently warms up below-the-fold and secondary-route images during browser idle time.
- */
-export function warmImageCache(urls: string[] = BACKGROUND_WARM_IMAGES): () => void {
+export function preloadImages(
+  srcs: string[],
+  onProgress?: (progress: number) => void
+): Promise<void> {
+  if (srcs.length === 0) {
+    onProgress?.(1);
+    return Promise.resolve();
+  }
+  let completed = 0;
+  return Promise.all(
+    srcs.map((src) =>
+      preloadImage(src, 'high').finally(() => {
+        completed += 1;
+        onProgress?.(completed / srcs.length);
+      })
+    )
+  ).then(() => undefined);
+}
+
+export function warmImageCache(): () => void {
+  if (typeof window === 'undefined') return () => undefined;
+
   let cancelled = false;
   let idleId: number | undefined;
   let timeoutId: number | undefined;
 
-  const run = () => {
+  const warmSecondary = () => {
     if (cancelled) return;
-    void preloadImages(urls);
+    SECONDARY_SITE_IMAGES.forEach((src) => {
+      void preloadImage(src, 'low');
+    });
   };
 
-  if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
-    idleId = window.requestIdleCallback(run, { timeout: 2200 });
-  } else if (typeof globalThis !== 'undefined') {
-    timeoutId = globalThis.setTimeout(run, 800) as unknown as number;
+  if (typeof window.requestIdleCallback === 'function') {
+    idleId = window.requestIdleCallback(warmSecondary, { timeout: 1500 });
+  } else {
+    timeoutId = globalThis.setTimeout(warmSecondary, 400) as unknown as number;
   }
 
   return () => {

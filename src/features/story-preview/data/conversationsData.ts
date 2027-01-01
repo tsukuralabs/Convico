@@ -6,7 +6,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     characterId: 'char-aarav',
     characterName: 'Aarav',
     characterRole: 'Reluctant Time Thief',
-    characterPortrait: '/images/story-tomorrow.webp',
+    characterPortrait: '/images/stories/fake-sun.webp',
     sceneTitle: 'Rooftop · 11:42 PM',
     settingLine:
       'Rain cools the parapet wall. His father’s stopped watch sits faintly warm between his fingers.',
@@ -88,7 +88,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     characterId: 'char-veer',
     characterName: 'Veer',
     characterRole: 'The Unknowing Heir',
-    characterPortrait: '/images/story-dragon.webp',
+    characterPortrait: '/images/stories/aakhri-dragon-ka-waaris.webp',
     sceneTitle: 'Old Watch-Stone · Monsoon Dusk',
     settingLine:
       'Thunder hangs motionless above the valley. Faint ash rises upward from wet basalt.',
@@ -170,7 +170,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     characterId: 'char-kabir',
     characterName: 'Kabir',
     characterRole: 'The Sleepless Son',
-    characterPortrait: '/images/story-darwaza.webp',
+    characterPortrait: '/images/stories/maa-darwaza-mat-kholna.webp',
     sceneTitle: 'Upstairs Corridor · 02:14 AM',
     settingLine:
       'Power-cut silence. A thin vertical slit of yellow light cuts across the terrazzo floor.',
@@ -251,7 +251,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     characterId: 'char-nisha',
     characterName: 'Nisha',
     characterRole: 'Late-Night Witness',
-    characterPortrait: '/images/story-dhaba.webp',
+    characterPortrait: '/images/stories/room-service-receipt.webp',
     sceneTitle: 'NH-44 Roadside Dhaba · 01:30 AM',
     settingLine:
       'Drizzle slicks the gravel lot. Flickering tungsten bulbs hum above the wet asphalt.',
@@ -333,7 +333,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     characterId: 'char-ananya',
     characterName: 'Ananya',
     characterRole: 'Margin-Note Stranger',
-    characterPortrait: '/images/story-monsoon-letters.webp',
+    characterPortrait: '/images/stories/bolne-se-pehle.webp',
     sceneTitle: 'Heritage Lane Café · 06:48 PM',
     settingLine:
       'Monsoon rain softens the streetlamps outside. A worn paperback rests between two cups of coffee.',
@@ -415,7 +415,7 @@ export const DEMO_SCENARIOS: DemoScenario[] = [
     characterId: 'char-ira',
     characterName: 'Ira',
     characterRole: 'Night-Shift Relay Engineer',
-    characterPortrait: '/images/story-station-zero.webp',
+    characterPortrait: '/images/stories/aakhri-signal.webp',
     sceneTitle: 'Subterranean Relay Bunker · 03:54 AM',
     settingLine:
       'Cold concrete arches hum softly with backup generator load. One amber channel blinks unscheduled.',

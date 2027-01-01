@@ -3,6 +3,7 @@ import { Play, MessageSquare } from 'lucide-react';
 import { getGenreBySlug } from '../data/genresData';
 import type { Story } from '../types/story.types';
 import PreloadImage from '../../../components/common/PreloadImage';
+import TiltCard from '../../../components/motion/TiltCard';
 
 interface StoryCardProps {
   story: Story;
@@ -26,20 +27,21 @@ export default function StoryCard({
   if (poster) {
     return (
       <article className="group w-[178px] shrink-0 snap-start sm:w-[196px] lg:w-[204px]">
+        <TiltCard maxTilt={5} glare className="rounded-[18px]">
         <Link
           to={`/stories/${story.slug}`}
-          className="relative block aspect-[2/3] overflow-hidden rounded-[18px] bg-[#111017] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-[#B892F2]/45"
+          className="relative block aspect-[3/4] overflow-hidden rounded-[18px] bg-[#111017] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-[#B892F2]/45"
         >
           <PreloadImage
             src={story.coverImage}
             alt={story.title}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
+            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'linear-gradient(to top, rgba(9,8,12,0.92) 0%, rgba(9,8,12,0.22) 48%, rgba(9,8,12,0.12) 100%)',
+                'linear-gradient(to top, rgba(9,8,12,0.55) 0%, rgba(9,8,12,0) 35%, rgba(9,8,12,0) 100%)',
             }}
           />
 
@@ -67,19 +69,17 @@ export default function StoryCard({
             </div>
           )}
 
-          {/* Poster-style bottom title overlay */}
-          <div className="absolute inset-x-3.5 bottom-3.5">
-            {story.demoAvailable && (
-              <span className="mb-2 inline-flex items-center gap-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#09080C]">
-                <MessageSquare className="h-2.5 w-2.5" />
+          {/* Clean corner badge only — title renders underneath so poster art stays unobstructed */}
+          {story.demoAvailable && (
+            <div className="pointer-events-none absolute bottom-3 left-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white ring-1 ring-white/20 backdrop-blur-sm">
+                <MessageSquare className="h-2.5 w-2.5 text-[#C3A2F7]" />
                 Preview
               </span>
-            )}
-            <h3 className="font-display line-clamp-2 text-[21px] font-medium leading-[1.1] text-white drop-shadow">
-              {story.title}
-            </h3>
-          </div>
+            </div>
+          )}
         </Link>
+        </TiltCard>
 
         {/* Minimal honest metadata underneath poster */}
         <div className="mt-2.5 px-0.5">

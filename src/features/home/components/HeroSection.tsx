@@ -5,6 +5,7 @@ import { GOOGLE_PLAY_URL } from '../../../config/appConfig';
 import { useParallax } from '../../../hooks/useParallax';
 import { scrollToSectionId } from '../../../utils/scroll';
 import PreloadImage from '../../../components/common/PreloadImage';
+import MagneticButton from '../../../components/motion/MagneticButton';
 import WordReveal from '../../../components/motion/WordReveal';
 
 export default function HeroSection() {
@@ -139,15 +140,17 @@ export default function HeroSection() {
 
           {/* Primary White Pill + Outlined Circular Play Trigger */}
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <a
-              href={GOOGLE_PLAY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#09080C] shadow-[0_12px_36px_rgba(255,255,255,0.16)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
-            >
-              Get the App
-              <ArrowRight className="h-4 w-4" />
-            </a>
+            <MagneticButton strength={0.22}>
+              <a
+                href={GOOGLE_PLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#09080C] shadow-[0_12px_36px_rgba(255,255,255,0.16)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
+              >
+                Get the App
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </MagneticButton>
 
             <Link
               to="/stories"

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { GOOGLE_PLAY_URL } from '../../config/appConfig';
 import { PRIMARY_NAV_ITEMS } from '../../config/navigationConfig';
@@ -144,12 +145,17 @@ export default function Navbar({ onOpenAppModal }: NavbarProps) {
               isActive ? 'text-white' : 'text-[#F4F2F8]/62 hover:text-white'
             }`;
 
-            const indicator = (
+            const indicator = isActive ? (
+              <motion.span
+                layoutId="navActiveUnderline"
+                transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0.5 h-[1.5px] bg-gradient-to-r from-[#D4B8FF] via-[#C3A2F7] to-[#9B6EE0]"
+              />
+            ) : (
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 bottom-0.5 h-px origin-left bg-gradient-to-r from-[#C3A2F7] to-[#B892F2]/70 transition-transform duration-300 motion-reduce:transition-none ${
-                  isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-75'
-                }`}
+                className="pointer-events-none absolute inset-x-0 bottom-0.5 h-px origin-left scale-x-0 bg-gradient-to-r from-[#C3A2F7] to-[#B892F2]/70 opacity-0 transition-transform duration-300 group-hover:scale-x-100 group-hover:opacity-75 motion-reduce:transition-none"
               />
             );
 

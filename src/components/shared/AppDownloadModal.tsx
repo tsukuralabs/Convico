@@ -93,43 +93,45 @@ export default function AppDownloadModal({
           </p>
 
           <div className="grid gap-2 sm:grid-cols-2">
-            {storeEntries.map((store) => (
-              <button
-                key={store.id}
-                type="button"
-                onClick={() => setSelectedStore(store.id)}
-                className={`flex cursor-pointer items-center justify-between rounded-2xl border px-4 py-3 text-left transition-all ${selectedStore === store.id
-                  ? 'border-white bg-white text-[#09080C]'
-                  : 'border-white/[0.12] bg-white/[0.03] text-white hover:border-[#B892F2]/50'
-                  }`}
-              >
-                <div>
-                  <p
-                    className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${selectedStore === store.id ? 'text-black/60' : 'text-white/50'
-                      }`}
-                  >
-                    {store.isPlaceholder ? 'Placeholder' : store.subtitle}
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold">{store.storeName}</p>
-                </div>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            ))}
+            {storeEntries.map((store) =>
+              store.isPlaceholder ? (
+                <button
+                  key={store.id}
+                  type="button"
+                  onClick={() => setSelectedStore(store.id)}
+                  className="flex cursor-pointer items-center justify-between rounded-2xl border border-white/[0.12] bg-white/[0.03] px-4 py-3 text-left text-white/75 transition-all hover:border-white/25"
+                >
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/45">
+                      {store.subtitle}
+                    </p>
+                    <p className="mt-0.5 text-sm font-semibold">{store.storeName}</p>
+                  </div>
+                  <ArrowRight className="h-4 w-4 opacity-50" />
+                </button>
+              ) : (
+                <a
+                  key={store.id}
+                  href={getStoreDeepLink(store.id, savedSession?.storySlug)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between rounded-2xl border border-white bg-white px-4 py-3 text-left text-[#09080C] transition-all hover:bg-[#F3EEFC]"
+                >
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-black/60">
+                      {store.subtitle}
+                    </p>
+                    <p className="mt-0.5 text-sm font-semibold">{store.storeName}</p>
+                  </div>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              ),
+            )}
           </div>
 
-          {selectedStore && (
-            <div className="rounded-2xl border border-white/[0.1] bg-[#09080C] p-4 text-xs text-white">
-              <div className="flex items-center gap-2 font-medium text-[#C3A2F7]">
-                <ExternalLink className="h-3.5 w-3.5" />
-                {APP_CONFIG.stores[selectedStore].storeName} placeholder config
-              </div>
-              <p className="mt-1.5 text-white/55">
-                Update <code className="font-mono text-white">src/config/appConfig.ts</code>{' '}
-                with the live store URL before launch.
-              </p>
-              <p className="mt-2 truncate font-mono text-[11px] text-white/45">
-                {getStoreDeepLink(selectedStore, savedSession?.storySlug)}
-              </p>
+          {selectedStore === 'ios' && (
+            <div className="rounded-2xl border border-white/[0.1] bg-[#09080C] p-4 text-xs text-white/70">
+              Convico is currently available on Android via Google Play. The iOS App Store release is coming soon.
             </div>
           )}
         </div>

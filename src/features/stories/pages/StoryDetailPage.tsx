@@ -53,15 +53,15 @@ export default function StoryDetailPage({
         >
           <img
             src={story.coverImage}
-            alt={story.title}
-            className="h-full w-full object-cover opacity-48"
+            alt=""
+            className="h-full w-full scale-110 object-cover opacity-35 blur-2xl"
           />
         </div>
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(to top, #09080C 0%, rgba(9,8,12,0.68) 55%, rgba(9,8,12,0.52) 100%)',
+              'linear-gradient(90deg, rgba(9,8,12,0.95) 0%, rgba(9,8,12,0.78) 55%, rgba(9,8,12,0.45) 100%), linear-gradient(to top, #09080C 0%, rgba(9,8,12,0.35) 55%, rgba(9,8,12,0.45) 100%)',
           }}
         />
 
@@ -74,7 +74,8 @@ export default function StoryDetailPage({
             All Stories
           </Link>
 
-          <div className="mt-8 max-w-3xl">
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
+            <div className="max-w-3xl lg:col-span-8">
             <div className="flex flex-wrap items-center gap-2">
               {story.genres.map((g) => (
                 <GenreBadge key={g} slug={g} interactive />
@@ -150,7 +151,7 @@ export default function StoryDetailPage({
                 type="button"
                 onClick={() =>
                   onOpenAppModal(
-                    `Save “${story.title}” to continue inside the Convico mobile app (placeholder link).`
+                    `Save “${story.title}” to continue inside the Convico Android app on Google Play.`
                   )
                 }
                 className="glass-outline-btn inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-3 text-[13.5px] font-medium text-white"
@@ -158,6 +159,18 @@ export default function StoryDetailPage({
                 Get the App
                 <ArrowRight className="h-4 w-4" />
               </button>
+            </div>
+            </div>
+
+            <div className="hidden lg:col-span-4 lg:flex lg:justify-end">
+              <div className="aspect-[3/4] w-full max-w-[290px] overflow-hidden rounded-2xl border border-white/15 bg-[#0E0D14] shadow-[0_28px_70px_-18px_rgba(0,0,0,0.88)]">
+                <img
+                  src={story.coverImage}
+                  alt={story.title}
+                  loading="eager"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
             </div>
           </div>
         </div>

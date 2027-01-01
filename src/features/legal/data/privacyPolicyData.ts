@@ -46,7 +46,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
       },
       {
         type: 'paragraph',
-        text: 'This Privacy Policy applies to our website and mobile application, including associated services and features.',
+        text: 'This Privacy Policy applies to our website (convico.in) and mobile application (in.convico), including associated services and features.',
       },
       {
         type: 'paragraph',
@@ -54,7 +54,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
       },
       {
         type: 'paragraph',
-        text: 'This policy should be read together with our Terms and Conditions and other applicable policies.',
+        text: 'This policy should be read together with our Terms & Conditions and Refund Policy.',
       },
     ],
   },
@@ -81,18 +81,17 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
           {
             type: 'bullets',
             items: [
-              { text: 'Name or display name.' },
-              { text: 'Email address.' },
-              { text: 'Phone number, where applicable.' },
-              { text: 'Profile picture or avatar, where provided.' },
-              { text: 'Account credentials and authentication information.' },
+              { text: 'Name or display name (from Google Sign-In or profile settings).' },
+              { text: 'Verified email address and Google account identifier.' },
+              { text: 'Optional date of birth, gender, preferred language, and country.' },
+              { text: 'Installation-scoped guest identifier if you preview Convico without signing in (subject to hourly rate limits; guest accounts cannot purchase Moment Packs or claim rewarded-ad or streak Moments until signed in with Google).' },
               { text: 'Language preferences and account settings.' },
               { text: 'Other information voluntarily provided by you.' },
             ],
           },
           {
             type: 'paragraph',
-            text: 'The exact information collected depends on the registration method and features you use.',
+            text: 'We do not collect your phone number, Google profile photo, contacts, SMS, call logs, precise geolocation, biometric or health data, or device photos, videos, and files.',
           },
         ],
       },
@@ -114,6 +113,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
               { text: 'AI-generated scenes, dialogue, and responses.' },
               { text: 'Story titles, genres, language preferences, and character selections.' },
               { text: 'Saved stories and Story Journal entries.' },
+              { text: 'In-app story feedback (1–5 rating, selected tags, optional comment up to 500 characters, and associated story/session metadata and response timing).' },
               { text: 'Story summaries and information used to maintain persistent story memory.' },
             ],
           },
@@ -157,6 +157,9 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
               { text: 'Diagnostic information and crash reports.' },
               { text: 'Network and connectivity information.' },
               { text: 'Application performance information.' },
+              { text: 'Opt-in Firebase Analytics (GA4) interaction events and installation identifiers (disabled by default until you opt in).' },
+              { text: 'Firebase Cloud Messaging (FCM) push token if you grant notification permission (personalised reminders store only your last-open timestamp).' },
+              { text: 'Google AdMob advertising signals, including Android Advertising ID (AAID) and IP address, subject to your consent choices.' },
             ],
           },
           {
@@ -176,7 +179,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
           },
           {
             type: 'paragraph',
-            text: 'When you make a purchase, payment processing may be handled through Google Play Billing or other supported payment service providers.',
+            text: 'All paid in-app purchases are processed exclusively through Google Play Billing. We do not collect or store card numbers, bank account details, or UPI VPAs.',
           },
           {
             type: 'paragraph',
@@ -283,7 +286,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
         blocks: [
           {
             type: 'paragraph',
-            text: 'We may receive information from third-party providers that support our Services, including authentication providers, payment processors, cloud infrastructure providers, analytics services, and AI service providers.',
+            text: 'We may receive information from third-party providers that support our Services, including Google Sign-In, Google Play Billing, Google Play Integrity (when enabled), Firebase Analytics (opt-in), Firebase Cloud Messaging, Google AdMob (including rewarded-ad verification), cloud hosting and database providers, and third-party AI service providers.',
           },
           {
             type: 'paragraph',
@@ -411,16 +414,11 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
           },
           {
             type: 'paragraph',
-            text: 'The specific AI providers and their applicable data processing and retention practices should be disclosed here:',
-          },
-          {
-            type: 'placeholder',
-            label: 'AI service providers',
-            text: '[INSERT VERIFIED AI PROVIDER NAMES]',
+            text: 'To provide AI-powered storytelling features, Convico sends story prompts, custom actions, and relevant narrative context to third-party AI model and inference providers. We share only what is necessary to generate your requested story response.',
           },
           {
             type: 'paragraph',
-            text: 'We encourage users to review the privacy policies of relevant third-party providers.',
+            text: 'Upstream providers process requests in accordance with their published API terms and privacy policies.',
           },
         ],
       },
@@ -430,12 +428,12 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
         title: 'AI Model Training',
         blocks: [
           {
-            type: 'placeholder',
-            text: '[CONFIRM WHETHER CONVICO OR ITS AI PROVIDERS USE USER CONVERSATIONS, PROMPTS, OR GENERATED CONTENT FOR MODEL TRAINING OR IMPROVEMENT.]',
+            type: 'paragraph',
+            text: 'Convico does not sell your prompts or use your private story transcripts to train public AI models.',
           },
           {
             type: 'paragraph',
-            text: 'We will disclose the applicable practices and any available user controls in accordance with our actual data processing arrangements.',
+            text: 'Upstream third-party AI providers process transmitted requests solely under their applicable API data-processing and retention terms.',
           },
         ],
       },
@@ -467,7 +465,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
     blocks: [
       {
         type: 'paragraph',
-        text: 'We do not disclose personal information indiscriminately. However, we may share information with the following categories of recipients where necessary.',
+        text: 'We do not sell your personal data. We share personal information only with the following categories of service providers and as required by law.',
       },
     ],
     subsections: [
@@ -599,9 +597,8 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
             ],
           },
           {
-            type: 'placeholder',
-            label: 'Specific retention periods',
-            text: '[INSERT VERIFIED RETENTION PERIODS].',
+            type: 'paragraph',
+            text: 'Personal data is retained only while your account is active or as necessary to provide the Services and comply with legal obligations. When you delete your account, we immediately remove your profile, custom stories, playthrough sessions, turns, memories, feedback, reminders, and rewards from our active systems. Automated encrypted backups are purged within 30 days.',
           },
         ],
       },
@@ -651,7 +648,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
           {
             type: 'bullets',
             items: [
-              { text: 'Financial and transaction records.' },
+              { text: 'Anonymised billing lifecycle records (stripped of user ID, subscription ID, and payload) where required for tax, accounting, or fraud prevention.' },
               { text: 'Information necessary to prevent fraud.' },
               { text: 'Records required for legal compliance.' },
               { text: 'Information necessary to resolve disputes.' },
@@ -678,9 +675,8 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
             text: 'Some information may remain temporarily in backups, archives, or third-party systems until their applicable deletion procedures are completed.',
           },
           {
-            type: 'placeholder',
-            label: 'Account deletion and data removal timeline',
-            text: '[INSERT VERIFIED DELETION TIMELINE].',
+            type: 'paragraph',
+            text: `You may delete your account immediately in-app (Profile → Settings → Delete Account) or on the web without app login at convico.in/delete-account. Deletion requests submitted by email to ${APP_CONFIG.grievanceEmail} are processed within 7 business days. Automated encrypted backups are purged within 30 days.`,
           },
         ],
       },
@@ -728,7 +724,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
     blocks: [
       {
         type: 'paragraph',
-        text: 'Our website may use browser storage technologies and similar mechanisms to support functionality and improve the user experience.',
+        text: 'Our website may use browser storage technologies and similar mechanisms to support functionality and improve the user experience. The Convico mobile app (in.convico) does not use browser cookies and relies on encrypted on-device storage for local session tokens, drafts, caches, and preferences.',
       },
       {
         type: 'paragraph',
@@ -758,7 +754,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
         blocks: [
           {
             type: 'paragraph',
-            text: 'Where implemented, analytics technologies may help us understand website visits, user interactions, and application performance.',
+            text: 'Firebase Analytics (GA4) collection, advertising-ID collection, and automatic screen reporting are disabled by default in the mobile app and activate only after you opt in.',
           },
         ],
       },
@@ -769,7 +765,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
         blocks: [
           {
             type: 'paragraph',
-            text: 'If advertising or marketing technologies are introduced, they may collect certain browsing or device information to support advertising measurement and delivery.',
+            text: 'Google AdMob serves native and optional rewarded ads in the mobile app, honoring User Messaging Platform (UMP) consent prompts and your Android ad-personalisation settings. Learn how Google uses information from partner apps at https://policies.google.com/technologies/partner-sites.',
           },
           {
             type: 'paragraph',
@@ -820,17 +816,12 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
         text: 'Convico is not intended to be used by children below the minimum permitted age specified in our applicable Terms and Conditions.',
       },
       {
-        type: 'placeholder',
-        label: 'Minimum age requirement',
-        text: '[CONFIRM AGE POLICY].',
+        type: 'paragraph',
+        text: 'Convico is intended strictly for users aged 18 years and older. We do not knowingly collect personal data from anyone under 18 or target personalised advertising to minors.',
       },
       {
         type: 'paragraph',
         text: 'We do not knowingly collect personal information from children in violation of applicable laws.',
-      },
-      {
-        type: 'paragraph',
-        text: 'Where parental consent or additional safeguards are legally required, we will take appropriate measures in accordance with applicable requirements.',
       },
       {
         type: 'paragraph',
@@ -893,7 +884,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
         blocks: [
           {
             type: 'paragraph',
-            text: 'Where processing is based on consent, you may withdraw your consent through available mechanisms or by contacting us.',
+            text: 'Where processing is based on consent, you may withdraw your consent as easily as you gave it: disable optional Firebase Analytics in Profile settings (off by default), revoke notification permission or personalised reminders in-app or in Android Settings, reset or opt out of ad personalisation in Android Settings, or delete your account.',
           },
           {
             type: 'paragraph',
@@ -945,18 +936,19 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
       {
         type: 'keyValue',
         items: [
-          { label: 'Company', value: 'Convico.ai Nexus Labs Private Limited' },
-          { label: 'CIN', value: 'U62011OD2025PTC051911' },
-          { label: 'Website', value: 'https://www.convico.in/', href: 'https://www.convico.in/' },
-          { label: 'Customer support', value: 'support@convico.in', href: 'mailto:support@convico.in' },
-          { label: 'Grievance Officer', value: '[INSERT FULL NAME]', isPlaceholder: true },
-          { label: 'Grievance email', value: '[INSERT OFFICIAL PRIVACY / GRIEVANCE EMAIL]', isPlaceholder: true },
-          { label: 'Registered office', value: 'G. Udayagiri, Kandhamal, Odisha, 762100' },
+          { label: 'Company', value: APP_CONFIG.developer },
+          { label: 'CIN', value: APP_CONFIG.cin },
+          { label: 'Website', value: APP_CONFIG.website, href: APP_CONFIG.website },
+          { label: 'Customer support', value: APP_CONFIG.supportEmail, href: `mailto:${APP_CONFIG.supportEmail}` },
+          { label: 'Grievance Officer', value: APP_CONFIG.grievanceOfficer },
+          { label: 'Grievance email', value: APP_CONFIG.grievanceEmail, href: `mailto:${APP_CONFIG.grievanceEmail}` },
+          { label: 'Phone', value: APP_CONFIG.phone, href: `tel:${APP_CONFIG.phone.replace(/\s+/g, '')}` },
+          { label: 'Registered office', value: APP_CONFIG.registeredOffice },
         ],
       },
       {
         type: 'paragraph',
-        text: 'We will review and address privacy-related requests and complaints in accordance with applicable laws and regulatory requirements.',
+        text: 'Under the IT (Intermediary Guidelines) Rules, 2021 and the DPDP Act, 2023, complaints are acknowledged within 24 hours and resolved within 15 days of receipt. Urgent reports involving unlawful, explicit, or impersonation content are acted on within 24 hours, and other Rule 3(1)(b) takedown requests within 72 hours. Unresolved privacy complaints may be escalated to the Data Protection Board of India (DPBI).',
       },
     ],
   },
@@ -971,7 +963,7 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
       },
       {
         type: 'paragraph',
-        text: 'Where international transfers occur, we will take appropriate measures to ensure that such processing complies with applicable data protection requirements.',
+        text: 'Where international transfers occur, we take appropriate measures to ensure that such processing complies with Section 16 of the Digital Personal Data Protection Act, 2023 and applicable rules.',
       },
       {
         type: 'paragraph',
@@ -1014,11 +1006,13 @@ export const PRIVACY_POLICY_SECTIONS: PolicySection[] = [
       {
         type: 'keyValue',
         items: [
-          { label: 'Company', value: 'Convico.ai Nexus Labs Private Limited' },
-          { label: 'CIN', value: 'U62011OD2025PTC051911' },
-          { label: 'Website', value: 'https://www.convico.in/', href: 'https://www.convico.in/' },
-          { label: 'Support', value: 'support@convico.in', href: 'mailto:support@convico.in' },
-          { label: 'Registered office', value: 'G. Udayagiri, Kandhamal, Odisha, 762100' },
+          { label: 'Company', value: APP_CONFIG.developer },
+          { label: 'CIN', value: APP_CONFIG.cin },
+          { label: 'Website', value: APP_CONFIG.website, href: APP_CONFIG.website },
+          { label: 'Support', value: APP_CONFIG.supportEmail, href: `mailto:${APP_CONFIG.supportEmail}` },
+          { label: 'Grievance email', value: APP_CONFIG.grievanceEmail, href: `mailto:${APP_CONFIG.grievanceEmail}` },
+          { label: 'Phone', value: APP_CONFIG.phone, href: `tel:${APP_CONFIG.phone.replace(/\s+/g, '')}` },
+          { label: 'Registered office', value: APP_CONFIG.registeredOffice },
         ],
       },
       {

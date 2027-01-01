@@ -5,6 +5,7 @@ import { GOOGLE_PLAY_URL } from '../../../config/appConfig';
 import { useParallax } from '../../../hooks/useParallax';
 import { CTA_HIGHLIGHTS } from '../constants/homeConstants';
 import ParallaxLayer from '../../../components/motion/ParallaxLayer';
+import MagneticButton from '../../../components/motion/MagneticButton';
 import WordReveal from '../../../components/motion/WordReveal';
 
 /**
@@ -66,7 +67,7 @@ export default function AppConversionSection() {
           }}
         >
           <img
-            src="/images/story-dragon.webp"
+            src="/images/stories/aakhri-dragon-ka-waaris.webp"
             alt=""
             className="h-full w-full scale-105 object-cover object-center blur-[1.5px]"
           />
@@ -90,7 +91,7 @@ export default function AppConversionSection() {
           }}
         >
           <img
-            src="/images/story-monsoon-letters.webp"
+            src="/images/stories/bolne-se-pehle.webp"
             alt=""
             className="h-full w-full scale-105 object-cover object-center blur-[2px]"
           />
@@ -167,15 +168,17 @@ export default function AppConversionSection() {
           />
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href={GOOGLE_PLAY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#09080C] shadow-[0_16px_44px_rgba(255,255,255,0.18)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
-            >
-              Download App
-              <ArrowRight className="h-4 w-4" />
-            </a>
+            <MagneticButton strength={0.22}>
+              <a
+                href={GOOGLE_PLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#09080C] shadow-[0_16px_44px_rgba(255,255,255,0.18)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
+              >
+                Get the App
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </MagneticButton>
 
             <Link
               to="/stories"
@@ -223,8 +226,8 @@ export default function AppConversionSection() {
             >
               {/* Full-bleed vertical story world filling entire screen */}
               <img
-                src="/images/story-tomorrow.webp"
-                alt="The Boy Who Could Steal Tomorrow live scene inside the Convico app"
+                src="/images/showcase/cta-phone.webp"
+                alt="Maa, Darwaza Mat Kholna live scene inside the Convico app"
                 className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               />
 
@@ -253,21 +256,21 @@ export default function AppConversionSection() {
               {/* Subtle live scene label */}
               <div className="absolute left-5 top-8 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C3A2F7]" />
-                <span>Live Scene · Aarav</span>
+                <span>Live Scene · Kabir</span>
               </div>
 
               {/* Floating dialogue integrated directly over the artwork */}
               <div className="absolute inset-x-5 bottom-5">
                 <p className="font-display text-[22px] font-medium leading-[1.08] tracking-[-0.01em] text-white sm:text-[24px]">
-                  Steal Tomorrow
+                  Maa, Darwaza Mat Kholna
                 </p>
 
-                <p className="mt-2 font-display text-[15px] italic leading-[1.35] text-white/90 sm:text-[16px]">
-                  “It’s 11:42 PM. Whose tomorrow are you willing to borrow?”
+                <p className="mt-2 font-display text-[14.5px] italic leading-[1.35] text-white/90 sm:text-[15.5px]">
+                  “Don’t call. Just text. Someone is tapping back from inside the store room.”
                 </p>
 
                 <div className="mt-3 ml-auto max-w-[88%] rounded-2xl rounded-tr-sm bg-[#B892F2]/25 px-3.5 py-2 text-[11px] leading-snug text-white backdrop-blur-md">
-                  Wait on the roof. Don’t turn the watch back yet.
+                  Stay on the stairs. Don’t turn on the hallway bulb.
                 </div>
 
                 {/* Whisper-quiet composer bar */}
