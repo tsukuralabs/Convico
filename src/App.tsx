@@ -110,6 +110,7 @@ export default function App() {
         <Route path="/investors" element={<InvestorsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<LegalPage mode="privacy" />} />
+        <Route path="/privacy-policy" element={<LegalPage mode="privacy" />} />
         <Route path="/terms" element={<LegalPage mode="terms" />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

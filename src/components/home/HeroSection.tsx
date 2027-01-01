@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Globe, Play, Sparkles, Zap } from 'lucide-react';
 import { GOOGLE_PLAY_URL } from '../../config/appLinks';
 import { useParallax } from '../../hooks/useParallax';
+import { scrollToSectionId } from '../layout/Navbar';
 import PreloadImage from '../common/PreloadImage';
 import WordReveal from '../common/WordReveal';
 
@@ -91,16 +92,10 @@ export default function HeroSection(_props: HeroSectionProps) {
         href="#the-gap"
         onClick={(e) => {
           e.preventDefault();
-          const el = document.getElementById('the-gap');
-          if (el) {
-            window.scrollTo({
-              top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72),
-              behavior: 'smooth',
-            });
-          }
+          scrollToSectionId('the-gap');
         }}
         aria-label="Scroll to Discover section"
-        className="absolute bottom-8 left-4 z-20 hidden flex-col items-center gap-2.5 text-[10px] font-medium tracking-[0.22em] text-white/50 transition-colors hover:text-white will-change-transform lg:flex xl:left-7"
+        className="absolute bottom-8 left-4 z-20 hidden flex-col items-center gap-2 text-[11px] font-medium tracking-[0.22em] text-white/50 transition-colors hover:text-white will-change-transform lg:flex xl:left-7"
       >
         <span className="-rotate-90 origin-center mb-3">Scroll</span>
         <span className="h-9 w-px bg-gradient-to-b from-white/10 to-white/55" />
@@ -120,7 +115,7 @@ export default function HeroSection(_props: HeroSectionProps) {
             immediate
             staggerMs={65}
             baseDelayMs={140}
-            className="font-display mt-5 text-[56px] font-medium leading-[0.98] tracking-[-0.02em] text-white sm:text-[72px] lg:text-[84px]"
+            className="type-display mt-5"
           >
             Step Inside
             <br />
@@ -133,32 +128,32 @@ export default function HeroSection(_props: HeroSectionProps) {
             staggerMs={18}
             baseDelayMs={360}
             text="Play serialized AI stories in Hinglish and English, shape every scene, and create your own worlds in Vico AI Studio."
-            className="mt-6 max-w-[440px] text-[15px] leading-[1.6] text-white/75 sm:text-[16.5px]"
+            className="type-body mt-6 max-w-[440px]"
           />
 
           {/* 3 inline feature tags matching reference */}
-          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[12.5px] font-medium text-white/70">
-            <span className="inline-flex items-center gap-1.5">
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] font-medium text-white/70">
+            <span className="inline-flex items-center gap-2">
               <Sparkles className="h-3.5 w-3.5 text-[#C3A2F7]" />
               Convico Originals
             </span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-2">
               <Zap className="h-3.5 w-3.5 text-[#C3A2F7]" />
               Vico AI Studio
             </span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="inline-flex items-center gap-2">
               <Globe className="h-3.5 w-3.5 text-[#C3A2F7]" />
               Hinglish &amp; English
             </span>
           </div>
 
           {/* Primary White Pill + Outlined Circular Play Trigger */}
-          <div className="mt-9 flex flex-wrap items-center gap-5">
+          <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
               href={GOOGLE_PLAY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#09080C] shadow-[0_12px_36px_rgba(255,255,255,0.16)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#09080C] shadow-[0_12px_36px_rgba(255,255,255,0.16)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
             >
               Get the App
               <ArrowRight className="h-4 w-4" />
@@ -166,7 +161,7 @@ export default function HeroSection(_props: HeroSectionProps) {
 
             <Link
               to="/stories"
-              className="group inline-flex cursor-pointer items-center gap-3 text-[13.5px] font-medium text-white/85 transition-colors hover:text-white"
+              className="group inline-flex cursor-pointer items-center gap-4 text-[13.5px] font-medium text-white/85 transition-colors hover:text-white"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/[0.04] backdrop-blur-sm transition-all group-hover:scale-105 group-hover:border-[#B892F2] group-hover:bg-[#B892F2]/15">
                 <Play className="ml-0.5 h-3.5 w-3.5 fill-white text-white" />

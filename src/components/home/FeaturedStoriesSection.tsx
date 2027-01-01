@@ -145,7 +145,7 @@ export default function FeaturedStoriesSection({
                         className="absolute inset-x-5 bottom-5 text-left opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                         style={{ transform: 'skewX(8deg)' }}
                       >
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C3A2F7]">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C3A2F7]">
                           Preview Story
                         </p>
                         <p className="font-display mt-0.5 line-clamp-2 text-[15px] font-medium leading-snug text-white sm:text-[17px]">
@@ -182,7 +182,7 @@ export default function FeaturedStoriesSection({
             as="h2"
             staggerMs={65}
             baseDelayMs={80}
-            className="font-display mt-4 text-[44px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[54px]"
+            className="type-h2 mt-4"
           >
             Meet <span className="lavender-accent italic font-normal">Convico</span>
           </WordReveal>
@@ -192,7 +192,7 @@ export default function FeaturedStoriesSection({
             staggerMs={18}
             baseDelayMs={180}
             text="An interactive AI storytelling platform where every choice, character, and scene responds to you."
-            className="mt-4 max-w-[390px] text-[15px] leading-[1.6] text-white/65"
+            className="type-body mt-4 max-w-[390px]"
           />
 
           <ul className="mt-8 space-y-4">
@@ -201,7 +201,7 @@ export default function FeaturedStoriesSection({
               return (
                 <li
                   key={item.label}
-                  className="flex items-center gap-3.5 text-[14px] font-medium text-white/80"
+                  className="flex items-center gap-4 text-[14px] font-medium text-white/80"
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/75">
                     <Icon className="h-3.5 w-3.5" />

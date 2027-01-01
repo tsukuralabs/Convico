@@ -39,12 +39,12 @@ export default function GenreStoriesPage({ genre }: GenreStoriesPageProps) {
             All Stories
           </Link>
 
-          <div className="mt-8 flex items-center gap-2.5">
+          <div className="mt-8 flex items-center gap-2">
             <span
               className="h-2 w-2 rounded-full"
               style={{ backgroundColor: genre.accentHex }}
             />
-            <span className="eyebrow text-[#C3A2F7]">Genre Collection</span>
+            <span className="eyebrow">Genre Collection</span>
           </div>
 
           <WordReveal
@@ -92,12 +92,12 @@ export default function GenreStoriesPage({ genre }: GenreStoriesPageProps) {
 
         <div className="mt-14 border-t border-white/[0.08] pt-8">
           <p className="eyebrow">Explore Other Genres</p>
-          <div className="mt-4 flex flex-wrap gap-2.5">
+          <div className="mt-4 flex flex-wrap gap-2">
             {otherGenres.map((other) => (
               <Link
                 key={other.slug}
                 to={`/stories/${other.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-[#111017] px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-[#B892F2]/60 hover:text-[#C3A2F7]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#111017] px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-[#B892F2]/60 hover:text-[#C3A2F7]"
               >
                 {other.name}
                 <ArrowUpRight className="h-3.5 w-3.5" />

@@ -75,7 +75,7 @@ export default function StoryDetailPage({
           </Link>
 
           <div className="mt-8 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               {story.genres.map((g) => (
                 <GenreBadge key={g} slug={g} interactive />
               ))}
@@ -172,7 +172,7 @@ export default function StoryDetailPage({
             </blockquote>
 
             <div>
-              <p className="eyebrow text-[#C3A2F7]">Premise</p>
+              <p className="eyebrow">Premise</p>
               <p className="mt-3 max-w-prose text-[15.5px] leading-relaxed text-white/80">
                 {story.premise}
               </p>
@@ -188,22 +188,22 @@ export default function StoryDetailPage({
 
           <aside className="lg:col-span-4">
             <div className="rounded-2xl border border-white/[0.1] bg-[#111017] p-6">
-              <p className="eyebrow text-[#C3A2F7]">Story Notes</p>
+              <p className="eyebrow">Story Notes</p>
               <dl className="mt-5 space-y-5 text-sm">
                 <div>
-                  <dt className="eyebrow text-[10px]">Setting</dt>
+                  <dt className="eyebrow text-[11px]">Setting</dt>
                   <dd className="mt-1.5 text-white/90">{story.setting}</dd>
                 </div>
                 <div>
-                  <dt className="eyebrow text-[10px]">Tone</dt>
+                  <dt className="eyebrow text-[11px]">Tone</dt>
                   <dd className="mt-1.5 text-white/90">{story.tone}</dd>
                 </div>
                 <div>
-                  <dt className="eyebrow text-[10px]">Atmosphere</dt>
+                  <dt className="eyebrow text-[11px]">Atmosphere</dt>
                   <dd className="mt-1.5 text-white/60">{story.atmosphereNote}</dd>
                 </div>
                 <div>
-                  <dt className="eyebrow text-[10px]">Availability</dt>
+                  <dt className="eyebrow text-[11px]">Availability</dt>
                   <dd className="mt-1.5 text-white/60">
                     {story.demoAvailable
                       ? 'Interactive 3-turn simulated preview available on web'
@@ -220,7 +220,7 @@ export default function StoryDetailPage({
           <div className="mt-14 border-t border-white/[0.08] pt-10">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="eyebrow text-[#C3A2F7]">Cast</p>
+                <p className="eyebrow">Cast</p>
                 <h2 className="font-display mt-2 text-3xl font-medium tracking-[-0.015em] text-white">
                   Characters in this story
                 </h2>

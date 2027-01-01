@@ -98,8 +98,8 @@ export default function Preloader() {
       />
 
       <div className="relative z-10 flex flex-col items-center px-6">
-        <div className="text-white transition-transform duration-500">
-          <ConvicoLogo className="h-9 w-9 text-white" uppercase />
+        <div className="text-white">
+          <ConvicoLogo variant="mark" className="h-9 w-9 text-white" uppercase />
         </div>
 
         {/* Hairline lavender progress track */}
@@ -110,7 +110,7 @@ export default function Preloader() {
           />
         </div>
 
-        <p className="mt-3 text-[10.5px] font-medium uppercase tracking-[0.22em] text-white/45 tabular-nums">
+        <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white/45 tabular-nums">
           Loading worlds · {percent}%
         </p>
       </div>

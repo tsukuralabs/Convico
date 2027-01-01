@@ -298,8 +298,8 @@ export default function StoryPreviewSection({
           {/* Right: Open floating chat column directly over darkened twilight sky */}
           <div className="flex flex-col lg:col-span-5 lg:h-[580px] lg:justify-between">
             {/* Hairline character header */}
-            <div className="flex items-center justify-between gap-3 border-b border-white/[0.14] pb-4">
-              <div className="flex min-w-0 items-center gap-3">
+            <div className="flex items-center justify-between gap-4 border-b border-white/[0.14] pb-4">
+              <div className="flex min-w-0 items-center gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 bg-black/35 font-display text-sm font-semibold text-white backdrop-blur-md">
                   {character?.initials ?? scenario.characterName.slice(0, 2)}
                 </div>
@@ -313,9 +313,9 @@ export default function StoryPreviewSection({
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-3">
+              <div className="flex shrink-0 items-center gap-4">
                 <div
-                  className="flex items-center gap-1.5"
+                  className="flex items-center gap-2"
                   aria-label={`Turn ${turnsUsed} of ${scenario.maxInteractiveTurns}`}
                 >
                   {Array.from({ length: scenario.maxInteractiveTurns }).map((_, i) => (
@@ -389,7 +389,7 @@ export default function StoryPreviewSection({
                   })}
 
                   {isTyping && (
-                    <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#161E29]/78 px-4 py-2.5 backdrop-blur-md">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#161E29]/78 px-4 py-2.5 backdrop-blur-md">
                       <span className="typing-dot h-1.5 w-1.5 rounded-full bg-white/80" />
                       <span className="typing-dot h-1.5 w-1.5 rounded-full bg-white/80" />
                       <span className="typing-dot h-1.5 w-1.5 rounded-full bg-white/80" />
@@ -419,7 +419,7 @@ export default function StoryPreviewSection({
                           `Continue “${activeStory.title}” with ${scenario.characterName} in the Convico mobile app.`
                         )
                       }
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#0B0E14] hover:bg-white/90"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#0B0E14] hover:bg-white/90"
                     >
                       Get App
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -436,7 +436,7 @@ export default function StoryPreviewSection({
               ) : (
                 <>
                   {suggestions.length > 0 && (
-                    <div className="mb-4 flex flex-col items-start gap-2.5">
+                    <div className="mb-4 flex flex-col items-start gap-2">
                       {suggestions.map((prompt) => (
                         <button
                           key={prompt}

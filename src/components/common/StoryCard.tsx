@@ -70,7 +70,7 @@ export default function StoryCard({
           {/* Poster-style bottom title overlay */}
           <div className="absolute inset-x-3.5 bottom-3.5">
             {story.demoAvailable && (
-              <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-[#09080C]">
+              <span className="mb-2 inline-flex items-center gap-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#09080C]">
                 <MessageSquare className="h-2.5 w-2.5" />
                 Preview
               </span>
@@ -83,7 +83,7 @@ export default function StoryCard({
 
         {/* Minimal honest metadata underneath poster */}
         <div className="mt-2.5 px-0.5">
-          <div className="flex items-center gap-1.5 text-[11px] text-[#8E8E98]">
+          <div className="flex items-center gap-2 text-[11px] text-[#8E8E98]">
             <span
               className="h-1.5 w-1.5 shrink-0 rounded-full"
               style={{ backgroundColor: primaryGenre?.accentHex ?? '#B892F2' }}
@@ -128,7 +128,7 @@ export default function StoryCard({
           }}
         />
         <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-md">
+          <span className="inline-flex items-center gap-2 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-md">
             <span
               className="h-1.5 w-1.5 rounded-full"
               style={{ backgroundColor: primaryGenre?.accentHex ?? '#B892F2' }}
@@ -136,7 +136,7 @@ export default function StoryCard({
             {primaryGenre?.name ?? story.primaryGenre}
           </span>
           {story.demoAvailable && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[#09080C]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#09080C]">
               <MessageSquare className="h-2.5 w-2.5" />
               Preview
             </span>

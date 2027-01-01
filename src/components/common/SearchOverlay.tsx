@@ -120,7 +120,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
       <div className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl border border-white/[0.12] bg-[#111017]/92 backdrop-blur-xl">
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-3 border-b border-white/[0.1] px-5 py-4"
+          className="flex items-center gap-4 border-b border-white/[0.1] px-5 py-4"
         >
           <StorySearchIcon className="h-5 w-5 shrink-0 text-[#C3A2F7]" />
           <input
@@ -154,7 +154,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             <div className="space-y-5">
               {matchedStories.length > 0 && (
                 <div>
-                  <p className="mb-2.5 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                  <p className="mb-2.5 px-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
                     {query.trim() ? 'Stories' : 'Featured Worlds'}
                   </p>
                   <div className="space-y-1">
@@ -165,7 +165,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                           key={story.id}
                           type="button"
                           onClick={() => goTo(`/stories/${story.slug}`)}
-                          className="group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl p-2 text-left transition-colors hover:bg-white/[0.07]"
+                          className="group flex w-full cursor-pointer items-center gap-4 rounded-2xl p-2 text-left transition-colors hover:bg-white/[0.07]"
                         >
                           <img
                             src={story.coverImage}
@@ -176,7 +176,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                             <p className="truncate text-sm font-semibold text-white">
                               {story.title}
                             </p>
-                            <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-white/55">
+                            <p className="mt-0.5 flex items-center gap-2 truncate text-xs text-white/55">
                               <span
                                 className="h-1.5 w-1.5 shrink-0 rounded-full"
                                 style={{
@@ -185,7 +185,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                               />
                               {genre?.name ?? story.primaryGenre}
                               {story.demoAvailable && (
-                                <span className="ml-1 inline-flex items-center gap-0.5 text-[#C3A2F7]">
+                                <span className="ml-1 inline-flex items-center gap-2 text-[#C3A2F7]">
                                   · <Sparkles className="h-2.5 w-2.5" /> Preview
                                 </span>
                               )}
@@ -201,16 +201,16 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
               {matchedCharacters.length > 0 && (
                 <div>
-                  <p className="mb-2.5 px-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                  <p className="mb-2.5 px-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
                     Characters
                   </p>
-                  <div className="grid gap-1.5 sm:grid-cols-2">
+                  <div className="grid gap-2 sm:grid-cols-2">
                     {matchedCharacters.map((char) => (
                       <button
                         key={char.id}
                         type="button"
                         onClick={() => goTo(`/characters/${char.slug}`)}
-                        className="group flex cursor-pointer items-center gap-3 rounded-2xl p-2 text-left transition-colors hover:bg-white/[0.07]"
+                        className="group flex cursor-pointer items-center gap-4 rounded-2xl p-2 text-left transition-colors hover:bg-white/[0.07]"
                       >
                         <div
                           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border bg-black/45 font-display text-xs font-bold text-white"

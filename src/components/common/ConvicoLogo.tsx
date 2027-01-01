@@ -1,40 +1,56 @@
+export const CONVICO_LOGOS = {
+  circle: '/logo/convico%20circle%20logo.png',
+  mark: '/logo/Convico%20logo%20png.png',
+  square: '/logo/Convico%20new%20logo.jpg.jpeg',
+} as const;
+
+export type ConvicoLogoVariant = keyof typeof CONVICO_LOGOS;
+
 interface ConvicoLogoProps {
   className?: string;
   showText?: boolean;
   uppercase?: boolean;
+  variant?: ConvicoLogoVariant;
 }
 
 /**
- * Circular crescent-C Convico brand mark matching the reference header & footer monogram.
+ * Official Convico brand mark rendered from the assets in `public/logo/`.
  */
 export default function ConvicoLogo({
   className = 'h-7 w-7',
   showText = true,
   uppercase = false,
+  variant = 'circle',
 }: ConvicoLogoProps) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <svg
-        viewBox="0 0 36 36"
-        fill="none"
-        className={`shrink-0 ${className}`}
-        aria-hidden="true"
-      >
-        <circle cx="18" cy="18" r="16" stroke="currentColor" strokeWidth="1.9" />
-        <path
-          d="M23.5 13.4a7.1 7.1 0 1 0 0 9.2"
-          stroke="currentColor"
-          strokeWidth="2.1"
-          strokeLinecap="round"
+      {variant === 'mark' ? (
+        <span
+          className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${className}`}
+          aria-hidden="true"
+        >
+          <img
+            src={CONVICO_LOGOS.mark}
+            alt=""
+            loading="eager"
+            decoding="async"
+            draggable={false}
+            className="h-full w-full max-w-none translate-y-[2.1%] scale-[1.55] object-contain mix-blend-screen brightness-[0.99] contrast-[1.06]"
+          />
+        </span>
+      ) : (
+        <img
+          src={CONVICO_LOGOS[variant]}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          className={`shrink-0 object-contain ${
+            variant === 'circle' ? 'rounded-full' : 'rounded-xl'
+          } ${className}`}
         />
-        <path
-          d="M16.2 18h6.4"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <circle cx="24.2" cy="18" r="1.4" fill="#B892F2" />
-      </svg>
+      )}
       {showText && (
         <span
           className={`font-display leading-none text-white ${

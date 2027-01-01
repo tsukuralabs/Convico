@@ -86,7 +86,7 @@ export default function GenreWorldsSection() {
             as="h2"
             staggerMs={55}
             baseDelayMs={80}
-            className="font-display mt-5 text-[40px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[50px]"
+            className="type-h2 mt-5"
           >
             Endless Content,
             <br />
@@ -98,7 +98,7 @@ export default function GenreWorldsSection() {
             staggerMs={18}
             baseDelayMs={200}
             text="Dive into a universe of stories across genres — from thrillers to romance, and beyond."
-            className="mt-4 max-w-[300px] text-[14px] leading-[1.65] text-white/60"
+            className="type-body mt-4 max-w-[320px]"
           />
 
           <Link

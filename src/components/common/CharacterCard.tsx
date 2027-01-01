@@ -62,7 +62,7 @@ export default function CharacterCard({
           )}
 
           <div className="absolute inset-x-3.5 bottom-3.5">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-white/75">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/75">
               {character.role}
             </p>
             <h3 className="font-display mt-0.5 text-[20px] font-bold leading-tight text-white">
@@ -76,7 +76,7 @@ export default function CharacterCard({
             type="button"
             onClick={() => onTalk(character.storyId)}
             aria-label={`Chat with ${character.name}`}
-            className="absolute right-2.5 top-2.5 flex cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-black/60 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#09080C]"
+            className="absolute right-2.5 top-2.5 flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-black/60 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#09080C]"
           >
             <MessageSquare className="h-2.5 w-2.5" />
             Chat

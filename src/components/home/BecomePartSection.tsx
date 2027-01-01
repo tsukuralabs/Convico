@@ -79,7 +79,7 @@ export default function BecomePartSection(_props: BecomePartSectionProps) {
             as="h2"
             staggerMs={55}
             baseDelayMs={80}
-            className="font-display mt-4 text-[42px] font-medium leading-[1.02] tracking-[-0.015em] text-white sm:text-[54px]"
+            className="type-h2 mt-4"
           >
             Built for
             <br />
@@ -91,7 +91,7 @@ export default function BecomePartSection(_props: BecomePartSectionProps) {
             staggerMs={18}
             baseDelayMs={200}
             text="Every feature is crafted to make every scene feel cinematic, responsive, and uniquely yours."
-            className="mt-4 max-w-[420px] text-[14.5px] leading-[1.65] text-white/65"
+            className="type-body mt-4 max-w-[420px]"
           />
 
           {/* 4 horizontal minimalist icon pills matching reference */}
@@ -101,7 +101,7 @@ export default function BecomePartSection(_props: BecomePartSectionProps) {
               return (
                 <div
                   key={pill.label}
-                  className="inline-flex items-center gap-2.5 text-[12.5px] font-medium text-white/75"
+                  className="inline-flex items-center gap-2 text-[12.5px] font-medium text-white/75"
                 >
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/75">
                     <Icon className="h-3.5 w-3.5" />

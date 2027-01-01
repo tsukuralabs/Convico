@@ -5,7 +5,7 @@ export default function NotFoundPage() {
   return (
     <main className="flex min-h-[75vh] items-center justify-center bg-[#09080C] px-6 pt-24 text-center">
       <div className="max-w-md">
-        <p className="eyebrow text-[#C3A2F7]">404</p>
+        <p className="eyebrow">404</p>
         <h1 className="font-display mt-3 text-4xl font-medium tracking-[-0.015em] text-white sm:text-5xl">
           This chapter isn’t here yet.
         </h1>

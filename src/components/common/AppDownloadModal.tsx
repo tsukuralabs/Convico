@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { X, ArrowRight, RotateCcw, Smartphone, ExternalLink } from 'lucide-react';
 import { APP_CONFIG, getStoreDeepLink } from '../../config/appLinks';
 import { useDemoProgress } from '../../hooks/useDemoProgress';
+import { CONVICO_LOGOS } from './ConvicoLogo';
 
 interface AppDownloadModalProps {
   open: boolean;
@@ -47,17 +48,24 @@ export default function AppDownloadModal({
 
       <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-white/[0.12] bg-[#111017] p-7 shadow-2xl">
         <div className="flex items-start justify-between border-b border-white/[0.08] pb-4">
-          <div>
-            <p className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C3A2F7]">
-              <Smartphone className="h-3.5 w-3.5" />
-              {APP_CONFIG.appName} Mobile
-            </p>
-            <h3
-              id="app-modal-title"
-              className="font-display mt-1 text-2xl font-medium tracking-[-0.015em] text-white"
-            >
-              Continue your story
-            </h3>
+          <div className="flex items-center gap-3.5">
+            <img
+              src={CONVICO_LOGOS.square}
+              alt="Convico app icon"
+              className="h-11 w-11 shrink-0 rounded-xl object-cover ring-1 ring-white/[0.14] shadow-[0_8px_24px_rgba(139,95,214,0.28)]"
+            />
+            <div>
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C3A2F7]">
+                <Smartphone className="h-3.5 w-3.5" />
+                {APP_CONFIG.appName} Mobile
+              </p>
+              <h3
+                id="app-modal-title"
+                className="font-display mt-0.5 text-2xl font-medium tracking-[-0.015em] text-white"
+              >
+                Continue your story
+              </h3>
+            </div>
           </div>
           <button
             type="button"
@@ -72,9 +80,9 @@ export default function AppDownloadModal({
         <div className="mt-5 space-y-4">
           {savedSession && (
             <div className="rounded-2xl border border-white/[0.08] bg-[#16141F] p-4">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#C3A2F7]">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#C3A2F7]">
                     Saved Preview
                   </p>
                   <p className="font-display mt-0.5 text-base font-medium text-white">
@@ -87,7 +95,7 @@ export default function AppDownloadModal({
                 <button
                   type="button"
                   onClick={() => persistSession(null)}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[11px] text-white/55 hover:text-white"
+                  className="inline-flex cursor-pointer items-center gap-2 text-[11px] text-white/55 hover:text-white"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Clear
@@ -101,7 +109,7 @@ export default function AppDownloadModal({
               'Discover full-length story worlds and keep talking with every character inside the Convico mobile application.'}
           </p>
 
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2">
             {storeEntries.map((store) => (
               <button
                 key={store.id}
@@ -114,7 +122,7 @@ export default function AppDownloadModal({
               >
                 <div>
                   <p
-                    className={`text-[9px] font-semibold uppercase tracking-[0.12em] ${selectedStore === store.id ? 'text-black/60' : 'text-white/50'
+                    className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${selectedStore === store.id ? 'text-black/60' : 'text-white/50'
                       }`}
                   >
                     {store.isPlaceholder ? 'Placeholder' : store.subtitle}
@@ -128,7 +136,7 @@ export default function AppDownloadModal({
 
           {selectedStore && (
             <div className="rounded-2xl border border-white/[0.1] bg-[#09080C] p-4 text-xs text-white">
-              <div className="flex items-center gap-1.5 font-medium text-[#C3A2F7]">
+              <div className="flex items-center gap-2 font-medium text-[#C3A2F7]">
                 <ExternalLink className="h-3.5 w-3.5" />
                 {APP_CONFIG.stores[selectedStore].storeName} placeholder config
               </div>

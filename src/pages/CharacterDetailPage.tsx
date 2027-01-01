@@ -87,7 +87,7 @@ export default function CharacterDetailPage({
 
           {/* Bio & dialogue */}
           <div className="lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               {character.genres.map((g) => (
                 <GenreBadge key={g} slug={g} interactive />
               ))}
@@ -117,7 +117,7 @@ export default function CharacterDetailPage({
 
             {/* Opening dialogue card */}
             <div className="mt-8 rounded-2xl border border-white/[0.1] bg-[#111017] p-6 sm:p-7">
-              <p className="eyebrow text-[#C3A2F7]">First Message</p>
+              <p className="eyebrow">First Message</p>
               <blockquote className="mt-3 font-display text-2xl italic leading-snug text-white">
                 {character.introDialogue}
               </blockquote>
@@ -163,27 +163,27 @@ export default function CharacterDetailPage({
             </div>
 
             {/* Character dossier details */}
-            <div className="mt-10 grid gap-7 border-t border-white/[0.08] pt-8 sm:grid-cols-2">
+            <div className="mt-10 grid gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-2">
               <div>
-                <p className="eyebrow text-[10px]">Background</p>
+                <p className="eyebrow text-[11px]">Background</p>
                 <p className="mt-2.5 text-sm leading-relaxed text-white/60">
                   {character.background}
                 </p>
               </div>
               <div>
-                <p className="eyebrow text-[10px]">Role in the Story</p>
+                <p className="eyebrow text-[11px]">Role in the Story</p>
                 <p className="mt-2.5 text-sm leading-relaxed text-white/60">
                   {character.relationshipToNarrative}
                 </p>
               </div>
               <div>
-                <p className="eyebrow text-[10px]">Personality</p>
+                <p className="eyebrow text-[11px]">Personality</p>
                 <p className="mt-2.5 text-sm leading-relaxed text-white/80">
                   {character.personality}
                 </p>
               </div>
               <div>
-                <p className="eyebrow text-[10px]">Voice &amp; Tone</p>
+                <p className="eyebrow text-[11px]">Voice &amp; Tone</p>
                 <p className="mt-2.5 text-sm leading-relaxed text-white/80">
                   {character.voiceNote}
                 </p>
@@ -195,7 +195,7 @@ export default function CharacterDetailPage({
         {/* Associated Story */}
         {story && (
           <section className="mt-14 border-t border-white/[0.08] pt-10">
-            <p className="eyebrow text-[#C3A2F7]">From the Story</p>
+            <p className="eyebrow">From the Story</p>
             <h2 className="font-display mt-2 text-3xl font-medium tracking-[-0.015em] text-white">
               Where {character.name} belongs
             </h2>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { GOOGLE_PLAY_URL } from '../../config/appLinks';
+import { LAYOUT } from '../../theme/theme';
 import ConvicoLogo from '../common/ConvicoLogo';
 
 interface NavbarProps {
@@ -9,51 +10,55 @@ interface NavbarProps {
   onOpenDemo?: () => void;
 }
 
-const HEADER_HEIGHT = 72;
-
 const NAV_ITEMS: Array<{
   href: string;
   hash?: string;
   label: string;
   route?: boolean;
 }> = [
-  { href: '/#the-gap', hash: 'the-gap', label: 'The Gap' },
+  { href: '/stories', label: 'Stories', route: true },
   { href: '/#vico-studio', hash: 'vico-studio', label: 'Vico Studio' },
-  { href: '/about', label: 'About Us', route: true },
+  { href: '/#core-features', hash: 'core-features', label: 'Features' },
+  { href: '/about', label: 'About', route: true },
 ];
 
 export function scrollToSectionId(id: string) {
   const el = document.getElementById(id);
   if (!el) return false;
-  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - HEADER_HEIGHT);
-  window.scrollTo({ top, behavior: 'smooth' });
+  const top = Math.max(
+    0,
+    el.getBoundingClientRect().top + window.scrollY - LAYOUT.headerHeight
+  );
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   return true;
 }
 
 export default function Navbar({ onOpenAppModal }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeKey, setActiveKey] = useState<string>('/#the-gap');
+  const [activeKey, setActiveKey] = useState<string>('');
   const location = useLocation();
   const navigate = useNavigate();
 
   const scrolledRef = useRef(false);
-  const activeKeyRef = useRef('/#the-gap');
+  const activeKeyRef = useRef('');
   const lockUntilRef = useRef(0);
 
   useEffect(() => {
     setMobileOpen(false);
     if (location.pathname !== '/') {
-      activeKeyRef.current = location.pathname;
-      setActiveKey(location.pathname);
+      const next = location.pathname.startsWith('/stories') ? '/stories' : location.pathname;
+      activeKeyRef.current = next;
+      setActiveKey(next);
     } else if (location.hash) {
       const next = `/${location.hash}`;
       activeKeyRef.current = next;
       setActiveKey(next);
       lockUntilRef.current = performance.now() + 900;
     } else {
-      activeKeyRef.current = '/#the-gap';
-      setActiveKey('/#the-gap');
+      activeKeyRef.current = '';
+      setActiveKey('');
     }
   }, [location.pathname, location.hash]);
 
@@ -69,12 +74,21 @@ export default function Navbar({ onOpenAppModal }: NavbarProps) {
       }
 
       if (location.pathname !== '/') return;
-      // Avoid ping-ponging the active pill while a user-initiated smooth scroll is in flight.
+      // Avoid ping-ponging the active indicator while a user-initiated smooth scroll is in flight.
       if (performance.now() < lockUntilRef.current) return;
 
-      const vico = document.getElementById('vico-studio');
-      const vicoTop = vico ? vico.getBoundingClientRect().top : Infinity;
-      const nextKey = vicoTop <= window.innerHeight * 0.45 ? '/#vico-studio' : '/#the-gap';
+      const triggerY = window.innerHeight * 0.42;
+      const featuresEl = document.getElementById('core-features');
+      const vicoEl = document.getElementById('vico-studio');
+      const featuresRect = featuresEl?.getBoundingClientRect();
+      const vicoRect = vicoEl?.getBoundingClientRect();
+
+      let nextKey = '';
+      if (featuresRect && featuresRect.top <= triggerY && featuresRect.bottom > LAYOUT.headerHeight) {
+        nextKey = '/#core-features';
+      } else if (vicoRect && vicoRect.top <= triggerY && vicoRect.bottom > LAYOUT.headerHeight) {
+        nextKey = '/#vico-studio';
+      }
 
       if (nextKey !== activeKeyRef.current) {
         activeKeyRef.current = nextKey;
@@ -113,53 +127,59 @@ export default function Navbar({ onOpenAppModal }: NavbarProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 motion-reduce:transition-none ${
         scrolled || mobileOpen
-          ? 'border-b border-white/[0.08] bg-[#09080C]/92 backdrop-blur-md'
-          : 'bg-gradient-to-b from-[#09080C]/80 via-[#09080C]/35 to-transparent'
+          ? 'border-b border-white/[0.08] bg-[#09080C]/88 backdrop-blur-md'
+          : 'border-b border-transparent bg-gradient-to-b from-[#09080C]/82 via-[#09080C]/32 to-transparent'
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-        {/* Left: Circular C monogram + Convico */}
+      {/* Restrained lavender bottom hairline when scrolled, echoing the footer */}
+      {scrolled && !mobileOpen && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#C3A2F7]/25 to-transparent"
+        />
+      )}
+
+      <div className={`${LAYOUT.containerClass} flex h-18 items-center justify-between gap-4`}>
+        {/* Left: Convico wordmark + circular monogram */}
         <Link
           to="/"
           onClick={() => {
             if (location.pathname === '/') {
               lockUntilRef.current = performance.now() + 800;
-              activeKeyRef.current = '/#the-gap';
-              setActiveKey('/#the-gap');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              activeKeyRef.current = '';
+              setActiveKey('');
+              const prefersReducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+              ).matches;
+              window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
             }
           }}
-          className="shrink-0 text-white transition-all duration-200 hover:scale-[1.03] hover:text-[#D4B8FF]"
+          className="shrink-0 text-[#F4F2F8] transition-opacity duration-200 hover:opacity-90 active:opacity-75 motion-reduce:transition-none"
           aria-label="Convico Home"
         >
           <ConvicoLogo className="h-7 w-7 text-current" />
         </Link>
 
-        {/* Center: Frosted translucent glass box nav container with zero width jitter */}
+        {/* Center: Open, borderless editorial navigation (zero boxy capsule) */}
         <nav
           aria-label="Primary navigation"
-          className="relative hidden items-center gap-1 rounded-[18px] border border-white/[0.08] bg-[#111017]/65 p-1.5 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md lg:flex"
+          className="hidden items-center md:flex md:gap-6 lg:gap-8"
         >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-10 -bottom-px h-px bg-gradient-to-r from-transparent via-[#B892F2]/45 to-transparent"
-          />
           {NAV_ITEMS.map((item) => {
             const isActive = activeKey === item.href;
-            const sharedClasses = `relative inline-flex h-9 w-[112px] items-center justify-center rounded-xl text-[13px] leading-none transition-colors duration-200 ${
-              isActive
-                ? 'border border-white/[0.11] bg-white/[0.09] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
-                : 'border border-transparent font-medium text-white/60 hover:border-white/[0.08] hover:bg-white/[0.06] hover:text-white'
+            const sharedClasses = `relative inline-flex items-center py-2 text-[13.5px] font-medium tracking-[0.01em] transition-colors duration-200 active:text-[#C3A2F7] motion-reduce:transition-none ${
+              isActive ? 'text-white' : 'text-[#F4F2F8]/62 hover:text-white'
             }`;
 
-            const label = isActive ? (
-              <span className="font-display text-[15.5px] italic leading-none">
-                {item.label}
-              </span>
-            ) : (
-              item.label
+            const indicator = (
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 bottom-0.5 h-px origin-left bg-gradient-to-r from-[#C3A2F7] to-[#B892F2]/70 transition-transform duration-300 motion-reduce:transition-none ${
+                  isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-75'
+                }`}
+              />
             );
 
             if (item.route) {
@@ -167,13 +187,15 @@ export default function Navbar({ onOpenAppModal }: NavbarProps) {
                 <Link
                   key={item.label}
                   to={item.href}
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={() => {
                     activeKeyRef.current = item.href;
                     setActiveKey(item.href);
                   }}
-                  className={sharedClasses}
+                  className={`group ${sharedClasses}`}
                 >
-                  {label}
+                  <span>{item.label}</span>
+                  {indicator}
                 </Link>
               );
             }
@@ -183,24 +205,29 @@ export default function Navbar({ onOpenAppModal }: NavbarProps) {
                 key={item.label}
                 type="button"
                 onClick={() => item.hash && handleSectionClick(item.hash)}
-                className={`${sharedClasses} cursor-pointer`}
+                className={`group cursor-pointer ${sharedClasses}`}
               >
-                {label}
+                <span>{item.label}</span>
+                {indicator}
               </button>
             );
           })}
         </nav>
 
-        {/* Right: Outlined pill button */}
+        {/* Right: Outlined pill CTA */}
         <div className="hidden items-center md:flex">
           <a
             href={GOOGLE_PLAY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="glass-outline-btn group inline-flex items-center gap-2 rounded-full px-5 py-2 text-[12.5px] font-medium text-white"
+            aria-label="Get the Convico app on Google Play (opens in a new tab)"
+            className="glass-outline-btn group inline-flex items-center gap-2 rounded-full px-5 py-2 text-[12.5px] font-medium text-white motion-reduce:transition-none"
           >
-            Get the App
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <span>Get the App</span>
+            <ArrowRight
+              aria-hidden="true"
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+            />
           </a>
         </div>
 
@@ -218,57 +245,50 @@ export default function Navbar({ onOpenAppModal }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-white/[0.08] bg-[#09080C]/98 px-5 pb-6 pt-4 md:hidden">
-          <nav className="flex flex-col gap-1.5" aria-label="Mobile navigation">
-            <button
-              type="button"
-              onClick={() => handleSectionClick('the-gap')}
-              className="cursor-pointer rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3 text-left text-sm font-medium text-white/85 transition-colors hover:border-white/[0.12] hover:bg-white/[0.07] hover:text-[#D4B8FF]"
+        <div className="border-t border-white/[0.08] bg-[#09080C]/98 px-5 pb-6 pt-4 backdrop-blur-md md:hidden">
+          <nav className="flex flex-col divide-y divide-white/[0.07]" aria-label="Mobile navigation">
+            <Link
+              to="/stories"
+              className={`py-3 text-[15px] font-medium transition-colors hover:text-white ${
+                activeKey === '/stories' ? 'text-[#C3A2F7]' : 'text-[#F4F2F8]/88'
+              }`}
             >
-              The Gap
-            </button>
+              Stories
+            </Link>
             <button
               type="button"
               onClick={() => handleSectionClick('vico-studio')}
-              className="cursor-pointer rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3 text-left text-sm font-medium text-[#C3A2F7] transition-colors hover:border-[#B892F2]/40 hover:bg-[#B892F2]/[0.08] hover:text-white"
+              className={`cursor-pointer py-3 text-left text-[15px] font-medium transition-colors hover:text-white ${
+                activeKey === '/#vico-studio' ? 'text-[#C3A2F7]' : 'text-[#F4F2F8]/88'
+              }`}
             >
               Vico Studio
             </button>
-            <Link
-              to="/stories"
-              className="rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3 text-sm font-medium text-white/85 transition-colors hover:border-white/[0.12] hover:bg-white/[0.07] hover:text-[#D4B8FF]"
+            <button
+              type="button"
+              onClick={() => handleSectionClick('core-features')}
+              className={`cursor-pointer py-3 text-left text-[15px] font-medium transition-colors hover:text-white ${
+                activeKey === '/#core-features' ? 'text-[#C3A2F7]' : 'text-[#F4F2F8]/88'
+              }`}
             >
-              All Stories
+              Features
+            </button>
+            <Link
+              to="/about"
+              className={`py-3 text-[15px] font-medium transition-colors hover:text-white ${
+                activeKey === '/about' ? 'text-[#C3A2F7]' : 'text-[#F4F2F8]/88'
+              }`}
+            >
+              About
             </Link>
-            <div className="mt-2 flex flex-wrap gap-2 pt-2 text-xs text-white/60">
-              <Link
-                to="/about"
-                className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 transition-colors hover:border-white/[0.16] hover:bg-white/[0.07] hover:text-white"
-              >
-                About Us
-              </Link>
-              <Link
-                to="/vision"
-                className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 transition-colors hover:border-white/[0.16] hover:bg-white/[0.07] hover:text-white"
-              >
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-4 text-[12.5px] text-[#948FA6]">
+              <Link to="/vision" className="transition-colors hover:text-white">
                 Vision
               </Link>
-              <Link
-                to="/team"
-                className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 transition-colors hover:border-white/[0.16] hover:bg-white/[0.07] hover:text-white"
-              >
+              <Link to="/team" className="transition-colors hover:text-white">
                 Team
               </Link>
-              <Link
-                to="/investors"
-                className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 transition-colors hover:border-white/[0.16] hover:bg-white/[0.07] hover:text-white"
-              >
-                Investors
-              </Link>
-              <Link
-                to="/contact"
-                className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 transition-colors hover:border-white/[0.16] hover:bg-white/[0.07] hover:text-white"
-              >
+              <Link to="/contact" className="transition-colors hover:text-white">
                 Contact
               </Link>
             </div>
@@ -279,7 +299,7 @@ export default function Navbar({ onOpenAppModal }: NavbarProps) {
               setMobileOpen(false);
               onOpenAppModal();
             }}
-            className="mt-4 w-full cursor-pointer rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#09080C] transition-colors hover:bg-[#F3EEFC]"
+            className="mt-6 w-full cursor-pointer rounded-full bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#09080C] transition-colors hover:bg-[#F3EEFC] motion-reduce:transition-none"
           >
             Get the App
           </button>

@@ -1,30 +1,51 @@
 @import "tailwindcss";
 
 @theme {
+  /* Locked Font Families */
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "Inter", system-ui, sans-serif;
 
+  /* Locked Brand & Theme Color Tokens */
   --color-primary: var(--c-primary);
+  --color-primary-soft: var(--c-primary-soft);
   --color-primary-light: var(--c-primary-light);
+  --color-primary-pale: var(--c-primary-pale);
+  --color-primary-mid: var(--c-primary-mid);
   --color-primary-dark: var(--c-primary-dark);
   --color-bg: var(--c-bg);
   --color-card: var(--c-card-bg);
+  --color-surface-elevated: var(--c-surface-elevated);
   --color-card-border: var(--c-card-border);
+  --color-border-subtle: var(--c-border-subtle);
   --color-ink: var(--c-text);
   --color-ink-secondary: var(--c-text-secondary);
   --color-ink-muted: var(--c-light-text);
   --color-success: var(--c-success);
+
+  /* Locked Radius Scale */
+  --radius-convico-sm: 0.75rem;
+  --radius-convico-md: 1.125rem;
+  --radius-convico-lg: 1.5rem;
+  --radius-convico-xl: 1.625rem;
+  --radius-convico-pill: 9999px;
 }
 
 :root,
 [data-theme="dark"] {
+  /* Colors */
   --c-primary: #B892F2;
+  --c-primary-soft: #C3A2F7;
   --c-primary-light: #D4B8FF;
+  --c-primary-pale: #E2D1FF;
+  --c-primary-mid: #9B6EE0;
   --c-primary-dark: #8B5FD6;
   --c-bg: #09080C;
   --c-card-bg: #111017;
+  --c-surface-elevated: #15131E;
+  --c-border-subtle: rgba(255, 255, 255, 0.08);
   --c-card-border: rgba(255, 255, 255, 0.12);
+  --c-border-glass: rgba(255, 255, 255, 0.22);
   --c-text: #F4F2F8;
   --c-text-secondary: rgba(244, 242, 248, 0.72);
   --c-light-text: #948FA6;
@@ -33,6 +54,27 @@
   --c-surface-pill: rgba(255, 255, 255, 0.05);
   --c-surface-pill-hover: rgba(255, 255, 255, 0.11);
   --c-shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+
+  /* Locked Layout & Spacing Scale */
+  --container-max: 85rem; /* 1360px */
+  --header-height: 4.5rem; /* 72px */
+  --gutter-mobile: 1.25rem; /* 20px */
+  --gutter-tablet: 2rem; /* 32px */
+  --gutter-desktop: 3rem; /* 48px */
+  --space-section-sm: clamp(2.5rem, 4vw, 3rem);
+  --space-section-md: clamp(3rem, 5vw, 4.5rem);
+  --space-section-lg: clamp(3.5rem, 6vw, 5rem);
+
+  /* Locked Type Scale */
+  --text-eyebrow: 0.6875rem;
+  --text-caption: 0.75rem;
+  --text-body-sm: 0.84375rem;
+  --text-body: 0.9375rem;
+  --text-body-lg: 1.03125rem;
+  --text-h4: 1.375rem;
+  --text-h3: clamp(1.625rem, 2.2vw, 2.125rem);
+  --text-h2: clamp(2.25rem, 3.6vw, 3.5rem);
+  --text-h1: clamp(3.25rem, 5.8vw, 5.25rem);
 }
 
 [data-theme="light"] {
@@ -77,11 +119,65 @@ body {
 
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: var(--text-eyebrow);
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(244, 242, 248, 0.62);
+  color: var(--c-light-text);
+}
+
+/* Locked TypeScale — Big headline, calm body, clear labels */
+.type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  color: var(--c-text);
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--c-text);
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--c-text);
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.68;
+  color: var(--c-text-secondary);
+}
+
+.type-body-sm {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--c-light-text);
+}
+
+.type-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-light-text);
 }
 
 .lavender-accent {
@@ -261,6 +357,29 @@ body {
 }
 
 @layer components {
+  .convico-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter-mobile);
+  }
+
+  @media (min-width: 640px) {
+    .convico-container {
+      padding-inline: var(--gutter-tablet);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .convico-container {
+      padding-inline: var(--gutter-desktop);
+    }
+  }
+
+  .convico-section {
+    padding-block: var(--space-section-md);
+  }
+
   .convico-card {
     background-color: var(--c-card-bg);
     border: 1px solid var(--c-card-border);

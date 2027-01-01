@@ -112,7 +112,7 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
   return (
     <main className="min-h-screen bg-[#09080C] pb-16 pt-20 sm:pb-20 sm:pt-22">
       {/* Netflix-style Featured Story Bento */}
-      <section className="mx-auto grid max-w-[1360px] gap-6 px-5 pb-4 pt-3 sm:px-8 lg:grid-cols-12 lg:gap-7 lg:px-12">
+      <section className="mx-auto grid max-w-[1360px] gap-6 px-5 pb-4 pt-3 sm:px-8 lg:grid-cols-12 lg:gap-6 lg:px-12">
         <div
           ref={heroCardRef}
           className="relative aspect-[16/10] overflow-hidden rounded-[26px] border border-white/[0.1] bg-[#111017] sm:aspect-[16/9] lg:col-span-8 lg:aspect-auto lg:min-h-[410px] xl:col-span-9"
@@ -136,9 +136,8 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                 loading={idx === 0 ? 'eager' : 'lazy'}
                 decoding={idx === 0 ? 'sync' : 'async'}
                 fetchPriority={idx === 0 ? 'high' : 'low'}
-                className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${
-                  idx === activeIndex ? 'opacity-100' : 'opacity-0'
-                }`}
+                className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ${idx === activeIndex ? 'opacity-100' : 'opacity-0'
+                  }`}
               />
             ))}
           </ParallaxLayer>
@@ -163,19 +162,18 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                   setActiveIndex(idx);
                   setPaused(true);
                 }}
-                className={`h-1.5 cursor-pointer rounded-full transition-all ${
-                  idx === activeIndex
-                    ? 'w-6 bg-[#C3A2F7]'
-                    : 'w-1.5 bg-white/40 hover:bg-white/75'
-                }`}
+                className={`h-1.5 cursor-pointer rounded-full transition-all ${idx === activeIndex
+                  ? 'w-6 bg-[#C3A2F7]'
+                  : 'w-1.5 bg-white/40 hover:bg-white/75'
+                  }`}
               />
             ))}
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-6 sm:p-8 lg:p-10">
+          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8 lg:p-10">
             <div className="min-w-0 max-w-xl">
               <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/85">
-                <span className="rounded-full bg-[#B892F2]/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#D4B8FF]">
+                <span className="rounded-full bg-[#B892F2]/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[#D4B8FF]">
                   Featured Original
                 </span>
                 <span
@@ -212,7 +210,7 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                 className="mt-2.5 line-clamp-2 max-w-lg text-sm leading-relaxed text-white/78"
               />
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => onJumpToDemo?.(activeStory.id)}
@@ -253,7 +251,7 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
             </span>
           </div>
 
-          <div className="flex flex-1 flex-col justify-between gap-3.5">
+          <div className="flex flex-1 flex-col justify-between gap-4">
             {sideStories.map((story) => {
               const genre = getGenreBySlug(story.primaryGenre);
               return (
@@ -261,7 +259,7 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                   key={story.id}
                   type="button"
                   onClick={() => onJumpToDemo?.(story.id)}
-                  className="group flex cursor-pointer items-center gap-3.5 rounded-2xl border border-transparent p-1.5 text-left transition-all hover:border-white/10 hover:bg-white/[0.04]"
+                  className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-transparent p-1.5 text-left transition-all hover:border-white/10 hover:bg-white/[0.04]"
                 >
                   <div className="relative h-[78px] w-[124px] shrink-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#15131E]">
                     <PreloadImage
@@ -279,12 +277,12 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                     <h3 className="truncate text-[14.5px] font-semibold text-white">
                       {story.title}
                     </h3>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full border border-white/12 bg-white/[0.05] px-2 py-0.5 text-[10px] font-medium text-white/75">
+                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                      <span className="rounded-full border border-white/12 bg-white/[0.05] px-2 py-0.5 text-[11px] font-medium text-white/75">
                         {genre?.name ?? story.primaryGenre}
                       </span>
                     </div>
-                    <p className="mt-1.5 flex items-center gap-1 text-[11px] text-white/50">
+                    <p className="mt-1.5 flex items-center gap-2 text-[11px] text-white/50">
                       <MessageSquare className="h-3 w-3 text-[#C3A2F7]" />
                       Tap to start scene
                     </p>
@@ -303,11 +301,10 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
             <button
               type="button"
               onClick={() => setSelectedGenre('all')}
-              className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-all ${
-                selectedGenre === 'all'
-                  ? 'border-white bg-white text-[#09080C]'
-                  : 'border-white/[0.12] bg-[#111017] text-white/75 hover:border-[#B892F2]/60 hover:text-white'
-              }`}
+              className={`shrink-0 cursor-pointer rounded-full border px-4 py-2 text-xs font-medium transition-all ${selectedGenre === 'all'
+                ? 'border-white bg-white text-[#09080C]'
+                : 'border-white/[0.12] bg-[#111017] text-white/75 hover:border-[#B892F2]/60 hover:text-white'
+                }`}
             >
               All Genres
             </button>
@@ -320,11 +317,10 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
                   key={genre.slug}
                   type="button"
                   onClick={() => setSelectedGenre(genre.slug)}
-                  className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all ${
-                    active
-                      ? 'border-white bg-white text-[#09080C]'
-                      : 'border-white/[0.12] bg-[#111017] text-white/75 hover:border-[#B892F2]/60 hover:text-white'
-                  }`}
+                  className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium transition-all ${active
+                    ? 'border-white bg-white text-[#09080C]'
+                    : 'border-white/[0.12] bg-[#111017] text-white/75 hover:border-[#B892F2]/60 hover:text-white'
+                    }`}
                 >
                   <Icon
                     className="h-3.5 w-3.5 shrink-0"
@@ -336,7 +332,7 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
             })}
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-4">
             <div className="flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#111017] px-3.5 py-1.5 focus-within:border-[#B892F2]">
               <Search className="h-3.5 w-3.5 text-white/50" />
               <input
@@ -387,115 +383,115 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
           }}
         />
         <div className="relative z-10">
-        {isFiltering ? (
-          <div>
-            <div className="mb-6 flex items-center justify-between gap-4">
-              <p className="text-sm font-medium text-white/75">
-                Showing <span className="font-semibold text-white">{filteredStories.length}</span>{' '}
-                {filteredStories.length === 1 ? 'story' : 'stories'}
-                {selectedGenre !== 'all' && (
-                  <>
-                    {' '}
-                    in <span className="text-[#C3A2F7]">{getGenreBySlug(selectedGenre)?.name}</span>
-                  </>
-                )}
-              </p>
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="cursor-pointer text-xs font-medium text-[#C3A2F7] hover:underline"
-              >
-                Reset filters
-              </button>
-            </div>
-
-            {filteredStories.length === 0 ? (
-              <div className="rounded-3xl border border-white/[0.08] bg-[#111017] py-20 text-center">
-                <p className="font-display text-3xl font-medium text-white">
-                  No matching stories
-                </p>
-                <p className="mt-2 text-sm text-white/55">
-                  Clear your filters to browse every genre and collection.
+          {isFiltering ? (
+            <div>
+              <div className="mb-6 flex items-center justify-between gap-4">
+                <p className="text-sm font-medium text-white/75">
+                  Showing <span className="font-semibold text-white">{filteredStories.length}</span>{' '}
+                  {filteredStories.length === 1 ? 'story' : 'stories'}
+                  {selectedGenre !== 'all' && (
+                    <>
+                      {' '}
+                      in <span className="text-[#C3A2F7]">{getGenreBySlug(selectedGenre)?.name}</span>
+                    </>
+                  )}
                 </p>
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="mt-6 cursor-pointer rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#09080C]"
+                  className="cursor-pointer text-xs font-medium text-[#C3A2F7] hover:underline"
                 >
-                  Show all stories
+                  Reset filters
                 </button>
               </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5">
-                {filteredStories.map((story, idx) => (
-                  <ScrollReveal
-                    key={story.id}
-                    delayMs={(idx % 5) * 55}
-                    className="w-full [&>article]:w-full"
-                  >
-                    <StoryCard
-                      story={story}
-                      poster
-                      onPlayPreview={onJumpToDemo}
-                    />
-                  </ScrollReveal>
-                ))}
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="space-y-10">
-            {/* Stories Worth Discovering shelf */}
-            <ParallaxLayer offsetPx={14}>
-              <PosterCarousel
-                id="shelf-featured"
-                title="Stories Worth Discovering"
-                subtitle="Featured interactive worlds ready to explore."
-              >
-                {[
-                  ...STORIES.filter((s) => s.isFeatured),
-                  ...STORIES.filter((s) => !s.isFeatured),
-                ].map((story) => (
-                  <StoryCard
-                    key={`featured-${story.id}`}
-                    story={story}
-                    poster
-                    onPlayPreview={onJumpToDemo}
-                  />
-                ))}
-              </PosterCarousel>
-            </ParallaxLayer>
 
-            {/* Stacked Collection shelves */}
-            {COLLECTION_ORDER.map((key, idx) => {
-              const meta = COLLECTION_LABELS[key];
-              const stories = getStoriesByCollection(key);
-              if (stories.length === 0) return null;
-
-              return (
-                <ParallaxLayer
-                  key={key}
-                  offsetPx={idx % 2 === 0 ? -14 : 14}
-                >
-                  <PosterCarousel
-                    id={`collection-${key}`}
-                    title={meta.title}
-                    subtitle={meta.subtitle}
+              {filteredStories.length === 0 ? (
+                <div className="rounded-3xl border border-white/[0.08] bg-[#111017] py-20 text-center">
+                  <p className="font-display text-3xl font-medium text-white">
+                    No matching stories
+                  </p>
+                  <p className="mt-2 text-sm text-white/55">
+                    Clear your filters to browse every genre and collection.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="mt-6 cursor-pointer rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#09080C]"
                   >
-                    {stories.map((story) => (
+                    Show all stories
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5">
+                  {filteredStories.map((story, idx) => (
+                    <ScrollReveal
+                      key={story.id}
+                      delayMs={(idx % 5) * 55}
+                      className="w-full [&>article]:w-full"
+                    >
                       <StoryCard
-                        key={`${key}-${story.id}`}
                         story={story}
                         poster
                         onPlayPreview={onJumpToDemo}
                       />
-                    ))}
-                  </PosterCarousel>
-                </ParallaxLayer>
-              );
-            })}
-          </div>
-        )}
+                    </ScrollReveal>
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <div className="space-y-10">
+              {/* Stories Worth Discovering shelf */}
+              <ParallaxLayer offsetPx={14}>
+                <PosterCarousel
+                  id="shelf-featured"
+                  title="Stories Worth Discovering"
+                  subtitle="Featured interactive worlds ready to explore."
+                >
+                  {[
+                    ...STORIES.filter((s) => s.isFeatured),
+                    ...STORIES.filter((s) => !s.isFeatured),
+                  ].map((story) => (
+                    <StoryCard
+                      key={`featured-${story.id}`}
+                      story={story}
+                      poster
+                      onPlayPreview={onJumpToDemo}
+                    />
+                  ))}
+                </PosterCarousel>
+              </ParallaxLayer>
+
+              {/* Stacked Collection shelves */}
+              {COLLECTION_ORDER.map((key, idx) => {
+                const meta = COLLECTION_LABELS[key];
+                const stories = getStoriesByCollection(key);
+                if (stories.length === 0) return null;
+
+                return (
+                  <ParallaxLayer
+                    key={key}
+                    offsetPx={idx % 2 === 0 ? -14 : 14}
+                  >
+                    <PosterCarousel
+                      id={`collection-${key}`}
+                      title={meta.title}
+                      subtitle={meta.subtitle}
+                    >
+                      {stories.map((story) => (
+                        <StoryCard
+                          key={`${key}-${story.id}`}
+                          story={story}
+                          poster
+                          onPlayPreview={onJumpToDemo}
+                        />
+                      ))}
+                    </PosterCarousel>
+                  </ParallaxLayer>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
     </main>

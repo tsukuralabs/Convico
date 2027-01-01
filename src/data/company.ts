@@ -1,8 +1,70 @@
+import { APP_CONFIG, buildGmailComposeUrl } from '../config/appLinks';
+
 export interface CompanyPillar {
   index: string;
   title: string;
   description: string;
 }
+
+export interface FooterNavItem {
+  label: string;
+  to: string;
+  /** Optional secondary line (e.g. email address for support links). */
+  meta?: string;
+  /** Marks external / mail links rendered with an anchor element instead of Router Link. */
+  isExternal?: boolean;
+  /** Opens external anchor in a new tab with security attributes. */
+  openInNewTab?: boolean;
+  ariaLabel?: string;
+}
+
+export interface FooterNavGroup {
+  id: string;
+  heading: string;
+  items: FooterNavItem[];
+}
+
+export const FOOTER_NAV_GROUPS: FooterNavGroup[] = [
+  {
+    id: 'explore',
+    heading: 'Explore',
+    items: [
+      { label: 'Discover Stories', to: '/stories' },
+      { label: 'Vico AI Studio', to: '/#vico-studio' },
+      { label: 'Core Features', to: '/#core-features' },
+      { label: 'About Us', to: '/about' },
+    ],
+  },
+  {
+    id: 'contact',
+    heading: 'Contact',
+    items: [
+      {
+        label: 'Customer Support',
+        to: buildGmailComposeUrl(APP_CONFIG.supportEmail),
+        meta: APP_CONFIG.supportEmail,
+        isExternal: true,
+        openInNewTab: true,
+        ariaLabel: `Email customer support at ${APP_CONFIG.supportEmail} via Gmail (opens in a new tab)`,
+      },
+      { label: 'Contact Us', to: '/contact' },
+    ],
+  },
+  {
+    id: 'legal',
+    heading: 'Legal',
+    items: [
+      { label: 'Privacy Policy', to: '/privacy-policy' },
+      // NOTE: /terms currently contains prototype copy and must be finalized by legal before launch.
+      { label: 'Terms & Conditions', to: '/terms' },
+      {
+        label: 'Account Deletion',
+        to: '/privacy-policy#data-retention-and-account-deletion',
+        ariaLabel: 'Account Deletion instructions in Privacy Policy',
+      },
+    ],
+  },
+];
 
 export const COMPANY_PILLARS: CompanyPillar[] = [
   {
@@ -62,7 +124,7 @@ export const TEAM_ROLE_SLOTS = [
   {
     role: 'Community & Partnerships',
     focus: 'Working with storytellers, creators, and partners who want to bring interactive fiction to millions of readers.',
-    status: 'Contact: info@convico.in',
+    status: `Contact: ${APP_CONFIG.supportEmail}`,
   },
 ];
 
@@ -80,6 +142,6 @@ export const INVESTOR_NOTES = [
   {
     title: 'Direct Conversations',
     detail:
-      'Investors and partners interested in walkthroughs, creative collaborations, or roadmap briefings can reach us directly at info@convico.in or through the enquiry form below.',
+      `Investors and partners interested in walkthroughs, creative collaborations, or roadmap briefings can reach us directly at ${APP_CONFIG.investorEmail} or through the enquiry form below.`,
   },
 ];

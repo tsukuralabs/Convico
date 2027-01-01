@@ -197,7 +197,7 @@ export default function AboutPage() {
                     key={pillar.index}
                     className="grid gap-4 py-7 sm:grid-cols-12 sm:items-start sm:gap-6"
                   >
-                    <div className="flex items-center gap-3.5 sm:col-span-5">
+                    <div className="flex items-center gap-4 sm:col-span-5">
                       <span className="font-mono-label text-[11px] font-semibold text-[#C3A2F7]">
                         {pillar.index}
                       </span>
@@ -228,7 +228,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1360px] grid-cols-2 gap-8 px-5 sm:px-8 lg:grid-cols-4 lg:gap-10 lg:px-12">
           {SNAPSHOT_STATS.map((stat) => (
             <div key={stat.label} className="border-l border-white/[0.12] pl-5">
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/45">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
                 {stat.label}
               </p>
               <p className="font-display mt-2 text-3xl font-medium tracking-[-0.01em] text-white sm:text-[36px]">

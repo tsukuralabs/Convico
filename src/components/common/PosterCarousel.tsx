@@ -69,7 +69,7 @@ export default function PosterCarousel({
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-4">
           {action}
           <div className="flex items-center gap-2">
             <button
@@ -97,7 +97,7 @@ export default function PosterCarousel({
       <div
         ref={scrollerRef}
         onScroll={updateScrollState}
-        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 scroll-smooth sm:gap-5"
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 scroll-smooth sm:gap-4"
       >
         {children}
       </div>

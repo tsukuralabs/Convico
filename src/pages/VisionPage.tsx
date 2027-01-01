@@ -16,7 +16,7 @@ export default function VisionPage() {
 
         <div className="divide-y divide-white/[0.08]">
           {VISION_THEMES.map((theme, idx) => (
-            <article key={theme.label} className="grid gap-5 py-8 sm:grid-cols-12 sm:py-9">
+            <article key={theme.label} className="grid gap-4 py-8 sm:grid-cols-12 sm:py-9">
               <div className="sm:col-span-5">
                 <span className="font-mono-label text-[11px] font-medium uppercase tracking-wider text-[#C3A2F7]">
                   {String(idx + 1).padStart(2, '0')} · {theme.label}
@@ -33,7 +33,7 @@ export default function VisionPage() {
         </div>
 
         <div className="mt-6 rounded-2xl border border-white/[0.1] bg-[#111017] p-7">
-          <p className="eyebrow text-[#C3A2F7]">Prototype Transparency</p>
+          <p className="eyebrow">Prototype Transparency</p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65">
             Convico’s web prototype focuses on story discovery, character introduction,
             and guided chat-based storytelling without speculative claims or fabricated

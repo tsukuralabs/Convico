@@ -52,7 +52,7 @@ export default function InvestorsPage() {
 
           <div className="lg:col-span-6">
             <div className="rounded-2xl border border-white/[0.1] bg-[#111017] p-7 sm:p-8">
-              <p className="eyebrow text-[#C3A2F7]">Walkthrough Request</p>
+              <p className="eyebrow">Walkthrough Request</p>
               <h3 className="font-display mt-2 text-3xl font-medium tracking-[-0.015em] text-white">
                 Start a conversation
               </h3>
@@ -82,7 +82,7 @@ export default function InvestorsPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5">
                   <div>
-                    <label htmlFor="inv-name" className="eyebrow block text-[10px]">
+                    <label htmlFor="inv-name" className="eyebrow block text-[11px]">
                       Name *
                     </label>
                     <input
@@ -94,9 +94,9 @@ export default function InvestorsPage() {
                       className="mt-2 w-full rounded-xl border border-white/[0.12] bg-[#09080C] px-4 py-3 text-sm text-white placeholder-white/40 focus:border-[#B892F2] focus:outline-none"
                     />
                   </div>
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor="inv-email" className="eyebrow block text-[10px]">
+                      <label htmlFor="inv-email" className="eyebrow block text-[11px]">
                         Email *
                       </label>
                       <input
@@ -109,7 +109,7 @@ export default function InvestorsPage() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="inv-org" className="eyebrow block text-[10px]">
+                      <label htmlFor="inv-org" className="eyebrow block text-[11px]">
                         Organization
                       </label>
                       <input
@@ -123,7 +123,7 @@ export default function InvestorsPage() {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="inv-message" className="eyebrow block text-[10px]">
+                    <label htmlFor="inv-message" className="eyebrow block text-[11px]">
                       Notes
                     </label>
                     <textarea
@@ -136,7 +136,7 @@ export default function InvestorsPage() {
                     />
                   </div>
                   {error && (
-                    <p role="alert" className="flex items-center gap-1.5 text-xs text-[#D4B8FF]">
+                    <p role="alert" className="flex items-center gap-2 text-xs text-[#D4B8FF]">
                       <AlertCircle className="h-3.5 w-3.5" />
                       {error}
                     </p>

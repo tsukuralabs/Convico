@@ -144,11 +144,11 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
       <div className="relative z-10 mx-auto grid max-w-[1360px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12">
         {/* Left: Pure floating editorial headline, copy, and CTAs */}
         <div className="lg:col-span-6">
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-4">
             <WordReveal
               as="p"
               text="Your Next Chapter Awaits"
-              className="eyebrow text-[10.5px] text-[#D4B8FF]/85"
+              className="eyebrow text-[11px]"
             />
             <span
               aria-hidden="true"
@@ -160,7 +160,7 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
             as="h2"
             staggerMs={55}
             baseDelayMs={70}
-            className="font-display mt-5 text-[44px] font-medium leading-[1.0] tracking-[-0.02em] text-white sm:text-[54px] xl:text-[62px]"
+            className="type-h2 mt-5"
           >
             Continue Your Story
             <br />
@@ -172,15 +172,15 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
             staggerMs={16}
             baseDelayMs={190}
             text="Step inside serialized AI stories, shape every scene in English or Hinglish, and build your own worlds in Vico AI Studio."
-            className="mt-5 max-w-[440px] text-[15px] leading-[1.65] text-white/70 sm:text-[16px]"
+            className="type-body mt-5 max-w-[440px]"
           />
 
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href={GOOGLE_PLAY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#09080C] shadow-[0_16px_44px_rgba(255,255,255,0.18)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-[13.5px] font-semibold text-[#09080C] shadow-[0_16px_44px_rgba(255,255,255,0.18)] transition-all hover:scale-[1.03] hover:bg-[#F3EEFC]"
             >
               Download App
               <ArrowRight className="h-4 w-4" />
@@ -196,11 +196,11 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
           </div>
 
           {/* Quiet metadata strip floating directly on canvas */}
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[12px] font-medium text-white/55">
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] font-medium text-white/55">
             {CTA_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
-                <span key={item.label} className="inline-flex items-center gap-1.5">
+                <span key={item.label} className="inline-flex items-center gap-2">
                   <Icon className="h-3.5 w-3.5 text-[#C3A2F7]/90" />
                   {item.label}
                 </span>
@@ -260,7 +260,7 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
               />
 
               {/* Subtle live scene label */}
-              <div className="absolute left-5 top-8 inline-flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-white/85">
+              <div className="absolute left-5 top-8 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/85">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C3A2F7]" />
                 <span>Live Scene · Aarav</span>
               </div>
@@ -281,7 +281,7 @@ export default function AppConversionSection(_props: AppConversionSectionProps) 
 
                 {/* Whisper-quiet composer bar */}
                 <div className="mt-3 flex items-center justify-between gap-2 rounded-full bg-white/[0.08] py-1.5 pl-4 pr-1.5 backdrop-blur-md">
-                  <span className="truncate text-[10.5px] text-white/55">
+                  <span className="truncate text-[11px] text-white/55">
                     Shape what happens next…
                   </span>
                   <span className="flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-full bg-white text-[#09080C] transition-colors group-hover:bg-[#D4B8FF]">

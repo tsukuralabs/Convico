@@ -107,8 +107,8 @@ export default function VicoStudioSection() {
             triggerRef={sectionRef}
             className="lg:col-span-5"
           >
-            <div className="flex items-center gap-3">
-              <span className="eyebrow inline-flex items-center gap-1.5 text-[#D4B8FF]/80">
+            <div className="flex items-center gap-4">
+              <span className="eyebrow inline-flex items-center gap-2">
                 <Wand2 className="h-3.5 w-3.5 text-[#C3A2F7]" />
                 <WordReveal as="span" text="Vico AI Studio" />
               </span>
@@ -119,7 +119,7 @@ export default function VicoStudioSection() {
               as="h2"
               staggerMs={55}
               baseDelayMs={60}
-              className="font-display mt-4 text-[44px] font-medium leading-[1.0] tracking-[-0.02em] text-white sm:text-[54px] xl:text-[58px]"
+              className="type-h2 mt-4"
             >
               Type an Idea.
               <br />
@@ -131,13 +131,13 @@ export default function VicoStudioSection() {
               staggerMs={16}
               baseDelayMs={180}
               text="Turn a single line into a living, playable story world in English or Hinglish."
-              className="mt-3.5 max-w-[420px] text-[14.5px] leading-[1.6] text-white/65 sm:text-[15px]"
+              className="type-body mt-4 max-w-[420px]"
             />
 
             {/* Step 1: Integrated Prompt Selector directly beneath copy */}
             <div className="mt-7">
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/45">
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
                   1 · Pick an idea
                 </p>
                 <span className="text-[11px] text-[#C3A2F7]/80">
@@ -145,7 +145,7 @@ export default function VicoStudioSection() {
                 </span>
               </div>
 
-              <div className="flex flex-col gap-2.5" role="tablist" aria-label="Story idea examples">
+              <div className="flex flex-col gap-2" role="tablist" aria-label="Story idea examples">
                 {STUDIO_EXAMPLES.map((item, idx) => {
                   const active = idx === activeIdx;
                   return (
@@ -155,7 +155,7 @@ export default function VicoStudioSection() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveIdx(idx)}
-                      className={`group relative flex w-full cursor-pointer items-center gap-3.5 overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 ${active
+                      className={`group relative flex w-full cursor-pointer items-center gap-4 overflow-hidden rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 ${active
                         ? 'border-[#B892F2]/60 bg-gradient-to-r from-[#B892F2]/[0.14] via-[#B892F2]/[0.07] to-[#111017]/90 text-white shadow-[0_14px_38px_-14px_rgba(184,146,242,0.42)]'
                         : 'border-white/[0.08] bg-[#111017]/70 text-white/55 hover:border-white/20 hover:bg-[#15131E] hover:text-white/90'
                         }`}
@@ -225,7 +225,7 @@ export default function VicoStudioSection() {
           {/* Center horizontal flow connector bridging Idea → Generated World */}
           <div
             aria-hidden="true"
-            className="flex items-center justify-center gap-3 lg:col-span-1 lg:flex-col lg:gap-0"
+            className="flex items-center justify-center gap-4 lg:col-span-1 lg:flex-col lg:gap-0"
           >
             <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B892F2]/40 to-[#B892F2]/75 lg:hidden" />
             <div className="relative flex items-center justify-center lg:w-full">
@@ -245,11 +245,11 @@ export default function VicoStudioSection() {
             triggerRef={sectionRef}
             className="lg:col-span-6"
           >
-            <div className="mb-3 flex items-center justify-between gap-3 px-0.5">
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#C3A2F7]">
+            <div className="mb-3 flex items-center justify-between gap-4 px-0.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C3A2F7]">
                 2 · Playable story world
               </p>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 {STUDIO_EXAMPLES.map((item, idx) => (
                   <button
                     key={`dot-${item.id}`}
@@ -323,8 +323,8 @@ export default function VicoStudioSection() {
                 />
 
                 {/* Top chrome bar: Live badge + Play trigger */}
-                <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3 sm:inset-x-6 sm:top-5">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-black/50 px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/90 backdrop-blur-md">
+                <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-4 sm:inset-x-6 sm:top-5">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-black/50 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/90 backdrop-blur-md">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#C3A2F7]" />
                     <span>{current.genre}</span>
                     <span className="text-white/35">·</span>
@@ -338,7 +338,7 @@ export default function VicoStudioSection() {
 
                 {/* Bottom story world preview: Prompt echo + title + opening scene hook */}
                 <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6">
-                  <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.06] px-3 py-1 text-[11px] text-white/75 backdrop-blur-md">
+                  <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.06] px-3 py-1 text-[11px] text-white/75 backdrop-blur-md">
                     <Wand2 className="h-3 w-3 shrink-0 text-[#C3A2F7]" />
                     <span className="truncate">“{current.prompt}”</span>
                   </div>
@@ -349,7 +349,7 @@ export default function VicoStudioSection() {
 
                   {/* Opening scene snippet giving immediate sense of playable depth */}
                   <div className="mt-3 rounded-2xl border border-white/[0.1] bg-black/45 p-3.5 backdrop-blur-md sm:p-4">
-                    <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-white/50">
+                    <div className="mb-1.5 flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-white/50">
                       <span className="text-[#D4B8FF]/85">Opening Scene</span>
                       <span className="truncate">{current.sceneMeta}</span>
                     </div>
@@ -359,18 +359,18 @@ export default function VicoStudioSection() {
                   </div>
 
                   {/* Subtle capability footer */}
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex flex-wrap items-center gap-2">
                       {current.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-white/[0.12] bg-white/[0.04] px-2.5 py-0.5 text-[10.5px] font-medium text-white/75"
+                          className="rounded-full border border-white/[0.12] bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium text-white/75"
                         >
                           {tag}
                         </span>
                       ))}
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/90 transition-colors group-hover:text-[#D4B8FF]">
+                    <span className="inline-flex items-center gap-2 text-xs font-semibold text-white/90 transition-colors group-hover:text-[#D4B8FF]">
                       Play story
                       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </span>

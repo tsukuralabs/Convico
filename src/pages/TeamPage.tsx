@@ -15,7 +15,7 @@ export default function TeamPage() {
           />
         </div>
 
-        <div className="mt-9 grid gap-5 sm:grid-cols-2">
+        <div className="mt-9 grid gap-4 sm:grid-cols-2">
           {TEAM_ROLE_SLOTS.map((slot, idx) => (
             <div
               key={slot.role}

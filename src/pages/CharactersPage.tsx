@@ -48,7 +48,7 @@ export default function CharactersPage({ onJumpToDemo }: CharactersPageProps) {
 
         {/* Search & filters */}
         <div className="border-b border-white/[0.08] py-5">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex h-9 w-full max-w-[260px] items-center gap-2 rounded-full border border-white/[0.12] bg-[#111017] px-3.5 focus-within:border-[#B892F2]">
               <Search className="h-3.5 w-3.5 shrink-0 text-white/50" />
               <input
