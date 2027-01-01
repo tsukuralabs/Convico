@@ -1,4 +1,4 @@
-import WordReveal from './WordReveal';
+import WordReveal from '../motion/WordReveal';
 
 interface SectionHeaderProps {
   eyebrow?: string;

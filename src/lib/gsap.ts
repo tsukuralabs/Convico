@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { REDUCED_MOTION_QUERY } from '../utils/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -8,6 +9,4 @@ ScrollTrigger.config({
   ignoreMobileResize: true,
 });
 
-export const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-
-export { gsap, ScrollTrigger };
+export { gsap, ScrollTrigger, REDUCED_MOTION_QUERY };

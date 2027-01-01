@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { prefersReducedMotion } from '../utils/motion';
 
 interface UseScrollRevealOptions {
   threshold?: number;
@@ -17,11 +18,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLDivElement>(
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
+    if (prefersReducedMotion()) {
       setIsVisible(true);
       return;
     }
