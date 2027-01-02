@@ -1,31 +1,20 @@
-import { Search, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { GENRES } from '../data/genresData';
 import { GENRE_ICONS } from '../constants/storiesConstants';
 import type { GenreSlug } from '../types/story.types';
 
 interface StoriesFilterBarProps {
-  query: string;
-  onQueryChange: (value: string) => void;
-  onClearQuery: () => void;
   selectedGenre: 'all' | GenreSlug;
   onSelectGenre: (genre: 'all' | GenreSlug) => void;
-  onlyPlayable: boolean;
-  onOnlyPlayableChange: (value: boolean) => void;
 }
 
 export default function StoriesFilterBar({
-  query,
-  onQueryChange,
-  onClearQuery,
   selectedGenre,
   onSelectGenre,
-  onlyPlayable,
-  onOnlyPlayableChange,
 }: StoriesFilterBarProps) {
   return (
     <section className="mx-auto max-w-[1360px] px-5 py-3 sm:px-8 lg:px-12">
-      <div className="flex flex-col gap-3.5 border-y border-white/[0.08] py-4">
+      <div className="border-y border-white/[0.08] py-4">
         <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-0.5 lg:flex-wrap lg:overflow-visible">
           <motion.button
             type="button"
@@ -75,40 +64,6 @@ export default function StoriesFilterBar({
               </motion.button>
             );
           })}
-        </div>
-
-        <div className="flex shrink-0 flex-wrap items-center gap-4">
-          <div className="flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#111017] px-3.5 py-1.5 focus-within:border-[#B892F2]">
-            <Search className="h-3.5 w-3.5 text-white/50" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => onQueryChange(e.target.value)}
-              placeholder="Search stories…"
-              aria-label="Search stories"
-              className="w-36 bg-transparent text-xs text-white placeholder-white/40 focus:outline-none sm:w-44"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={onClearQuery}
-                aria-label="Clear search"
-                className="cursor-pointer text-white/50 hover:text-white"
-              >
-                <X className="h-3 w-3" />
-              </button>
-            )}
-          </div>
-
-          <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-white/65">
-            <input
-              type="checkbox"
-              checked={onlyPlayable}
-              onChange={(e) => onOnlyPlayableChange(e.target.checked)}
-              className="h-3.5 w-3.5 accent-[#B892F2]"
-            />
-            Previews only
-          </label>
         </div>
       </div>
     </section>

@@ -199,8 +199,8 @@ export default function CharacterDetailPage({
             <h2 className="font-display mt-2 text-3xl font-medium tracking-[-0.015em] text-white">
               Where {character.name} belongs
             </h2>
-            <div className="mt-7 max-w-md">
-              <StoryCard story={story} compact />
+            <div className="mt-7 w-full max-w-[240px] [&>article]:w-full">
+              <StoryCard story={story} poster onPlayPreview={onJumpToDemo} />
             </div>
           </section>
         )}

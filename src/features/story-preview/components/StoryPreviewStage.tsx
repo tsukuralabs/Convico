@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { useStoryPreviewSession } from '../hooks/useStoryPreviewSession';
 import PreviewCharacterSwitcher from './PreviewCharacterSwitcher';
 import PreviewChatPanel from './PreviewChatPanel';
+import PreloadImage from '../../../components/common/PreloadImage';
 
 interface StoryPreviewStageProps {
   selectedStoryId: string;
@@ -83,16 +84,25 @@ export default function StoryPreviewStage({
           {/* Left: Centered uncropped 3:4 real poster + compact story metadata */}
           <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-end sm:text-left lg:col-span-5 lg:flex-col lg:items-center lg:text-center">
             <div className="relative aspect-[3/4] w-[155px] shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-[#0E0D14] shadow-[0_24px_60px_-14px_rgba(0,0,0,0.9)] sm:w-[175px] lg:w-[200px]">
-              {playableStories.map((story) => (
-                <img
-                  key={`poster-${story.id}`}
-                  src={story.coverImage}
-                  alt={story.id === activeStory.id ? story.title : ''}
-                  aria-hidden={story.id !== activeStory.id}
-                  className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ${story.id === activeStory.id ? 'opacity-100' : 'opacity-0'
+              {playableStories.map((story) => {
+                const isActive = story.id === activeStory.id;
+                return (
+                  <div
+                    key={`poster-${story.id}`}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      isActive ? 'opacity-100' : 'opacity-0'
                     }`}
-                />
-              ))}
+                  >
+                    <PreloadImage
+                      src={story.coverImage}
+                      alt={isActive ? story.title : ''}
+                      priority={isActive}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                );
+              })}
             </div>
 
             <div className="flex flex-col items-center sm:items-start lg:items-center">

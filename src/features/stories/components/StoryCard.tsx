@@ -18,7 +18,6 @@ interface StoryCardProps {
 export default function StoryCard({
   story,
   showHook = false,
-  compact = false,
   poster = false,
   onPlayPreview,
 }: StoryCardProps) {
@@ -112,13 +111,12 @@ export default function StoryCard({
     <article className="group flex h-full flex-col">
       <Link
         to={`/stories/${story.slug}`}
-        className={`relative block overflow-hidden rounded-2xl bg-[#111017] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-[#B892F2]/40 ${compact ? 'aspect-[16/10]' : 'aspect-[4/3]'
-          }`}
+        className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-[#111017] ring-1 ring-white/[0.08] transition-all duration-300 group-hover:ring-[#B892F2]/40"
       >
         <PreloadImage
           src={story.coverImage}
           alt={story.title}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
         <div
           className="pointer-events-none absolute inset-0"

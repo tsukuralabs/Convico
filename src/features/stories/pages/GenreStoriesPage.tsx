@@ -84,9 +84,11 @@ export default function GenreStoriesPage({ genre }: GenreStoriesPageProps) {
           </span>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 md:grid-cols-4 lg:grid-cols-5">
           {stories.map((story) => (
-            <StoryCard key={story.id} story={story} showHook />
+            <div key={story.id} className="w-full [&>article]:w-full">
+              <StoryCard story={story} poster />
+            </div>
           ))}
         </div>
 

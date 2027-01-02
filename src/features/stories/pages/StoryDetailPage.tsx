@@ -8,6 +8,7 @@ import { useParallax } from '../../../hooks/useParallax';
 import GenreBadge from '../components/GenreBadge';
 import StoryCard from '../components/StoryCard';
 import CharacterCard from '../../characters/components/CharacterCard';
+import PreloadImage from '../../../components/common/PreloadImage';
 import WordReveal from '../../../components/motion/WordReveal';
 
 interface StoryDetailPageProps {
@@ -74,8 +75,8 @@ export default function StoryDetailPage({
             All Stories
           </Link>
 
-          <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
-            <div className="max-w-3xl lg:col-span-8">
+          <div className="mt-8 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="order-last max-w-3xl lg:order-first lg:col-span-8">
             <div className="flex flex-wrap items-center gap-2">
               {story.genres.map((g) => (
                 <GenreBadge key={g} slug={g} interactive />
@@ -162,12 +163,12 @@ export default function StoryDetailPage({
             </div>
             </div>
 
-            <div className="hidden lg:col-span-4 lg:flex lg:justify-end">
-              <div className="aspect-[3/4] w-full max-w-[290px] overflow-hidden rounded-2xl border border-white/15 bg-[#0E0D14] shadow-[0_28px_70px_-18px_rgba(0,0,0,0.88)]">
-                <img
+            <div className="order-first flex justify-center lg:order-last lg:col-span-4 lg:justify-end">
+              <div className="relative aspect-[3/4] w-full max-w-[200px] overflow-hidden rounded-2xl border border-white/15 bg-[#0E0D14] shadow-[0_28px_70px_-18px_rgba(0,0,0,0.88)] sm:max-w-[240px] lg:max-w-[290px]">
+                <PreloadImage
                   src={story.coverImage}
                   alt={story.title}
-                  loading="eager"
+                  priority
                   className="h-full w-full object-cover object-top"
                 />
               </div>
@@ -259,9 +260,11 @@ export default function StoryDetailPage({
             <h2 className="font-display text-3xl font-medium tracking-[-0.015em] text-white">
               More worlds like this
             </h2>
-            <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
               {relatedStories.map((rel) => (
-                <StoryCard key={rel.id} story={rel} compact />
+                <div key={rel.id} className="w-full [&>article]:w-full">
+                  <StoryCard story={rel} poster onPlayPreview={onJumpToDemo} />
+                </div>
               ))}
             </div>
           </div>

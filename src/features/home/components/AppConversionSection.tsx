@@ -67,7 +67,7 @@ export default function AppConversionSection() {
           }}
         >
           <img
-            src="/images/stories/aakhri-dragon-ka-waaris.webp"
+            src="/images/showcase/fantasy.webp"
             alt=""
             className="h-full w-full scale-105 object-cover object-center blur-[1.5px]"
           />
@@ -91,7 +91,7 @@ export default function AppConversionSection() {
           }}
         >
           <img
-            src="/images/stories/bolne-se-pehle.webp"
+            src="/images/showcase/romance.webp"
             alt=""
             className="h-full w-full scale-105 object-cover object-center blur-[2px]"
           />

@@ -32,15 +32,10 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
   }, []);
 
   const {
-    query,
-    setQuery,
     selectedGenre,
     setSelectedGenre,
-    onlyPlayable,
-    setOnlyPlayable,
     isFiltering,
     filteredStories,
-    clearSearchQuery,
     clearFilters,
   } = useStoryFilters();
 
@@ -79,13 +74,8 @@ export default function StoriesPage({ onJumpToDemo }: StoriesPageProps) {
       </section>
 
       <StoriesFilterBar
-        query={query}
-        onQueryChange={setQuery}
-        onClearQuery={clearSearchQuery}
         selectedGenre={selectedGenre}
         onSelectGenre={setSelectedGenre}
-        onlyPlayable={onlyPlayable}
-        onOnlyPlayableChange={setOnlyPlayable}
       />
 
       {/* Main Catalog: Horizontal carousels OR filtered poster grid */}
